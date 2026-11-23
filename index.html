@@ -403,9 +403,23 @@ body.mode-mobile .notice-area{padding:6px 10px 0}body.mode-mobile .top-hud{paddi
 .hof-row.mine{outline:2px solid #ffd54a;box-shadow:0 0 12px rgba(255,213,74,.35)}
 .hof-what{font-weight:700;font-size:13px}.hof-who{font-size:13px}.hof-when{font-size:11px;opacity:.7}
 .hof-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid rgba(255,255,255,.5)}
-#genFirstBanner{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2147483646;width:max-content;max-width:min(760px,calc(100vw - 24px));padding:10px 20px;border-radius:12px;text-align:center;font:800 17px/1.35 system-ui,sans-serif;color:#fff;text-shadow:0 0 4px #000,0 0 9px #000;border:2px solid var(--gf-accent,#fff);box-shadow:0 0 26px var(--gf-accent,#fff);animation:gf-in .5s ease-out}
-#genFirstBanner[hidden]{display:none}
-@keyframes gf-in{from{opacity:0;transform:translateX(-50%) translateY(-14px)}to{opacity:1;transform:translateX(-50%)}}
+/* Permanent global announcement stack: every notice stays until its own close button is pressed. */
+#globalNotificationStack{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:2147483647;display:flex;flex-direction:column;gap:12px;width:min(460px,calc(100vw - 28px));max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;pointer-events:none;padding:3px 6px 10px 3px}
+.global-notification{position:relative;display:flex;align-items:flex-start;gap:12px;width:100%;padding:17px 48px 17px 18px;border:2px solid var(--notice-accent,#e6c56e);border-radius:15px;background:linear-gradient(125deg,#292536,#11151f 72%);color:#fff;text-align:left;font:850 14px/1.5 system-ui,sans-serif;white-space:pre-line;overflow-wrap:anywhere;box-shadow:0 12px 34px #000e,0 0 0 1px #ffffff18 inset,0 0 24px color-mix(in srgb,var(--notice-accent,#e6c56e) 42%,transparent);pointer-events:auto;animation:notice-in .32s cubic-bezier(.2,1.25,.35,1);backdrop-filter:blur(12px)}
+.global-notification:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:0 5px 5px 0;background:var(--notice-accent,#e6c56e);box-shadow:0 0 14px var(--notice-accent,#e6c56e)}
+.global-notification:after{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--notice-accent,#e6c56e),transparent);opacity:.8}
+.global-notification.rebirth{--notice-accent:#c8b5ff;background:radial-gradient(circle at 100% 0,#7653d866,transparent 48%),linear-gradient(125deg,#25145f,#17162d 72%);font-size:15px;font-weight:950}
+.global-notification.hof{--notice-accent:#ffd54a;background:radial-gradient(circle at 100% 0,#ffd54a44,transparent 48%),linear-gradient(125deg,#4a3508,#201b13 72%);color:#fff7d5}
+.global-notification.generator{--notice-accent:var(--generator-accent,#8be9ff);background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--generator-accent,#8be9ff) 30%,transparent),transparent 52%),linear-gradient(125deg,var(--generator-dark,#102b40),#111827 78%);color:#fff}
+.global-notification.crate{--notice-accent:#a78bfa;background:radial-gradient(circle at 100% 0,#a78bfa55,transparent 48%),linear-gradient(125deg,#251644,#111827 72%);color:#f5efff}
+.global-notification.pirate{--notice-accent:#43e0b2;background:radial-gradient(circle at 100% 0,#16b98b55,transparent 48%),linear-gradient(125deg,#073e36,#111e28 72%);color:#eafff7}
+.global-notification.admin{--notice-accent:#ffd43b;background:radial-gradient(circle at 100% 0,#ff4c3d55,transparent 48%),linear-gradient(125deg,#6d100a,#24131a 72%);color:#fff}
+.global-notification .notice-message{flex:1;min-width:0;text-shadow:0 1px 2px #0008}
+.global-notification .notice-close{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:31px;height:31px;padding:0;border:1px solid #ffffff70;border-radius:9px;background:#0007;color:#fff;font:900 21px/1 system-ui,sans-serif;cursor:pointer;transition:background .15s,transform .15s,border-color .15s}
+.global-notification .notice-close:hover{background:#ffffff2b;border-color:#fff;transform:scale(1.07)}
+.global-notification .notice-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@keyframes notice-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){#globalNotificationStack{right:8px;top:calc(8px + env(safe-area-inset-top,0px));width:calc(100vw - 16px);max-height:55vh}}
 .sf-confirm{max-width:min(420px,calc(100vw - 24px));padding:18px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text)}
 .sf-confirm::backdrop{background:rgba(0,0,0,.65)}
 .sf-confirm h3{margin:0 0 8px;font-size:20px}.sf-confirm p{margin:6px 0;font-size:15px}
@@ -588,14 +602,26 @@ button:active:not(:disabled){transform:translateY(1px);box-shadow:none}
 .multibuy-buttons{display:flex;gap:6px}
 .multibuy-choice{min-width:52px;padding:6px 10px}
 .multibuy-choice[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--green) 28%,var(--panel2));box-shadow:inset 0 -2px 0 var(--gold)}
+
+#crateRevealOverlay{position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;padding:18px;background:#030712eF;backdrop-filter:blur(7px)}
+#crateRevealOverlay[hidden]{display:none!important}
+.crate-reveal-card{width:min(440px,94vw);padding:28px 20px;border:2px solid var(--crate-accent,#a78bfa);border-radius:18px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--crate-accent,#a78bfa) 25%,#111827),#080d18 70%);text-align:center;box-shadow:0 0 55px color-mix(in srgb,var(--crate-accent,#a78bfa) 50%,transparent)}
+.crate-reveal-box{font-size:76px;line-height:1.2;filter:drop-shadow(0 0 18px var(--crate-accent,#a78bfa));animation:crate-bounce .55s ease-in-out infinite alternate}
+.crate-reveal-title{font-size:13px;font-weight:900;letter-spacing:.16em;color:var(--crate-accent,#c4b5fd);text-transform:uppercase}
+.crate-reveal-status{min-height:28px;margin:12px 0;color:#fff;font-size:18px;font-weight:900}
+.crate-reveal-result{font-size:27px;font-weight:1000;margin:10px 0;color:var(--crate-accent,#fff);text-shadow:0 0 18px var(--crate-accent,#fff)}
+.crate-reveal-result .generator-visual{margin:8px auto;transform:scale(1.7)}
+.crate-reveal-card button{margin-top:12px;min-width:120px}
+@keyframes crate-bounce{from{transform:translateY(0) rotate(-5deg) scale(.94)}to{transform:translateY(-13px) rotate(5deg) scale(1.06)}}
+
 </style>
 <style id="snowFix">
 body::before{background-image:radial-gradient(2px 2px at 23px 34px,#fff 98%,transparent),radial-gradient(3px 3px at 118px 62px,#e4f1ff 98%,transparent),radial-gradient(2.5px 2.5px at 74px 114px,#fff 98%,transparent),radial-gradient(2px 2px at 158px 92px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 46px 128px,#fffd 98%,transparent),radial-gradient(3.5px 3.5px at 93px 56px,#e4f1ff 98%,transparent),linear-gradient(180deg,#050914 0%,#09101e 56%,var(--bg) 100%)!important;background-size:110px 145px,145px 190px,190px 250px,230px 290px,165px 210px,275px 330px,100% 100%!important;animation:snowDrift 18s linear infinite!important}
 @keyframes snowDrift{to{background-position:110px 580px,-145px 760px,190px 1000px,-230px 1160px,165px 840px,-275px 1320px,0 0}}
 .game-shell::before{animation-duration:12s!important}
 </style><style id="retroTheme">
-@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap");
-:root{--retro-font:"Pixelify Sans","VT323","Courier New",monospace}
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+:root{--retro-font:"Inter",Arial,sans-serif}
 html,body,button,input,select,textarea{font-family:var(--retro-font)!important;letter-spacing:0!important;-webkit-font-smoothing:none;font-smooth:never}
 body{text-shadow:1px 1px 0 #000a}
 input,select,textarea{text-shadow:none}
@@ -859,9 +885,8 @@ body.dm-gold,body.dm-f-ice,body.dm-f-obsidian,body.dm-f-rainbow,body.dm-f-infern
 /* don't animate what the player cannot see */
 .game-shell.low-performance .generator-particles span,.game-shell.low-performance .generator-visual::before,.game-shell.low-performance .generator-visual::after{animation:none!important}
 
-/* ===== 1.0.1: clearer "5" in the game font ===== */
-@font-face{font-family:"Clear5";font-weight:100 900;src:local("Verdana Bold"),local("Verdana-Bold"),local("Trebuchet MS Bold"),local("TrebuchetMS-Bold"),local("DejaVu Sans Bold"),local("DejaVuSans-Bold"),local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Noto Sans Bold"),local("NotoSans-Bold");unicode-range:U+0035}
-:root{--retro-font:"Clear5","Pixelify Sans","VT323","Courier New",monospace}
+/* ===== 1.6.2: modern, consistent Inter typography ===== */
+:root{--retro-font:"Inter",Arial,sans-serif}
 
 /* ===== 1.0.1: UI themes also recolour the page background (a Diamond Shop background still wins if one is equipped) ===== */
 body.dm-ui-gb:not([class*="dm-snow-"]):not(.dm-aurora)::before{background-image:linear-gradient(180deg,#0f380f 0%,#17481a 55%,#306230 100%)!important;background-size:100% 100%!important;background-position:0 0!important;background-repeat:no-repeat!important;animation:none!important}
@@ -967,8 +992,21 @@ body.dm-star-comet .bonus-star.hyper-star:not(.diamond-star){animation:dm-cwob 2
 body.dm-star-snow .bonus-star.hyper-star:not(.diamond-star){animation:dm-hyperpulse 1.2s ease-in-out infinite,dm-hyperhue 2.4s linear infinite!important;background:conic-gradient(#ff3b30,#ff9f0a,#ffe600,#34c759,#00c7ff,#5856d6,#ff2d95,#ff3b30)!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border-color:#fff!important;box-shadow:0 0 24px 7px #ffffffaa,0 0 46px 12px #ff9bf055!important}
 body.dm-star-snow .bonus-star.hyper-star:not(.diamond-star)::after{color:#fff}
 html.reduced-motion body[class*="dm-star-"] .bonus-star.hyper-star:not(.diamond-star){animation:none!important}
-</style></head>
+</style>
+<style id="modernTypography">
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+:root{--retro-font:"Inter",Arial,sans-serif}
+html,body,button,input,select,textarea{font-family:"Inter",Arial,sans-serif!important;-webkit-font-smoothing:antialiased;letter-spacing:normal!important}
+body{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;text-shadow:none!important}
+button,h1,h2,h3,.panel-head,.slot,.shop-tab,.item-title{font-family:"Inter",Arial,sans-serif!important;font-weight:700}
+button,input,select,textarea{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
+/* Keep numbers crisp and aligned in all game counters and currency displays. */
+.stat strong,.diamond-pill,#diamondShopBalance,.money,.income,.price,.cost,.level,.rebirth,.xp,.chat-message,.hof-body,.leaderboard,.slot,.generator-card{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
+</style>
+</head>
 <body>
+<div id="crateRevealOverlay" hidden aria-live="polite"><div class="crate-reveal-card"><div class="crate-reveal-title" id="crateRevealTier">CRATE OPENING</div><div class="crate-reveal-box" id="crateRevealBox">🎁</div><div class="crate-reveal-status" id="crateRevealStatus">Opening...</div><div class="crate-reveal-result" id="crateRevealResult"></div><button id="crateRevealClose" type="button" hidden>Continue</button></div></div>
+<div id="globalNotificationStack" role="region" aria-label="Global announcements" aria-live="polite" aria-relevant="additions"></div>
 <section class="auth-screen" id="authScreen">
   <div class="auth-card">
     <div class="auth-card-top">
@@ -1082,7 +1120,7 @@ html.reduced-motion body[class*="dm-star-"] .bonus-star.hyper-star:not(.diamond-
     <span id="mathQuestionStatus" class="math-question-status" role="status" aria-live="polite"></span>
   </form>
 </div>
-<div id="adminBroadcastBanner" role="alert" hidden><div class="bc-icon" aria-hidden="true">📢</div><div class="bc-body"><div class="bc-label">Global broadcast</div><div class="bc-text"></div></div><div class="bc-bar" aria-hidden="true"><i></i></div></div>
+
 <main>
   <div class="layout">
     <div class="main-left-column">
@@ -1453,16 +1491,16 @@ const GENERATOR_TIERS = [
   { id:"epic",       name:"Epic",       color:"#805282", accent:"#b879bc" },
   { id:"legendary",  name:"Legendary",  color:"#a47a39", accent:"#d0ad66" },
   { id:"mythical",   name:"Mythical",   color:"#a94e65", accent:"#d9778e" },
-  { id:"bloxy",   name:"Bloxy",      color:"#66727d", accent:"#aab6c0", colorCycling:false },
-  { id:"magma",      name:"Magma",      color:"#e27a36", accent:"#ffc979", cycleFrom:"#a51e08", cycleTo:"#ff8a12", cycleDuration:1.2 },
+  { id:"bloxy",   name:"Ethereal",      color:"#66727d", accent:"#aab6c0", colorCycling:false },
+  { id:"magma",      name:"Ultimate",      color:"#e27a36", accent:"#ffc979", cycleFrom:"#a51e08", cycleTo:"#ff8a12", cycleDuration:1.2 },
   { id:"hyper",      name:"Hyper",      color:"#cf4058", accent:"#ff9a79" },
-  { id:"neon",       name:"Neon",       color:"#243c70", accent:"#8db1ed", cycleFrom:"#07194f", cycleTo:"#397aff", cycleDuration:1.5 },
+  { id:"neon",       name:"Supreme",       color:"#243c70", accent:"#8db1ed", cycleFrom:"#07194f", cycleTo:"#397aff", cycleDuration:1.5 },
   { id:"divine",     name:"Divine",     color:"#e984ba", accent:"#ffd0e8", effect:"dots" },
-  { id:"sky",      name:"Sky",        color:"#69cfff", accent:"#e5f8ff", effect:"sky", cycleFrom:"#163b8a", cycleTo:"#87ddff", cycleDuration:12 },
+  { id:"sky",      name:"Godly",        color:"#69cfff", accent:"#e5f8ff", effect:"sky", cycleFrom:"#163b8a", cycleTo:"#87ddff", cycleDuration:12 },
   { id:"quantum",    name:"Quantum",    color:"#7254c7", accent:"#d1a2ff", effect:"stars" },
-  { id:"crispin",     name:"Crispin",    color:"#ee3f43", accent:"#ff6b73", effect:"crispin" },
-  { id:"almighty",    name:"Almighty",  color:"#ffe04a", accent:"#fff9bf", effect:"crosses" },
-  { id:"hyena",      name:"Hyena",      color:"#249fc9", accent:"#a9efff", effect:"lightning" },
+  { id:"crispin",     name:"Plasma",    color:"#ee3f43", accent:"#ff6b73", effect:"crispin" },
+  { id:"almighty",    name:"Radiant",  color:"#ffe04a", accent:"#fff9bf", effect:"crosses" },
+  { id:"hyena",      name:"Surge",      color:"#249fc9", accent:"#a9efff", effect:"lightning" },
   { id:"chroma",     name:"Chroma",     color:"#b83b9d", accent:"#ff83dc", effect:"chroma", cycleDuration:2.2 },
   { id:"blossom",    name:"Blossom",    color:"#a94361", accent:"#ff9a4a", effect:"fog", cycleFrom:"#8f365a", cycleTo:"#ed8138", cycleDuration:3.2 },
   { id:"absolute",   name:"Absolute",   color:"#45bd32", accent:"#b4ff66", effect:"absolute", cycleDuration:1.05 },
@@ -1470,7 +1508,7 @@ const GENERATOR_TIERS = [
   { id:"celestial",  name:"Celestial",  color:"#ff861d", accent:"#ffe08a", effect:"celestial", cycleFrom:"#d84b12", cycleTo:"#ffbd36", cycleDuration:1.5 },
   { id:"aether",     name:"Aether",     color:"#18bfd1", accent:"#ff78d1", effect:"aether", cycleFrom:"#00b9d6", cycleTo:"#f35ec5", cycleDuration:1.7 },
   { id:"nebulous",   name:"Nebulous",   color:"#30266f", accent:"#bb8aff", effect:"nebulous", cycleFrom:"#18104f", cycleTo:"#186e98", cycleDuration:2.1 },
-  { id:"dragon",    name:"Dragon",    color:"#0b0b0c", accent:"#ffffff", effect:"dragon", cycleFrom:"#050506", cycleTo:"#e4e4e8", cycleDuration:2.4 },
+  { id:"dragon",    name:"Paradox",    color:"#0b0b0c", accent:"#ffffff", effect:"dragon", cycleFrom:"#050506", cycleTo:"#e4e4e8", cycleDuration:2.4 },
   { id:"singularity",name:"Singularity",color:"#ffd13e", accent:"#fff0a0", effect:"singularity", cycleFrom:"#e9bd28", cycleTo:"#ff6500", cycleDuration:1.7 },
   { id:"arsenal",    name:"Arsenal",    color:"#d51c36", accent:"#ff6870", effect:"arsenal", cycleFrom:"#b4122b", cycleTo:"#f13243", cycleDuration:1.9 },
   { id:"extravagent",name:"Extravagent",color:"#39e548",accent:"#d5ff91",effect:"extravagent",cycleFrom:"#08441d",cycleTo:"#8aff63",cycleDuration:2.2 },
@@ -1495,7 +1533,7 @@ const PERMANENT_CASH_MULTIPLIER = 2;
 const NEW_ACCOUNT_BOOST_DURATION_MS = 15 * 60 * 1000;
 const PERSONAL_FEVER_NOTE_TARGET = 100000;
 const PERSONAL_FEVER_DURATION_MS = 2 * 60 * 1000;
-const GAME_VERSION = "1.6";
+const GAME_VERSION = "1.7";
 const GLOBAL_BOOST_MILESTONES = [
   { cost: 1e6, multiplier: 1.2 }, { cost: 1e7, multiplier: 1.4 },
   { cost: 1e8, multiplier: 1.6 }, { cost: 1e9, multiplier: 1.8 },
@@ -1518,6 +1556,14 @@ let globalStarUnsubscribe = null;
 let lastGlobalStarBroadcastId = "";
 const CHAT_HISTORY_START_AT = Date.now();
 const UPDATE_HISTORY = [
+  { version:"1.7", status:"Current", changes:[
+    "Removed the Head Start upgrade from the Diamond Shop.",
+    "Pirate Tokens no longer make Instant-use Diamond Shop items free.",
+    "Rebuilt every crate challenge with its own Rebirth, Star and additional objective requirements; previously completed objectives and claimed crates are preserved.",
+    "Added animated crate reveals and global crate-opening and Pirate Token announcements.",
+    "Restored the generator names Ethereal, Ultimate, Supreme, Godly, Plasma, Radiant, Surge and Paradox while preserving existing save IDs and designs.",
+    "Alpha Generators now copy the best owned generator's design and produce 1.5x its income and XP."
+  ]},
   {
     version: "0.8.9",
     status: "Previous",
@@ -1758,8 +1804,8 @@ const UPDATE_HISTORY = [
     version: "1.4",
     status: "Previous",
     changes: [
-      "New 🏆 Hall of Fame (button next to Stats): the history of the game. See who was the first to buy every generator, the first to earn $10K up to $100Sx, the first to reach every rebirth milestone (1, 5, 10 ... 70), plus firsts for Level, Stars, Questions, Multiplier and Playtime, and who holds the current record on every leaderboard.",
-      "Every generator now has a first-to-buy record, not only the top tiers (only the top tiers still get the on-screen announcement). The first big Hall of Fame milestones are announced to everyone too.",
+      "New 🏆 Hall of Fame (button next to Stats): the history of the game. See who was the first to obtain each generator, the first to earn $10K up to $100Sx, the first to reach every rebirth milestone (1, 5, 10 ... 70), plus firsts for Level, Stars, Questions, Multiplier and Playtime, and who holds the current record on every leaderboard.",
+      "Every generator now has a first-to-obtain record, not only the top tiers (only the top tiers still get the on-screen announcement). The first big Hall of Fame milestones are announced to everyone too.",
       "Your best generator's crown effect now shows on every copy you have placed, not just the first one. The 👑 counter still sits on the first copy.",
       "Admins: new Hall of Fame tool to set or clear a record holder (with an optional date), so history from before 1.4 can be corrected.",
     ]
@@ -1770,7 +1816,7 @@ const UPDATE_HISTORY = [
     changes: [
       "New Monthly cash leaderboard: it shows the cash everyone earned this month and resets on the 1st (UTC). The top earner of each month is added to the Hall of Fame under the month's name, for example November 2026.",
       "Hall of Fame: generators you have not discovered yet now show as ??? (the player who claimed the record is still shown).",
-      "Fixed the Hall of Fame and \"first to buy\" announcements not reaching everyone. They no longer depend on your device clock, and generators you get from crates or gifts can no longer take the \"first to buy\" record of a top generator.",
+      "Fixed the Hall of Fame and first-to-obtain announcements so they reach everyone reliably and no longer depend on device clocks. Getting a generator from a crate now counts toward its first-to-obtain Hall of Fame record.",
       "Admins: the Hall of Fame tool can now also set or clear the monthly top earners (with the amount), and can preview an announcement.",
       "Stronger chat moderation: words stuck to other words, stretched letters, split letters and look-alike characters are now caught, and certain word combinations are blocked even when each word is fine on its own.",
       "The Diamond Shop now shows a small Today's shop that changes once a day, with a countdown timer, instead of one very long list.",
@@ -1782,14 +1828,15 @@ const UPDATE_HISTORY = [
     status: "Current",
     changes: [
       "New 👥 Teams: create or join a team of 4 players, upgrade it up to 15 slots, earn Team Upgrade Coins from notes, Stars and Fevers, and buy team upgrades that help every member.",
-      "New extremely rare 🏴‍☠️ Pirate Token (1 in 1,000,000,000 per note): it unlocks a free gold Pirate Shop, makes the whole Diamond Shop free until it refreshes, and gives a generator one tier above your best.",
+      "New extremely rare 🏴‍☠️ Pirate Token (1 in 1,000,000,000 per note): it unlocks a free gold Pirate Shop, makes eligible Diamond Shop items free until the shop refreshes, and gives a generator one tier above your best. Instant-use items still cost diamonds.",
       "The GTA 6 cosmetics are gone. New ⚡ Thunderstruck collection: thunder, lightning, storms and electricity.",
       "The Collector's Vault is gone: every item now has its own price, and the whole shop can no longer be bought in one go.",
       "Your Inventory now has a Bundles section, so you can equip a whole bundle you own in one click.",
       "Reset Game is now a real full reset. Your Alpha generators and cosmetic bundles are kept, everything else is wiped, and you are removed from all leaderboards. Bans also remove a player from every leaderboard.",
       "You can now change your username and password in Settings. Admins can also change a player's username or password.",
       "Global broadcasts and announcements now arrive almost instantly, and no longer depend on your device clock.",
-      "Hall of Fame announcements are more reliable.",
+      "Hall of Fame generator records are now first-to-obtain: getting a generator from a crate counts, not just buying it.",
+      "Rebirth milestone broadcasts now have a clearer, redesigned banner with the player name and Rebirth number prominently displayed.",
       "Buy All now asks you to confirm, showing which generator, how many, and the total cost.",
     ]
   }
@@ -2155,14 +2202,14 @@ async function loadUserSave(generation = playerSaveLoadGeneration) {
     });
     state.completedTaskObjectives = Array.isArray(savedState.completedTaskObjectives)
       ? [...new Set(savedState.completedTaskObjectives
-        .map(migrateTaskObjectiveId)
+        .map(id => migrateTaskObjectiveId(id, savedState.genIdsV2 === true))
         .filter(id => Object.prototype.hasOwnProperty.call(TASK_OBJECTIVES, id)))]
       : [];
     state.announcedTaskCompletions = Array.isArray(savedState.announcedTaskCompletions)
-      ? [...new Set(savedState.announcedTaskCompletions.map(migrateTaskId).filter(id => TASKS.some(task => task.id === id)))]
+      ? [...new Set(savedState.announcedTaskCompletions.map(id => migrateTaskId(id, savedState.genIdsV2 === true)).filter(id => TASKS.some(task => task.id === id)))]
       : [];
     const savedTaskClaims = Array.isArray(savedState.claimedTaskRewards) ? savedState.claimedTaskRewards : [];
-    state.claimedTaskRewards = [...new Set(savedTaskClaims.map(migrateTaskId).filter(id => TASKS.some(task => task.id === id)))];
+    state.claimedTaskRewards = [...new Set(savedTaskClaims.map(id => migrateTaskId(id, savedState.genIdsV2 === true)).filter(id => TASKS.some(task => task.id === id)))];
     const highestLegacyClaimedTier = savedTaskClaims.reduce((highest, id) => {
       const crateId = LEGACY_TASK_CRATE_REWARDS[id];
       const tierIndex = CRATE_TIERS.findIndex(tier => tier.id === crateId);
@@ -3111,6 +3158,18 @@ function startCommunityListeners() {
   communityUnsubscribers.push(chatQuery.onSnapshot(renderChat, () => {
     $("chatStatus").textContent = "Chat unavailable. Check Firestore rules.";
   }));
+  let initialGameEvents = true;
+  const gameEventListener = dbRef.collection("globalGameEvents").orderBy("createdAt", "desc").limit(12).onSnapshot(snapshot => {
+    if (initialGameEvents) { initialGameEvents = false; return; }
+    snapshot.docChanges().forEach(change => {
+      if (change.type !== "added") return;
+      const event = change.doc.data();
+      if (!event || event.uid === currentUser.uid) return;
+      if (event.eventType === "crateOpen") showGameEventBroadcast("🎁 GLOBAL CRATE OPENING: " + (event.username || "A player") + " opened a " + (event.crateName || "") + " crate and got " + (event.generatorName || "a generator") + "!", true);
+      else if (event.eventType === "pirateToken") showGameEventBroadcast("🏴‍☠️  PIRATE TOKEN DISCOVERED  🏴‍☠️\n" + (event.username || "A player") + " found a Pirate Token! The pirate has arrived!", false);
+    });
+  }, error => console.warn("Global game event listener failed:", error));
+  communityUnsubscribers.push(gameEventListener);
   const pendingGiftCounts = { generatorGifts: 0, multiplierGifts: 0, cosmeticGifts: 0 };
   const giftQueries = ["generatorGifts", "multiplierGifts", "cosmeticGifts"].map(collection =>
     dbRef.collection(collection).where("recipientUid", "==", currentUser.uid).onSnapshot(snapshot => {
@@ -3154,7 +3213,7 @@ async function sendGlobalRebirthAnnouncement(rebirthCount) {
     await messageRef.set({
       uid: currentUser.uid,
       username,
-      text: username + " has reached rebirth " + rebirthCount + "!",
+      text: "🌟 " + username + " reached Rebirth " + rebirthCount + "!",
       isAnnouncement: true,
       ...(window.dmAnnFields ? window.dmAnnFields() : {}),
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -3277,78 +3336,63 @@ const CRATE_TIER_WEIGHTS = {
   basic: { basic: 50, common: 35, uncommon: 15 },
   common: { basic: 10, common: 40, uncommon: 35, rare: 15 }
 };
-const STAR_TASK_TARGETS = [
-  1, 2, 4, 7, 12, 20, 32, 50, 75, 110,
-  155, 210, 275, 345, 405, 455, 485, 499, 500, 2000,
-  5000, 10000, 20000, 50000, 100000, 250000, 500000, 1000000,
-  2000000, 5000000, 10000000
-];
-const REBIRTH_TASK_TARGETS = [
-  0, 0, 0, 0, 0, 1, 3, 5, 7, 10,
-  13, 16, 19, 22, 25, 30, 35, 38, 40, 43,
-  47, 51, 55, 59, 63, 67, 71, 75, 80, 85, 90
-];
-const TASK_CHALLENGES = [
-  { type: "placements", target: 3 },
-  { type: "level", target: 5 },
-  { type: "lifetimeCash", target: 1e3 },
-  { type: "placements", target: 10 },
-  { type: "filledSlots" },
-  { type: "lifetimeCash", target: 1e6 },
-  { type: "bonusStars", target: 1 },
-  { type: "placements", target: 25 },
-  { type: "lifetimeCash", target: 1e9 },
-  { type: "pointsSpent", target: 5 },
-  { type: "bonusStars", target: 5 },
-  { type: "lifetimeCash", target: 1e12 },
-  { type: "placements", target: 100 },
-  { type: "bonusStars", target: 10 },
-  { type: "lifetimeCash", target: 1e15 },
-  { type: "pointsSpent", target: 20 },
-  { type: "lifetimeCash", target: 1e17 },
-  { type: "bonusStars", target: 25 },
-  { type: "placements", target: 300 },
-  { type: "lifetimeCash", target: 1e20 },
-  { type: "placements", target: 500 },
-  { type: "lifetimeCash", target: 1e22 },
-  { type: "bonusStars", target: 50 },
-  { type: "placements", target: 750 },
-  { type: "pointsSpent", target: 50 },
-  { type: "lifetimeCash", target: 1e25 },
-  { type: "bonusStars", target: 100 },
-  { type: "lifetimeCash", target: 1e30 },
-  { type: "placements", target: 1000 },
-  { type: "bonusStars", target: 200 },
-  { type: "lifetimeCash", target: 1e35 }
+const CRATE_TASK_CONFIG = [
+  [0, 5, { type:"level", target:5 }],
+  [0, 10, { type:"level", target:7 }],
+  [0, 20, { type:"lifetimeCash", target:1.2e3 }],
+  [0, 35, { type:"pointsSpent", target:1 }],
+  [0, 55, { type:"filledSlots" }],
+  [1, 85, { type:"lifetimeCash", target:1.2e6 }],
+  [3, 125, { type:"pointsSpent", target:3 }],
+  [5, 175, { type:"level", target:15 }],
+  [7, 235, { type:"lifetimeCash", target:1.2e9 }],
+  [10, 300, { type:"pointsSpent", target:6 }],
+  [13, 370, { type:"level", target:25 }],
+  [16, 445, { type:"lifetimeCash", target:1.2e12 }],
+  [19, 520, { type:"pointsSpent", target:15 }],
+  [22, 590, { type:"level", target:35 }],
+  [25, 650, { type:"lifetimeCash", target:1.2e15 }],
+  [30, 710, { type:"pointsSpent", target:24 }],
+  [35, 760, { type:"lifetimeCash", target:1.2e17 }],
+  [38, 810, { type:"level", target:40 }],
+  [40, 900, { type:"filledSlots" }],
+  [43, 1000, { type:"lifetimeCash", target:1.2e20 }],
+  [52, 2000, { type:"lifetimeCash", target:1.2e21 }],
+  [56, 5000, { type:"lifetimeCash", target:1.2e22 }],
+  [59, 10000, { type:"lifetimeCash", target:1.2e23 }],
+  [62, 15000, { type:"lifetimeCash", target:1.2e24 }],
+  [66, 25000, { type:"lifetimeCash", target:1.2e25 }],
+  [69, 35000, { type:"lifetimeCash", target:1.2e26 }],
+  [72, 50000, { type:"lifetimeCash", target:1.2e27 }],
+  [76, 65000, { type:"lifetimeCash", target:1.2e28 }],
+  [79, 80000, { type:"lifetimeCash", target:1e30 }],
+  [82, 100000, { type:"filledSlots" }],
+  [86, 200000, { type:"lifetimeCash", target:1.2e31 }],
+  [89, 350000, { type:"lifetimeCash", target:1.2e32 }],
+  [92, 500000, { type:"lifetimeCash", target:1.2e33 }]
 ];
 const TASKS = GENERATORS.map((generator, index) => {
   const taskId = "generator-crate-" + generator.id;
-  const taskType = index % 4;
-  const requiredStars = taskType === 0 || taskType === 2 ? STAR_TASK_TARGETS[index] : 0;
-  const challenge = taskType === 0 || taskType === 3 ? null : TASK_CHALLENGES[index];
+  const [requiredRebirths, requiredStars, challenge] = CRATE_TASK_CONFIG[index];
   return {
     id: taskId,
     title: generator.name + " crate challenge",
     crate: generator.id,
     tierIndex: index,
-    requiredRebirths: REBIRTH_TASK_TARGETS[index],
+    requiredRebirths,
     requiredStars,
     challenge,
     prerequisiteTask: index > 0 ? "generator-crate-" + GENERATORS[index - 1].id : null,
-    objectives: [
-      taskId + "-rebirths",
-      ...(requiredStars > 0 ? [taskId + "-stars"] : []),
-      ...(challenge ? [taskId + "-challenge"] : [])
-    ]
+    objectives: [taskId + "-rebirths", taskId + "-stars", taskId + "-challenge"]
   };
 });
-function migrateTaskId(id) {
-  if (typeof id !== "string") return id;
+function migrateTaskId(id, idsV2 = true) {
+  if (typeof id !== "string" || idsV2) return id;
   return id.replace(/^generator-crate-(?:ultimate|sky|magma)(?=-|$)/, "generator-crate-magma")
     .replace(/^generator-crate-(?:supreme|neon)(?=-|$)/, "generator-crate-neon");
 }
-function migrateTaskObjectiveId(id) {
-  return typeof id === "string" ? migrateTaskId(id) : id;
+function migrateTaskObjectiveId(id, idsV2 = true) {
+  return typeof id === "string" ? migrateTaskId(id, idsV2) : id;
 }
 const TASK_OBJECTIVES = {};
 TASKS.forEach(task => {
@@ -3358,26 +3402,20 @@ TASKS.forEach(task => {
   if (task.requiredStars > 0) TASK_OBJECTIVES[task.id + "-stars"] = "Collect " + task.requiredStars + " Stars";
   if (!task.challenge) return;
   switch (task.challenge.type) {
-    case "placements":
-      TASK_OBJECTIVES[task.id + "-challenge"] = "Place " + task.challenge.target + " generators total";
-      break;
     case "level":
       TASK_OBJECTIVES[task.id + "-challenge"] = "Reach level " + task.challenge.target;
       break;
     case "lifetimeCash":
-      TASK_OBJECTIVES[task.id + "-challenge"] = "Earn " + cash(task.challenge.target) + " total generator cash";
+      TASK_OBJECTIVES[task.id + "-challenge"] = "Earn " + cash(task.challenge.target) + " generator cash";
       break;
     case "filledSlots":
-      TASK_OBJECTIVES[task.id + "-challenge"] = "Fill every unlocked generator slot";
-      break;
-    case "bonusStars":
-      TASK_OBJECTIVES[task.id + "-challenge"] = "Trigger " + task.challenge.target + " two-Star bonuses";
+      TASK_OBJECTIVES[task.id + "-challenge"] = "Fill all slots";
       break;
     case "pointsSpent":
-      TASK_OBJECTIVES[task.id + "-challenge"] = "Spend " + task.challenge.target + " rebirth points on upgrades";
+      TASK_OBJECTIVES[task.id + "-challenge"] = "Spend " + task.challenge.target + " rebirth point" + (task.challenge.target === 1 ? "" : "s");
       break;
     default:
-      throw new Error("Unknown task challenge type: " + task.challenge.type);
+      throw new Error("Unknown crate task challenge type: " + task.challenge.type);
   }
 });
 const LEGACY_TASK_CRATE_REWARDS = {
@@ -3694,12 +3732,11 @@ function migrateInventoryCounts(saved, migrated) {
 function getGenerator(id) {
   id = currentGeneratorId(id);
   if (id === "alpha") {
-    // The Alpha LOOKS like the generator above your best (colours, border, particles, effects) but still earns like your best.
+    // Alpha mirrors the best generator's current design, but produces 1.5x its income and XP.
     const best = bestOwnedGenerator();
-    const next = GENERATORS.find(g => g.index === best.index + 1);
-    const look = next || best;
-    return { ...look, id: "alpha", name: "Alpha Generator", cost: 0, income: best.income, xpPerSecond: best.xpPerSecond,
-      index: best.index, lookIndex: look.index, lookId: look.id, nextId: next ? next.id : "" };
+    const look = best;
+    return { ...look, id: "alpha", name: "Alpha Generator", cost: 0, income: best.income * 1.5, xpPerSecond: best.xpPerSecond * 1.5,
+      index: best.index, lookIndex: best.index, lookId: best.id, nextId: "" };
   }
   return GENERATORS.find(g => g.id === id);
 }
@@ -4450,34 +4487,58 @@ let genFirstUnsub = null, rebirthBroadcastUnsub = null;
 const genFirstClaimed = new Set(), genFirstTried = new Set(), genFirstQueue = [], genFirstData = new Map();
 let genFirstBusy = false;
 function genFirstLabel(g) { return /generator$/i.test(g.name) ? g.name : g.name + " Generator"; }
-function nextGenFirst() {
-  if (document.hidden) { genFirstBusy = false; return; } // show it as soon as the tab is visible again
-  const item = genFirstQueue.shift();
-  if (!item) { genFirstBusy = false; return; }
-  genFirstBusy = true;
-  try {
-    let el = $("genFirstBanner");
-    if (!el) { el = document.createElement("div"); el.id = "genFirstBanner"; el.hidden = true; document.body.appendChild(el); }
-    if (item.text) {
-      el.style.background = item.bg || "linear-gradient(90deg,#b8860b,#ffd54a,#b8860b)";
-      el.style.color = item.color || "#241800";
-      el.style.setProperty("--gf-accent", item.accent || "#fff3b0");
-      el.textContent = item.text;
-    } else {
-      const g = item.g;
-      el.style.color = "";
-      el.style.background = "linear-gradient(90deg," + (g.cycleFrom || g.color) + "," + g.color + "," + (g.cycleTo || g.accent || g.color) + ")";
-      el.style.setProperty("--gf-accent", g.accent || g.color);
-      el.textContent = "GLOBAL: " + item.username + " has bought the first " + genFirstLabel(g) + "!";
-    }
-    el.hidden = false;
-    setTimeout(() => { el.hidden = true; setTimeout(nextGenFirst, 500); }, 10000);
-  } catch (e) {
-    console.error("Could not show the global banner:", e);
-    genFirstBusy = false; // never leave the queue stuck
+function addGlobalNotification(message, type = "general", theme = null) {
+  if (!message) return;
+  let stack = $("globalNotificationStack");
+  if (!stack) {
+    stack = document.createElement("div");
+    stack.id = "globalNotificationStack";
+    stack.setAttribute("role", "region");
+    stack.setAttribute("aria-label", "Global announcements");
+    stack.setAttribute("aria-live", "polite");
+    stack.setAttribute("aria-relevant", "additions");
+    document.body.appendChild(stack);
   }
+  const notice = document.createElement("div");
+  notice.className = "global-notification " + (type || "general");
+  if (theme && typeof theme === "object") {
+    if (theme.accent) notice.style.setProperty("--generator-accent", theme.accent);
+    if (theme.dark) notice.style.setProperty("--generator-dark", theme.dark);
+  }
+  const content = document.createElement("div");
+  content.className = "notice-message";
+  content.textContent = message;
+  const close = document.createElement("button");
+  close.className = "notice-close";
+  close.type = "button";
+  close.textContent = "×";
+  close.setAttribute("aria-label", "Dismiss this global announcement");
+  close.addEventListener("click", () => notice.remove());
+  notice.append(content, close);
+  stack.appendChild(notice);
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden && !genFirstBusy) nextGenFirst(); });
+function nextGenFirst() {
+  // Drain every queued global announcement into its own persistent card.
+  // Nothing auto-dismisses; each card is removed only by its own × button.
+  while (genFirstQueue.length) {
+    const item = genFirstQueue.shift();
+    try {
+      if (item.type === "rebirth") {
+        addGlobalNotification("🌟  REBIRTH MILESTONE  🌟\n" + item.username + "\nREACHED REBIRTH " + item.rebirth, "rebirth");
+      } else if (item.text) {
+        addGlobalNotification(item.text, /HALL OF FAME/i.test(item.text) ? "hof" : "general");
+      } else if (item.g) {
+        const g = item.g;
+        const tier = GENERATOR_TIERS.find(t => t.id === g.id) || {};
+        const accent = tier.accent || g.accent || g.color || "#8be9ff";
+        const dark = tier.color || g.color || "#102b40";
+        addGlobalNotification("✦ FIRST TO OBTAIN ✦\n" + item.username + " was the first player to obtain the " + genFirstLabel(g) + "!", "generator", { accent, dark });
+      }
+    } catch (e) { console.error("Could not show a global announcement:", e); }
+  }
+  genFirstBusy = false;
+}
+
 function stopGenFirstListener() {
   if (genFirstUnsub) genFirstUnsub();
   if (rebirthBroadcastUnsub) rebirthBroadcastUnsub();
@@ -4507,7 +4568,7 @@ function startGenFirstListener() {
     if ($("hofDialog") && $("hofDialog").open) renderHallOfFame();
   }, error => console.error("Generator firsts listener failed:", error));
 
-  // Rebirth 31+ announcements use the same global banner queue as first-to-buy notices.
+  // Rebirth 31+ announcements use the same global banner queue as first-to-obtain notices.
   let initialRebirthBroadcasts = true;
   rebirthBroadcastUnsub = dbRef.collection("rebirthBroadcasts").onSnapshot(snapshot => {
     const initial = initialRebirthBroadcasts;
@@ -4517,9 +4578,7 @@ function startGenFirstListener() {
       if (change.type !== "added") return;
       const d = change.doc.data();
       if (typeof d.username !== "string" || !Number.isInteger(d.rebirth) || d.rebirth < 31) return;
-      genFirstQueue.push({
-        text: "🌟 GLOBAL: " + d.username + " has reached Rebirth " + d.rebirth + "!"
-      });
+      genFirstQueue.push({ type: "rebirth", username: d.username, rebirth: d.rebirth });
       if (!genFirstBusy) nextGenFirst();
     });
   }, error => console.error("Rebirth broadcast listener failed:", error));
@@ -4537,7 +4596,7 @@ function maybeClaimGeneratorFirst(g, backfill = false) {
       if (error && error.code === "permission-denied") {
         try {
           const snap = await ref.get();
-          if (!snap.exists) { console.error("The first-to-buy claim for " + g.id + " was blocked by the Firestore rules:", error); if (isModViewer()) notify("First-to-buy claim blocked: publish the latest Firestore rules.", true); }
+          if (!snap.exists) { console.error("The first-to-obtain claim for " + g.id + " was blocked by the Firestore rules:", error); if (isModViewer()) notify("First-to-obtain claim blocked: publish the latest Firestore rules.", true); }
         } catch (e) { /* ignore */ }
       } else genFirstTried.delete(g.id); // network trouble: try again later
     });
@@ -4588,11 +4647,11 @@ function startHallOfFameListener() {
       const d = change.doc.data();
       hofData.set(change.doc.id, { username: d.username, uid: d.uid, ts: tsMs(d.createdAt), manual: !!d.manual, amount: Number(d.amount) || 0, month: d.month || "" });
       const rec = HOF_BY_ID[change.doc.id], ts = tsMs(d.createdAt);
-      if (change.type === "added" && hofLoaded && /^month-/.test(change.doc.id) && !d.manual && genFirstQueue.length < 4) {
+      if (change.type === "added" && hofLoaded && /^month-/.test(change.doc.id) && !d.manual) {
         genFirstQueue.push({ text: "🏆 HALL OF FAME: " + d.username + " earned the most cash in " + monthLabel(d.month || change.doc.id.slice(6)) + " (" + cash(Number(d.amount) || 0) + ")!" });
         if (!genFirstBusy) nextGenFirst();
       }
-      if (change.type === "added" && hofLoaded && rec && rec.big && !d.backfill && !d.manual && genFirstQueue.length < 4) {
+      if (change.type === "added" && hofLoaded && rec && rec.big && !d.backfill && !d.manual) {
         genFirstQueue.push({ text: "🏆 HALL OF FAME: " + d.username + " is the " + rec.label.replace(/^First/, "first") + "!" });
         if (!genFirstBusy) nextGenFirst();
       }
@@ -4615,8 +4674,8 @@ function checkHallOfFame() {
       dbRef.collection("hallOfFame").doc(r.id).set(doc).catch(error => { if (!error || error.code !== "permission-denied") hofTried.delete(r.id); });
     });
     const best = getBestGeneratorIndex();
-    // Quiet history claims only for the lower generators. Top generators can only be claimed by really BUYING them,
-    // so a crate or a gift can no longer take the "first to buy" record (and its announcement) away from the real buyer.
+    // Quietly backfill lower generators already owned when the Hall of Fame was introduced.
+    // New acquisitions, including crate openings, can claim the first-to-obtain record normally.
     GENERATORS.forEach(g => { if (g.id !== "alpha" && g.index <= best && g.index < GLOBAL_FIRST_MIN_INDEX) maybeClaimGeneratorFirst(g, true); });
   } catch (e) { /* ignore */ }
 }
@@ -4679,7 +4738,7 @@ function renderHallOfFame() {
   const total = gens.length + HOF_RECORDS.length;
   $("hofSummary").textContent = claimed + " of " + total + " records claimed" + (mineCount ? " · you hold " + mineCount : "");
   const bestSeen = getBestGeneratorIndex(), seeAll = isModViewer();
-  body.append(hofSection("🏭 First to buy each generator", gens.map(g => {
+  body.append(hofSection("🏭 First to obtain each generator", gens.map(g => {
     const seen = seeAll || g.index <= bestSeen; // generators you have not discovered yet stay a mystery
     return hofRow(seen ? genFirstLabel(g) : "???", genFirstData.get(g.id), seen ? g.color : "#555");
   }), "Generators you have not discovered yet show as ???"));
@@ -4726,7 +4785,7 @@ $("hofCloseBtn").addEventListener("click", () => $("hofDialog").close());
 (function setupAdminHallOfFame() {
   const sel = $("adminHofRecord");
   if (!sel) return;
-  const og1 = document.createElement("optgroup"); og1.label = "First to buy a generator";
+  const og1 = document.createElement("optgroup"); og1.label = "First to obtain a generator";
   GENERATORS.filter(g => g.id !== "alpha").forEach(g => { const o = document.createElement("option"); o.value = "gen:" + g.id; o.textContent = genFirstLabel(g); og1.append(o); });
   sel.append(og1);
   const og2 = document.createElement("optgroup"); og2.label = "Milestones";
@@ -5038,13 +5097,11 @@ function taskObjectiveReached(id) {
   if (!task) return false;
   if (id === task.id + "-rebirths") return state.rebirths >= task.requiredRebirths;
   if (id === task.id + "-stars") return state.taskStarsCollected >= task.requiredStars;
-  if (!task.challenge) return false;
+  if (!id.endsWith("-challenge") || !task.challenge) return false;
   switch (task.challenge.type) {
-    case "placements": return state.taskGenerationsPlaced >= task.challenge.target;
     case "level": return state.level >= task.challenge.target;
     case "lifetimeCash": return state.generatorCashEarned >= task.challenge.target;
     case "filledSlots": return state.slots.length > 0 && placedTotal() === state.slots.length;
-    case "bonusStars": return state.taskBonusStarEvents >= task.challenge.target;
     case "pointsSpent": return state.taskRebirthPointsSpent >= task.challenge.target;
     default: return false;
   }
@@ -5094,10 +5151,8 @@ function taskObjectiveProgress(id) {
   if (id === task.id + "-stars") {
     return Math.min(task.requiredStars, state.taskStarsCollected) + " / " + task.requiredStars + " Stars";
   }
-  if (!task.challenge) return "";
+  if (!id.endsWith("-challenge") || !task.challenge) return "";
   switch (task.challenge.type) {
-    case "placements":
-      return state.taskGenerationsPlaced + " / " + task.challenge.target + " placements";
     case "level":
       return "Level " + state.level + " / " + task.challenge.target;
     case "lifetimeCash":
@@ -5105,9 +5160,6 @@ function taskObjectiveProgress(id) {
         + " / " + cash(task.challenge.target);
     case "filledSlots":
       return placedTotal() + " / " + state.slots.length + " slots filled";
-    case "bonusStars":
-      return Math.min(task.challenge.target, state.taskBonusStarEvents)
-        + " / " + task.challenge.target + " two-Star bonuses";
     case "pointsSpent":
       return Math.min(task.challenge.target, state.taskRebirthPointsSpent)
         + " / " + task.challenge.target + " points spent";
@@ -5217,41 +5269,65 @@ function grantTutorialBasicCrate() {
   save();
   notify("Tutorial complete! You received a Basic crate.");
 }
+function showGameEventBroadcast(message, isCrate = false) {
+  const type = /PIRATE TOKEN/i.test(message) ? "pirate" : (isCrate ? "crate" : (/HALL OF FAME/i.test(message) ? "hof" : "general"));
+  addGlobalNotification(message, type);
+}
 function openGeneratorCrate(crateId) {
   const crateTierIndex = CRATE_TIERS.findIndex(tier => tier.id === crateId);
-  if (crateTierIndex < 0 || (state.crateInventory[crateId] || 0) <= 0) return;
+  if (crateTierIndex < 0 || (state.crateInventory[crateId] || 0) <= 0 || openGeneratorCrate.busy) return;
   const minimumIndex = Math.max(0, crateTierIndex - 2);
-  const maximumIndex = crateTierIndex <= 1
-    ? Math.min(GENERATORS.length - 1, crateTierIndex + 2)
-    : crateTierIndex;
-  const weights = CRATE_TIER_WEIGHTS[crateId] || {};
+  const maximumIndex = crateTierIndex <= 1 ? Math.min(GENERATORS.length - 1, crateTierIndex + 2) : crateTierIndex;
+  const weights = { ...(CRATE_TIER_WEIGHTS[crateId] || {}) };
   if (!CRATE_TIER_WEIGHTS[crateId]) {
     const ownTierWeight = crateTierIndex >= GENERATOR_TIERS.findIndex(tier => tier.id === "divine") ? 20 : 30;
-    for (let index = minimumIndex; index < crateTierIndex; index++) {
-      weights[GENERATORS[index].id] = ownTierWeight === 20 ? 40 : 35;
-    }
+    for (let index = minimumIndex; index < crateTierIndex; index++) weights[GENERATORS[index].id] = ownTierWeight === 20 ? 40 : 35;
     weights[GENERATORS[crateTierIndex].id] = ownTierWeight;
   }
-  const possibleGenerators = GENERATORS.filter(generator =>
-    generator.index >= minimumIndex && generator.index <= maximumIndex
-  ).map(generator => ({
-    generator,
-    weight: weights[generator.id] === undefined ? 1 : Math.max(0, Number(weights[generator.id]) || 0)
-  })).filter(item => item.weight > 0);
+  const possibleGenerators = GENERATORS.filter(generator => generator.index >= minimumIndex && generator.index <= maximumIndex)
+    .map(generator => ({ generator, weight: weights[generator.id] === undefined ? 1 : Math.max(0, Number(weights[generator.id]) || 0) }))
+    .filter(item => item.weight > 0);
   const totalWeight = possibleGenerators.reduce((total, item) => total + item.weight, 0);
-  if (totalWeight <= 0) {
-    notify("This crate has no valid generator odds configured.", true);
-    return;
-  }
+  if (totalWeight <= 0) { notify("This crate has no valid generator odds configured.", true); return; }
   let roll = Math.random() * totalWeight;
   const selected = possibleGenerators.find(item => (roll -= item.weight) < 0) || possibleGenerators[possibleGenerators.length - 1];
-  const generator = selected.generator;
+  const generator = selected.generator, crate = CRATE_TIERS[crateTierIndex];
   state.crateInventory[crateId]--;
   state.inventory[generator.id] = owned(generator.id) + 1;
-  render();
-  save();
-  notify(CRATE_TIERS[crateTierIndex].name + " crate opened: " + generator.name + " added to inventory!");
+  // A crate is a valid way to obtain a generator, so it can claim its first-to-obtain record.
+  maybeClaimGeneratorFirst(generator);
+  if (typeof state.bestGeneratorIndex === "number" && generator.index > state.bestGeneratorIndex) state.bestGeneratorIndex = generator.index;
+  openGeneratorCrate.busy = true;
+  render(); save();
+  const overlay = $("crateRevealOverlay"), card = overlay && overlay.querySelector(".crate-reveal-card");
+  const tier = $("crateRevealTier"), box = $("crateRevealBox"), status = $("crateRevealStatus"), result = $("crateRevealResult"), close = $("crateRevealClose");
+  if (!overlay || !card) {
+    openGeneratorCrate.busy = false;
+    notify(crate.name + " crate opened: " + generator.name + " added to inventory!");
+  } else {
+    card.style.setProperty("--crate-accent", crate.accent || crate.color);
+    tier.textContent = crate.name.toUpperCase() + " CRATE";
+    box.textContent = "🎁"; status.textContent = "Opening crate..."; result.textContent = ""; close.hidden = true; overlay.hidden = false;
+    const phases = ["🔓 Unlocking...", "✨ Revealing your generator...", "🎲 Rolling...", "Almost there..."];
+    let phase = 0;
+    const tick = () => {
+      if (phase < phases.length) { status.textContent = phases[phase++]; box.textContent = phase % 2 ? "🎁" : "📦"; setTimeout(tick, 520); return; }
+      box.textContent = "💥"; status.textContent = "YOU GOT"; result.textContent = generator.name;
+      result.style.color = generator.accent || generator.color;
+      const mark = document.createElement("div"); mark.className = "generator-visual"; mark.textContent = generator.mark || "✦";
+      result.append(mark); close.hidden = false;
+      openGeneratorCrate.busy = false;
+    };
+    setTimeout(tick, 400);
+    close.onclick = () => { overlay.hidden = true; close.hidden = true; renderTasks(); };
+  }
+  if (dbRef && currentUser) dbRef.collection("globalGameEvents").add({
+    eventType:"crateOpen", uid:currentUser.uid, username:currentUsername||"Player",
+    crateName:crate.name, generatorName:generator.name, createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  }).catch(error=>console.warn("Crate opening announcement failed:",error));
+  notify(crate.name + " crate opened: " + generator.name + " added to inventory!");
 }
+
 function placedTotal() { return state.slots.filter(Boolean).length; }
 function makeSlotButton(index, slot) {
   const button = document.createElement("button");
@@ -7031,41 +7107,29 @@ function startGlobalWipeListener() {
 }
 const _origStartStar = startGlobalStarListener;
 startGlobalStarListener = function () { _origStartStar(); startGlobalWipeListener(); };
-// ---- Admin broadcast banner ----
+// ---- Admin global broadcasts: persistent, dismissible notification cards ----
 (function(){
-  let banner=document.getElementById("adminBroadcastBanner");
-  if(!banner){banner=document.createElement("div");banner.id="adminBroadcastBanner";banner.setAttribute("role","alert");banner.hidden=true;document.body.appendChild(banner);}
-  let unsub=null,hideTimer=null;
-  const q=sel=>banner.querySelector(sel);
-  const hide=()=>{clearTimeout(hideTimer);banner.classList.remove("bc-in","bc-out");banner.hidden=true;const t=q(".bc-text");if(t)t.textContent="";};
-  function show(text,ms){
-    clearTimeout(hideTimer);
-    const t=q(".bc-text"),bar=q(".bc-bar i");
-    if(!t){banner.textContent="📢 "+text;}else{t.textContent=text;}
-    banner.hidden=false;banner.classList.remove("bc-in","bc-out");void banner.offsetWidth;banner.classList.add("bc-in");
-    if(bar){bar.style.animation="none";void bar.offsetWidth;bar.style.animation="bc-drain "+Math.max(500,ms)+"ms linear forwards";}
-    hideTimer=setTimeout(()=>{banner.classList.remove("bc-in");banner.classList.add("bc-out");hideTimer=setTimeout(hide,400);},Math.max(300,ms-400));
-  }
+  let unsub=null;
   function start(){
-    if(unsub)unsub();unsub=null;hide();
+    if(unsub)unsub();unsub=null;
     if(!currentUser||!dbRef)return;
     let firstSnap=true,lastId="";
     unsub=dbRef.collection("adminBroadcasts").doc("current").onSnapshot(s=>{
       const initial=firstSnap; firstSnap=false;
-      if(!s.exists)return hide();
+      if(!s.exists)return;
       const d=s.data();
-      if(!d.active||typeof d.text!=="string")return hide();
-      if(d.broadcastId&&d.broadcastId===lastId)return; // same message, nothing new
-      const ts=d.createdAt&&d.createdAt.toMillis?d.createdAt.toMillis():Date.now(); // our own write has no server time yet
+      if(!d.active||typeof d.text!=="string")return;
+      if(d.broadcastId&&d.broadcastId===lastId)return;
+      const ts=d.createdAt&&d.createdAt.toMillis?d.createdAt.toMillis():Date.now();
       lastId=d.broadcastId||"";
-      if(initial&&Date.now()-ts>20000)return hide(); // an old message from before we joined
-      show(d.text,10000); // a NEW message always shows in full, whatever this device's clock says
+      if(initial&&Date.now()-ts>20000)return;
+      addGlobalNotification("📢 GLOBAL BROADCAST\n"+d.text,"admin");
     },e=>console.error("Broadcast listener failed:",e));
   }
   const prevStart=startGlobalStarListener;
   startGlobalStarListener=function(){prevStart();start();};
   const prevStop=stopGlobalStarListener;
-  stopGlobalStarListener=function(){prevStop();if(unsub)unsub();unsub=null;hide();};
+  stopGlobalStarListener=function(){prevStop();if(unsub)unsub();unsub=null;};
   async function send(active){
     const st=document.getElementById("adminBroadcastStatus");
     const input=document.getElementById("adminBroadcastText");
@@ -7077,11 +7141,11 @@ startGlobalStarListener = function () { _origStartStar(); startGlobalWipeListene
         broadcastId:currentUser.uid+"-"+Date.now(),text:active?text:"cleared",active:active,
         senderUid:currentUser.uid,senderUsername:currentUsername||"Admin",
         createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-      st.textContent=active?"Broadcast sent: it shows for 8 seconds and stays in global chat.":"Broadcast cleared.";
+      st.textContent=active?"Broadcast sent: it stays visible until each player dismisses it.":"Broadcast cleared for future delivery.";
       if(active){
         input.value="";
         try{await dbRef.collection("chatMessages").add({uid:currentUser.uid,username:currentUsername||"Admin",text:text.slice(0,200),isBroadcast:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()});}
-        catch(e2){st.textContent="Banner sent, but the chat copy was blocked. Publish the updated rules.";}
+        catch(e2){st.textContent="Broadcast sent, but the chat copy was blocked. Publish the updated rules.";}
       }
     }catch(e){st.textContent=e.code==="permission-denied"?"Rules blocked it. Publish the updated rules.":(e.message||"Failed.");}
   }
@@ -7168,7 +7232,6 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
   const SEASON1_ENDS=new Date(2027,0,1).getTime();
   const PERKS=[
     {id:"finder",type:"perk",name:"Diamond Finder",max:5,cost:l=>6*Math.pow(2,l),desc:"+3% diamond chance per level on Stars and Billy coins."},
-    {id:"headstart",type:"perk",name:"Head Start",max:3,cost:l=>25*Math.pow(2,l),desc:"After each rebirth, start with +5% of the next rebirth cost per level."},
     {id:"qbonus",type:"perk",name:"Question Bonus",max:3,cost:l=>8*Math.pow(2,l),desc:"Correct math answers extend the ×2 speed by 30s per level."},
     {id:"fever",type:"perk",name:"Fever Extender",max:3,cost:l=>12*Math.pow(2,l),desc:"Each Star adds 10s of Fever per level."},
     {id:"lucky",type:"perk",name:"Lucky Stars",max:3,cost:l=>15*Math.pow(2,l),desc:"Stars appear 10% sooner per level."},
@@ -7451,7 +7514,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
   function after(pub){ applyCos(); lastShown=-1; refresh(); renderInv(); try{window.dmTutCheck&&window.dmTutCheck();}catch(e){} try{save();}catch(e){} if(pub){try{publishLeaderboardEntry(true);}catch(e){}} }
   function equipCos(it,on){ if(on&&it.group)COS.forEach(o=>{if(o.group===it.group&&o.id!==it.id)equipped()[o.id]=false;}); equipped()[it.id]=!!on; }
   function buy(it){
-    const l=it.type==="perk"?lvl(it.id):0, c=pirateFree()?0:(it.type==="use"?useCost(it):(typeof it.cost==="function"?it.cost(l):it.cost));
+    const l=it.type==="perk"?lvl(it.id):0, c=it.type==="use"?useCost(it):(pirateFree()?0:(typeof it.cost==="function"?it.cost(l):it.cost));
     if(D()<c||(it.type==="perk"&&l>=it.max)||(it.type==="cos"&&owned()[it.id]))return;
     if(it.type==="use"&&it.can&&!it.can()){toast(it.cant||"Not available right now.",2600);return;}
     state.diamonds=D()-c;
@@ -7651,7 +7714,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
       const bar=document.createElement("div");bar.className="dm-btnrow";[].concat(btns).forEach(b=>bar.append(b));
       row.append(t,d); if(extra)row.append(extra); row.append(bar); host.append(row);
     };
-    const buyBtn=(c,fn,off)=>{const free=pirateFree(); return makeButton(free?"FREE 🏴‍☠️":"Buy · 💎 "+c,fn,off||(!free&&D()<c),"dm-btn dm-buy"+(free?" dm-free":""));};
+    const buyBtn=(c,fn,off,allowPirateFree=true)=>{const free=allowPirateFree&&pirateFree(); return makeButton(free?"FREE 🏴‍☠️":"Buy · 💎 "+c,fn,off||(!free&&D()<c),"dm-btn dm-buy"+(free?" dm-free":""));};
     const pvBtn=fn=>makeButton("👁 Preview",fn,false,"dm-btn dm-pv");
     // ===== Limiteds: add new limited-time bundles to LIMITEDS (see its comment) =====
     {const live=LIMITEDS.filter(L=>{const b=BUNDLES.find(x=>x.id===L.bundle);return b&&(!L.ends||Date.now()<L.ends||owned()[b.id]);});
@@ -7693,7 +7756,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     // ===== Pirate Shop (only while a Pirate Token is active) =====
     if(pirateFree()){
       head("🏴‍☠️ Pirate Shop"); host.lastElementChild.classList.add("dm-pirate");
-      {const note=document.createElement("p");note.className="dm-desc";note.textContent="You found a Pirate Token! Everything in the whole shop is FREE until it refreshes, and these gold items are only here.";host.append(note);}
+      {const note=document.createElement("p");note.className="dm-desc";note.textContent="You found a Pirate Token! Most Diamond Shop items are FREE until the shop refreshes. Instant-use items still cost diamonds, and these gold items are only here.";host.append(note);}
       COS.filter(o=>o.ltd==="pirate").forEach(it=>{cosCard(it);host.lastElementChild.classList.add("dm-gold-card");});
     }
     // ===== Today's shop =====
@@ -7709,7 +7772,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     PERKS.forEach(it=>{const l=lvl(it.id);
       card(it.name+" ("+l+"/"+it.max+")",it.desc,l>=it.max?makeButton("Maxed",()=>{},true,"dm-btn"):buyBtn(it.cost(l),()=>buy(it)));});
     head("Instant use");
-    USES.forEach(it=>{const n=Number((state.dmUseBuys||{})[it.id])||0; card(it.name,it.desc+" The price rises 1.5× every time you buy it"+(n?" (bought "+n+"×).":"."),buyBtn(useCost(it),()=>buy(it)));});
+    USES.forEach(it=>{const n=Number((state.dmUseBuys||{})[it.id])||0; card(it.name,it.desc+" The price rises 1.5× every time you buy it"+(n?" (bought "+n+"×).":"."),buyBtn(useCost(it),()=>buy(it),false,false));});
     {const vault=BUNDLES.filter(b=>!b.ltd&&b.all);
      if(vault.length){head("Always available");vault.forEach(bundleCard);}}
     if(scroller)scroller.scrollTop=keepTop;
@@ -7923,10 +7986,14 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     state.inventory[gift.id]=(Number(state.inventory[gift.id])||0)+1;
     if(typeof state.bestGeneratorIndex==="number"&&gift.index>state.bestGeneratorIndex)state.bestGeneratorIndex=gift.index;
     lastShown=-1; after(true); refresh();
-    notify("🏴‍☠️ PIRATE TOKEN! The Diamond Shop is free until it refreshes, and you got a "+gift.name+" generator.");
+    notify("🏴‍☠️ PIRATE TOKEN! Most Diamond Shop items are free until refresh (instant-use items still cost diamonds), and you got a "+gift.name+" generator.");
+    if (dbRef && currentUser) dbRef.collection("globalGameEvents").add({
+      eventType:"pirateToken", uid:currentUser.uid, username:currentUsername||"Player",
+      generatorName:gift.name, createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    }).catch(error=>console.warn("Pirate Token announcement failed:",error));
     askConfirm({title:"🏴‍☠️ PIRATE TOKEN FOUND!",confirmText:"Arr!",cancelText:"Close",lines:[
       "You found one of the rarest items in the game (1 in 1,000,000,000 notes).",
-      "• A free gold Pirate Shop, and the WHOLE Diamond Shop is free until it refreshes.",
+      "• A free gold Pirate Shop, and most Diamond Shop items are free until refresh (instant-use items still cost diamonds).",
       "• A "+gift.name+" generator (one tier above your best).",
       "• A pirate badge emoji and the gold Pirate Gold name colour."]});
   }
@@ -7994,10 +8061,10 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
   // Daily claim
   const _daily=claimDaily;
   claimDaily=async function(){const b=dailyInfo&&dailyInfo.lastPeriod;await _daily.apply(this,arguments);if(dailyInfo&&dailyInfo.lastPeriod!==b){const day=Number(dailyInfo.streak)||1;award(2+(day%7===0?5:0)+(day>=30?10:0),"Daily day "+day);}};
-  // Rebirth milestones + Head Start
+  // Rebirth milestones
   const MILE={1:5,5:10,10:15,25:25,50:40,75:60,91:100};
   const _reb=rebirth;
-  rebirth=function(){const b=state.rebirths;_reb.apply(this,arguments);if(state.rebirths>b){if(MILE[state.rebirths])award(MILE[state.rebirths],"Rebirth "+state.rebirths);if(lvl("headstart")){const g=rebirthCost()*0.05*lvl("headstart");state.money+=g;state.lifetime=Math.min(1e300,(Number(state.lifetime)||0)+g);}}};
+  rebirth=function(){const b=state.rebirths;_reb.apply(this,arguments);if(state.rebirths>b){if(MILE[state.rebirths])award(MILE[state.rebirths],"Rebirth "+state.rebirths);}};
   // Level milestones, cosmetics, balance refresh
   let lastLevel=null;
   setInterval(()=>{
