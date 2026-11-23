@@ -406,6 +406,19 @@ body.mode-mobile .notice-area{padding:6px 10px 0}body.mode-mobile .top-hud{paddi
 #genFirstBanner{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2147483646;width:max-content;max-width:min(760px,calc(100vw - 24px));padding:10px 20px;border-radius:12px;text-align:center;font:800 17px/1.35 system-ui,sans-serif;color:#fff;text-shadow:0 0 4px #000,0 0 9px #000;border:2px solid var(--gf-accent,#fff);box-shadow:0 0 26px var(--gf-accent,#fff);animation:gf-in .5s ease-out}
 #genFirstBanner[hidden]{display:none}
 @keyframes gf-in{from{opacity:0;transform:translateX(-50%) translateY(-14px)}to{opacity:1;transform:translateX(-50%)}}
+.sf-confirm{max-width:min(420px,calc(100vw - 24px));padding:18px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text)}
+.sf-confirm::backdrop{background:rgba(0,0,0,.65)}
+.sf-confirm h3{margin:0 0 8px;font-size:20px}.sf-confirm p{margin:6px 0;font-size:15px}
+.sf-confirm-row{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.sf-confirm .sf-primary{background:var(--green,#2e8b57);color:#fff}.sf-confirm .sf-danger{background:#b3261e;color:#fff}
+.team-sec{margin:14px 0;padding:10px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.04)}
+.team-sec h3{margin:0 0 6px}
+.team-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 8px;margin:4px 0;border:1px solid rgba(255,255,255,.15);border-radius:8px;background:rgba(255,255,255,.04)}
+.team-row input,.team-row select{max-width:200px}
+.team-role{font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;background:#555;color:#fff}
+.team-role.owner{background:#b8860b}.team-role.coowner{background:#7b3fd1}.team-role.officer{background:#2b6bd6}
+.team-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:99999;padding:6px 14px;border-radius:20px;background:rgba(20,20,40,.92);color:#ffe066;font-weight:800;border:1px solid #ffe066;transition:opacity .5s}
+.team-toast-out{opacity:0}
 .dm-tut-bar{border-color:#6fc3ff;background:rgba(30,80,150,.38)}.dm-tut-bar strong{color:#aee6ff}
 .dm-dialog-body>.dm-tut-bar{position:sticky;top:0;z-index:5;margin:0 0 10px}
 @keyframes dm-tut-pulse{0%,100%{box-shadow:0 0 0 0 rgba(111,195,255,.85)}50%{box-shadow:0 0 0 7px rgba(111,195,255,0)}}
@@ -801,13 +814,21 @@ html body.dm-snow-chess::before{background-image:conic-gradient(#e9dcc3 25%,#7d5
 @keyframes dmchess{to{background-position:140px 140px}}
 body.dm-f-chess .slot{border:3px solid transparent!important;border-image:conic-gradient(#fff 25%,#111 0 50%,#fff 0 75%,#111 0) 1!important;box-shadow:0 0 8px #0009!important}
 body.dm-cursor-knight,body.dm-cursor-knight *{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='27' font-size='28' fill='white' stroke='black' stroke-width='1'>♞</text></svg>") 6 6,auto!important}
-/* ===== GTA 6 limited bundle ===== */
-body.dm-f-gta-vice,body.dm-f-gta-palm{animation:dm-pulse 1.4s ease-in-out infinite alternate}
-body.dm-f-gta-vice .slot{border-color:color-mix(in srgb,#ff2e93 calc(var(--dm-pulse)*100%),#ffa63d)!important;outline-color:#2a0638!important;box-shadow:0 0 calc(6px + var(--dm-pulse)*12px) color-mix(in srgb,#ff2e93 calc(var(--dm-pulse)*100%),#ffa63d),inset 0 0 10px #ff2e9340!important}
-body.dm-f-gta-palm .slot{border-color:color-mix(in srgb,#19f6d2 calc(var(--dm-pulse)*100%),#b8ff4a)!important;outline-color:#04201c!important;box-shadow:0 0 calc(6px + var(--dm-pulse)*12px) color-mix(in srgb,#19f6d2 calc(var(--dm-pulse)*100%),#b8ff4a),inset 0 0 10px #19f6d233!important}
-body.dm-star-gta .bonus-star:not(.diamond-star):not(.hyper-star){background:radial-gradient(circle at 40% 35%,#fff 0,#ffd36b 25%,#ff4fa8 62%,#7a1fa8 100%)!important;color:#fff!important;border:2px solid #fff!important;text-shadow:0 0 6px #ff2e93!important;box-shadow:0 0 14px #ff4fa8,0 0 28px #4de1ff!important}
-body.dm-cursor-palm,body.dm-cursor-palm *{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='26' font-size='26'>🌴</text></svg>") 6 6,auto!important}
-body.dm-ov-gta::after{background:linear-gradient(180deg,#ff4fa826,#7a2be22a 55%,#19f6d226);mix-blend-mode:screen}
+/* ===== Thunderstruck collection ===== */
+body.dm-f-ts-bolt,body.dm-f-ts-static{animation:dm-pulse .9s ease-in-out infinite alternate}
+body.dm-f-ts-bolt .slot{border-color:color-mix(in srgb,#7de8ff calc(var(--dm-pulse)*100%),#ffe94d)!important;outline-color:#06121f!important;box-shadow:0 0 calc(6px + var(--dm-pulse)*16px) color-mix(in srgb,#7de8ff calc(var(--dm-pulse)*100%),#ffe94d),inset 0 0 10px #7de8ff33!important}
+body.dm-f-ts-static .slot{border-color:color-mix(in srgb,#b57bff calc(var(--dm-pulse)*100%),#ffffff)!important;outline-color:#120a26!important;box-shadow:0 0 calc(5px + var(--dm-pulse)*12px) color-mix(in srgb,#b57bff calc(var(--dm-pulse)*100%),#ffffff),inset 0 0 10px #b57bff33!important}
+body.dm-star-ts .bonus-star:not(.diamond-star):not(.hyper-star){background:radial-gradient(circle at 40% 35%,#fff 0,#ffe94d 30%,#ffb300 62%,#3b5bdb 100%)!important;color:#1b1500!important;border:2px solid #fff!important;text-shadow:0 0 6px #fff!important;box-shadow:0 0 14px #ffe94d,0 0 28px #4d9bff!important}
+body.dm-cursor-bolt,body.dm-cursor-bolt *{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='26' font-size='26'>⚡</text></svg>") 6 6,auto!important}
+body.dm-ov-ts::after{background:linear-gradient(180deg,#0a1a4a33,#1b2a5c26 55%,#7de8ff1a);mix-blend-mode:screen}
+/* ===== Pirate collection (free with a Pirate Token) ===== */
+body.dm-f-pr-gold{animation:dm-pulse 1.3s ease-in-out infinite alternate}
+body.dm-f-pr-gold .slot{border-color:color-mix(in srgb,#ffd54a calc(var(--dm-pulse)*100%),#b8860b)!important;outline-color:#1a1200!important;box-shadow:0 0 calc(6px + var(--dm-pulse)*14px) #ffb300,inset 0 0 10px #ffd54a40!important}
+body.dm-star-pr .bonus-star:not(.diamond-star):not(.hyper-star){background:radial-gradient(circle at 40% 35%,#fff7c2 0,#ffd54a 35%,#b8860b 100%)!important;color:#3a2a00!important;border:2px solid #fff3b0!important;box-shadow:0 0 14px #ffd54a!important}
+body.dm-cursor-prflag,body.dm-cursor-prflag *{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='26' font-size='26'>🏴‍☠️</text></svg>") 6 6,auto!important}
+body.dm-ov-pr::after{background:linear-gradient(180deg,#ffd54a22,#b8860b22 60%,#ffb30022);mix-blend-mode:screen}
+.dm-pirate{color:#ffd54a!important;text-shadow:0 0 8px #b8860b}
+.dm-gold-card{border-color:#ffd54a!important;background:linear-gradient(135deg,#2a1f06,#4a3500)!important;box-shadow:0 0 12px #ffb30066}
 /* shop: obvious entry, preview */
 .dm-hero{background:linear-gradient(120deg,#062a4d,#0e72c9,#062a4d);background-size:200% 100%;animation:dm-sheen 5s linear infinite;border:3px solid #7fd4ff!important;box-shadow:0 0 calc(8px + var(--dm-pulse)*14px) #4fd0ff!important;text-align:center;padding:14px!important}
 @keyframes dm-sheen{to{background-position:-200% 0}}
@@ -989,6 +1010,7 @@ html.reduced-motion body[class*="dm-star-"] .bonus-star.hyper-star:not(.diamond-
       <button id="diamondHeaderBtn" type="button">💎 Diamond Shop</button>
       <button id="statsOpenBtn" type="button">Stats</button>
       <button id="hofOpenBtn" type="button">🏆 Hall of Fame</button>
+      <button id="teamOpenBtn" type="button">👥 Team</button>
               <button id="giftsOpenBtn" type="button">Gifts<span class="activity-badge" id="giftsAvailableBadge" aria-label="Pending gifts" hidden>!</span></button>
       <button id="logoutBtn" type="button">Log out</button>
     </div>
@@ -1000,6 +1022,11 @@ html.reduced-motion body[class*="dm-star-"] .bonus-star.hyper-star:not(.diamond-
     <p class="dm-intro">Earn diamonds: math question 1 · Star 8% (Hyper Star 2) · Billy coin 30% · crate challenge 1+ · daily 2 (+5 every 7th day) · achievement 1 · every 10 levels 2 · rebirth milestones · admin events. Diamonds can't be gifted or traded.</p>
     <div id="diamondShopList" class="dm-grid"></div>
   </div>
+</dialog>
+<dialog id="teamDialog" class="stats-dialog hof-dialog">
+  <div class="panel-head"><h2>👥 Team</h2><button id="teamCloseBtn" type="button">Close</button></div>
+  <p class="muted small" id="teamStatus" role="status" aria-live="polite"></p>
+  <div id="teamBody" class="hof-body"></div>
 </dialog>
 <dialog id="hofDialog" class="stats-dialog hof-dialog">
   <div class="panel-head"><h2>🏆 Hall of Fame</h2><button id="hofCloseBtn" type="button">Close</button></div>
@@ -1238,6 +1265,14 @@ html.reduced-motion body[class*="dm-star-"] .bonus-star.hyper-star:not(.diamond-
             <div class="settings-options">
             <label class="setting-row" id="annStyleRow" hidden><span><strong>Announcement style (owner)</strong><small>Free style for your rebirth and multiplier announcements in chat.</small><select id="annStyleSelect"></select></span></label>
             <div class="setting-row" id="deviceModeRow"><span><strong>Layout</strong><small>Choose the layout that fits your device. Misclicked on the first screen? Change it here (saved on this device only).</small><select id="deviceModeSelect" aria-label="Layout"><option value="auto">Auto</option><option value="desktop">Desktop</option><option value="mobile">Mobile</option></select></span></div>
+            <div class="setting-row" id="accountRow"><span><strong>Account</strong><small>Change your username or password. You need your current password.</small>
+              <input id="acctCurrentPw" type="password" autocomplete="current-password" placeholder="Current password" aria-label="Current password">
+              <input id="acctNewName" type="text" maxlength="20" autocomplete="off" placeholder="New username" aria-label="New username">
+              <button id="acctChangeNameBtn" type="button">Change username</button>
+              <input id="acctNewPw" type="password" autocomplete="new-password" placeholder="New password (6+ characters)" aria-label="New password">
+              <input id="acctNewPw2" type="password" autocomplete="new-password" placeholder="Repeat the new password" aria-label="Repeat the new password">
+              <button id="acctChangePwBtn" type="button">Change password</button>
+              <small id="acctStatus" role="status" aria-live="polite"></small></span></div>
             <div class="setting-row" id="dmTutRow"><span><strong>Diamond Shop tutorial</strong><small>Replay the guide to buying a theme, equipping it and saving looks as Loadouts.</small><button id="dmTutReplayBtn" type="button">Start tutorial</button></span></div>
             <label class="setting-row" for="lowPerformanceToggle">
               <input id="lowPerformanceToggle" type="checkbox">
@@ -1341,6 +1376,17 @@ html.reduced-motion body[class*="dm-star-"] .bonus-star.hyper-star:not(.diamond-
     <div class="muted small" id="adminAllStatus" role="status" aria-live="polite"></div>
     <div class="muted small" id="adminStarEveryoneStatus" role="status" aria-live="polite"></div>
     <div class="muted small" id="adminGiftEveryoneStatus" role="status" aria-live="polite"></div>
+  </div>
+  <div class="adm-card adm-box"><h3>🏴‍☠️ Pirate Token</h3>
+    <div class="muted small">Gives YOU a Pirate Token right now, so you can test the Pirate Shop and the free shop. It only changes your own save.</div>
+    <div class="adm-row"><button id="adminPirateBtn" type="button">Give myself a Pirate Token</button></div>
+  </div>
+  <div class="adm-card adm-box"><h3>🔑 Accounts</h3>
+    <div class="muted small">Change a player's username or set them a new password. These run on the secure server.</div>
+    <div class="adm-row"><input id="adminAcctUser" type="text" maxlength="20" autocomplete="off" placeholder="Player's current username" aria-label="Player's current username"></div>
+    <div class="adm-row"><input id="adminAcctNewName" type="text" maxlength="20" autocomplete="off" placeholder="New username" aria-label="New username"><button id="adminAcctRenameBtn" type="button">Change username</button></div>
+    <div class="adm-row"><input id="adminAcctNewPw" type="text" autocomplete="off" placeholder="New password (6+ characters)" aria-label="New password"><button id="adminAcctPwBtn" type="button">Set password</button></div>
+    <div class="muted small" id="adminAcctStatus" role="status" aria-live="polite"></div>
   </div>
   <div class="adm-card adm-box"><h3>🏆 Hall of Fame</h3>
     <div class="muted small">Correct history from before 1.4: set who really was first (optional date), or clear a record so the next qualifying player claims it.</div>
@@ -1449,7 +1495,7 @@ const PERMANENT_CASH_MULTIPLIER = 2;
 const NEW_ACCOUNT_BOOST_DURATION_MS = 15 * 60 * 1000;
 const PERSONAL_FEVER_NOTE_TARGET = 100000;
 const PERSONAL_FEVER_DURATION_MS = 2 * 60 * 1000;
-const GAME_VERSION = "1.5";
+const GAME_VERSION = "1.6";
 const GLOBAL_BOOST_MILESTONES = [
   { cost: 1e6, multiplier: 1.2 }, { cost: 1e7, multiplier: 1.4 },
   { cost: 1e8, multiplier: 1.6 }, { cost: 1e9, multiplier: 1.8 },
@@ -1720,7 +1766,7 @@ const UPDATE_HISTORY = [
   },
   {
     version: "1.5",
-    status: "Current",
+    status: "Previous",
     changes: [
       "New Monthly cash leaderboard: it shows the cash everyone earned this month and resets on the 1st (UTC). The top earner of each month is added to the Hall of Fame under the month's name, for example November 2026.",
       "Hall of Fame: generators you have not discovered yet now show as ??? (the player who claimed the record is still shown).",
@@ -1729,6 +1775,22 @@ const UPDATE_HISTORY = [
       "Stronger chat moderation: words stuck to other words, stretched letters, split letters and look-alike characters are now caught, and certain word combinations are blocked even when each word is fine on its own.",
       "The Diamond Shop now shows a small Today's shop that changes once a day, with a countdown timer, instead of one very long list.",
       "One-time consumables (Instant Fever, Call a Star, Call a Hyper Star) now cost 1.5× more each time you buy them.",
+    ]
+  },
+  {
+    version: "1.6",
+    status: "Current",
+    changes: [
+      "New 👥 Teams: create or join a team of 4 players, upgrade it up to 15 slots, earn Team Upgrade Coins from notes, Stars and Fevers, and buy team upgrades that help every member.",
+      "New extremely rare 🏴‍☠️ Pirate Token (1 in 1,000,000,000 per note): it unlocks a free gold Pirate Shop, makes the whole Diamond Shop free until it refreshes, and gives a generator one tier above your best.",
+      "The GTA 6 cosmetics are gone. New ⚡ Thunderstruck collection: thunder, lightning, storms and electricity.",
+      "The Collector's Vault is gone: every item now has its own price, and the whole shop can no longer be bought in one go.",
+      "Your Inventory now has a Bundles section, so you can equip a whole bundle you own in one click.",
+      "Reset Game is now a real full reset. Your Alpha generators and cosmetic bundles are kept, everything else is wiped, and you are removed from all leaderboards. Bans also remove a player from every leaderboard.",
+      "You can now change your username and password in Settings. Admins can also change a player's username or password.",
+      "Global broadcasts and announcements now arrive almost instantly, and no longer depend on your device clock.",
+      "Hall of Fame announcements are more reliable.",
+      "Buy All now asks you to confirm, showing which generator, how many, and the total cost.",
     ]
   }
 ];
@@ -1811,6 +1873,9 @@ function initFirebase() {
     if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
     authRef = firebase.auth();
     dbRef = firebase.firestore();
+    // Some networks and antivirus programs hold Firestore's streaming connection back for a minute or two, which delayed
+    // every global message. This lets the SDK fall back to long polling quickly instead.
+    try { dbRef.settings({ experimentalAutoDetectLongPolling: true, merge: true }); } catch (e) { /* settings can only be set once */ }
     firebaseReady = Boolean(authRef && dbRef);
     try {
       functionsRef = firebase.app().functions("us-central1");
@@ -2520,6 +2585,7 @@ function resetLeaderboardWriteMemory() {
 
 async function publishLeaderboardEntry(force = false) {
   if (!currentUser || !dbRef || !leaderboardPrivacyLoaded || !cloudSaveReady || acSuspicious) return false;
+  if (state.lbHiddenAfterReset) { if ((Number(state.lifetime) || 0) < 1000) return true; state.lbHiddenAfterReset = false; }
   const nowMs = Date.now();
   const fullDue = force || nowMs - lastLeaderboardPublishAt >= LEADERBOARD_MIN_MS;
   const cashDue = nowMs - lastLeaderboardCashAt >= LEADERBOARD_CASH_MIN_MS;
@@ -2665,6 +2731,7 @@ function monthlyCashNow() { // cash earned since the first time this month the g
 let lastMonthlyValue = null, lastMonthlyKey = "", lastMonthlyAt = 0;
 async function publishMonthlyCash() {
   if (!currentUser || !dbRef || !leaderboardPrivacyLoaded || !cloudSaveReady || acSuspicious || document.hidden) return;
+  if (state.lbHiddenAfterReset) return;
   const key = utcMonthKey(), ref = dbRef.collection("monthlyCash").doc(key).collection("entries").doc(currentUser.uid);
   try {
     if (hideFromLeaderboard) { if (lastMonthlyValue !== -1) { await ref.delete(); lastMonthlyValue = -1; } return; }
@@ -2799,7 +2866,7 @@ const CHAT_BOUNDARY = new Set([
   ...chatEndings("ass", "s", "es", "y"), ...chatEndings("arse", "s"), ...chatEndings("damn", "s", "ed", "ing", "it"), "dammit",
   ...chatEndings("hell", "s"), ...chatEndings("crap", "s", "py", "ped", "ping"), ...chatEndings("dick", "s", "heads"),
   ...chatEndings("cock", "s"), ...chatEndings("prick", "s"), ...chatEndings("fag", "s"), ...chatEndings("fuk", "s"),
-  ...chatEndings("fck", "s"), "fcuk", "fuq", "sht", "shyt", "biatch", "wtf", "stfu", "kys", "tits", "titty"
+  ...chatEndings("fck", "s"), "fcuk", "fuq", "sht", "shyt", "biatch", "azz", "wtf", "stfu", "kys", "tits", "titty"
 ]);
 const CHAT_COMBOS = [
   { gap: 2, seq: [["kill", "kil", "hang", "unalive", "neck", "shoot", "drown"], ["yourself", "urself", "yrself", "youself", "yourselves", "urselfs", "yourselfs"]] },
@@ -2862,7 +2929,7 @@ function chatComboEnd(norms, combo, start) {
 
 function moderateChatText(value) {
   const text = String(value);
-  const re = /[\p{L}\p{N}]+(?:[^\p{L}\p{N}\s]+[\p{L}\p{N}]+)*/gu;
+  const re = /[$@|+*]*[\p{L}\p{N}]+(?:[^\p{L}\p{N}\s]+[\p{L}\p{N}]+)*/gu; // may start with look-alike symbols like $ and @
   const toks = [];
   let m;
   while ((m = re.exec(text))) toks.push({ s: m.index, e: m.index + m[0].length, raw: m[0], n: normalizeChatToken(m[0]) });
@@ -3078,19 +3145,38 @@ function startCommunityListeners() {
 }
 
 async function sendGlobalRebirthAnnouncement(rebirthCount) {
-  if (!currentUser || !dbRef || rebirthCount < 10) return;
+  // Rebirths 16–30 appear in global chat. Rebirths 31+ appear in chat
+  // and trigger a global banner for everyone currently online.
+  if (!currentUser || !dbRef || rebirthCount < 16) return;
+  const username = currentUsername || "Player";
   try {
     const messageRef = dbRef.collection("chatMessages").doc();
     await messageRef.set({
       uid: currentUser.uid,
-      username: currentUsername || "Player",
-      text: (currentUsername || "Player") + " has reached rebirth " + rebirthCount + "!",
+      username,
+      text: username + " has reached rebirth " + rebirthCount + "!",
       isAnnouncement: true,
       ...(window.dmAnnFields ? window.dmAnnFields() : {}),
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
   } catch (e) {
-    console.warn("Could not send global rebirth announcement:", e);
+    console.warn("Could not send global rebirth chat announcement:", e);
+  }
+
+  if (rebirthCount >= 31) {
+    try {
+      // One immutable document per player/milestone prevents duplicate broadcasts.
+      await dbRef.collection("rebirthBroadcasts")
+        .doc(currentUser.uid + "-" + rebirthCount)
+        .set({
+          uid: currentUser.uid,
+          username,
+          rebirth: rebirthCount,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+    } catch (e) {
+      console.warn("Could not send global rebirth broadcast:", e);
+    }
   }
 }
 
@@ -3399,6 +3485,7 @@ function xpRequiredForLevel(level) {
 const PASSIVE_CASH_MAX_ELAPSED_MS = 8 * 60 * 60 * 1000;
 
 const freshState = () => ({
+  teamId: "", teamPendingCoins: 0, teamNoteProgress: 0,
   genIdsV2: true,
   money: 10,
   lifetime: 0,
@@ -3555,7 +3642,7 @@ function generatorSpeedMultiplier() {
     * temporaryGeneratorSpeedMultiplier() * starDoubleSpeedMultiplier()
     * questionGeneratorSpeedMultiplier() * globalContributionSpeedMultiplier()
     * personalFeverSpeedMultiplier() * newAccountGeneratorSpeedMultiplier()
-    * weekendGeneratorSpeedMultiplier();
+    * weekendGeneratorSpeedMultiplier() * teamSpeedMultiplier();
 }
 function stonksCashPerSecond() {
   if (state.upgrades.stonks !== 1 || state.generatorsDisabledUntil > Date.now()) return 0;
@@ -3653,12 +3740,12 @@ function baseIncome() { return state.slots.reduce((sum, slot) => sum + (slot ? g
 function noteDuplicationExpectedMultiplier() { return 1 + state.upgrades.noteDuplication * 0.05; }
 function totalIncome() {
   return baseIncome() * effectiveMultiplier() * generatorSpeedMultiplier()
-    * PERMANENT_CASH_MULTIPLIER * noteDuplicationExpectedMultiplier() / tickIntervalSeconds()
+    * PERMANENT_CASH_MULTIPLIER * teamCashMultiplier() * noteDuplicationExpectedMultiplier() / tickIntervalSeconds()
     + stonksCashPerSecond();
 }
 function multiplierDropChance(generator) {
   const baseChance = Math.min(1, 0.0005 * (generator.index + 1) * Math.pow(0.95, effectiveMultiplier() - 1));
-  return 1 - Math.pow(1 - baseChance, 1 + state.upgrades.multiChance * 0.25 + claimedAchievementCount("cash") * 0.01);
+  return 1 - Math.pow(1 - baseChance, 1 + state.upgrades.multiChance * 0.25 + claimedAchievementCount("cash") * 0.01 + teamMultiChanceBonus());
 }
 
 function notify(message, error = false, taskComplete = false) {
@@ -3682,6 +3769,7 @@ function notify(message, error = false, taskComplete = false) {
   }, 6500);
 }
 function activatePersonalFever() {
+  teamFeverStarted();
   const now = Date.now();
   const hyperFever = state.hyperFeverNext || Math.random() < 0.1;
   state.hyperFeverNext = false;
@@ -3732,6 +3820,7 @@ function spawnStar(position = null, isBonus = false, forceHyper = false, forceDi
     if (!$("tasksTabPanel").hidden) renderTasks();
     state.genSpeedBoostUntil = Math.max(state.genSpeedBoostUntil, Date.now() + PERSONAL_FEVER_DURATION_MS);
     const isHyperStar = star.classList.contains("hyper-star");
+  teamStarCollected(isHyperStar);
     let resultMessage;
     if (star.classList.contains("diamond-star")) {
       const gems = 3 + Math.floor(Math.random() * 3);
@@ -4072,7 +4161,7 @@ function makeShopRow(generator, mode, mystery = false) {
     const earn = document.createElement("span");
     earn.className = "generator-earn";
     earn.textContent = cash(generator.income * effectiveMultiplier() * generatorSpeedMultiplier()
-      * PERMANENT_CASH_MULTIPLIER * noteDuplicationExpectedMultiplier() / tickIntervalSeconds()) + "/sec";
+      * PERMANENT_CASH_MULTIPLIER * teamCashMultiplier() * noteDuplicationExpectedMultiplier() / tickIntervalSeconds()) + "/sec";
     const xpEarn = document.createElement("span");
     xpEarn.className = "generator-xp";
     xpEarn.textContent = number(generator.xpPerSecond) + " XP/sec";
@@ -4357,34 +4446,42 @@ function startAdminGrantListener() {
 
 // ===== Global announcement: first player to BUY each top-tier generator =====
 const GLOBAL_FIRST_MIN_INDEX = GENERATORS.find(g => g.id === "almighty").index; // generators from this one up are announced
-let genFirstUnsub = null;
+let genFirstUnsub = null, rebirthBroadcastUnsub = null;
 const genFirstClaimed = new Set(), genFirstTried = new Set(), genFirstQueue = [], genFirstData = new Map();
 let genFirstBusy = false;
 function genFirstLabel(g) { return /generator$/i.test(g.name) ? g.name : g.name + " Generator"; }
 function nextGenFirst() {
+  if (document.hidden) { genFirstBusy = false; return; } // show it as soon as the tab is visible again
   const item = genFirstQueue.shift();
   if (!item) { genFirstBusy = false; return; }
   genFirstBusy = true;
-  let el = $("genFirstBanner");
-  if (!el) { el = document.createElement("div"); el.id = "genFirstBanner"; el.hidden = true; document.body.appendChild(el); }
-  if (item.text) {
-    el.style.background = "linear-gradient(90deg,#b8860b,#ffd54a,#b8860b)";
-    el.style.color = "#241800";
-    el.style.setProperty("--gf-accent", "#fff3b0");
-    el.textContent = item.text;
-  } else {
-    const g = item.g;
-    el.style.color = "";
-    el.style.background = "linear-gradient(90deg," + (g.cycleFrom || g.color) + "," + g.color + "," + (g.cycleTo || g.accent || g.color) + ")";
-    el.style.setProperty("--gf-accent", g.accent || g.color);
-    el.textContent = "GLOBAL: " + item.username + " has bought the first " + genFirstLabel(g) + "!";
+  try {
+    let el = $("genFirstBanner");
+    if (!el) { el = document.createElement("div"); el.id = "genFirstBanner"; el.hidden = true; document.body.appendChild(el); }
+    if (item.text) {
+      el.style.background = item.bg || "linear-gradient(90deg,#b8860b,#ffd54a,#b8860b)";
+      el.style.color = item.color || "#241800";
+      el.style.setProperty("--gf-accent", item.accent || "#fff3b0");
+      el.textContent = item.text;
+    } else {
+      const g = item.g;
+      el.style.color = "";
+      el.style.background = "linear-gradient(90deg," + (g.cycleFrom || g.color) + "," + g.color + "," + (g.cycleTo || g.accent || g.color) + ")";
+      el.style.setProperty("--gf-accent", g.accent || g.color);
+      el.textContent = "GLOBAL: " + item.username + " has bought the first " + genFirstLabel(g) + "!";
+    }
+    el.hidden = false;
+    setTimeout(() => { el.hidden = true; setTimeout(nextGenFirst, 500); }, 10000);
+  } catch (e) {
+    console.error("Could not show the global banner:", e);
+    genFirstBusy = false; // never leave the queue stuck
   }
-  el.hidden = false;
-  setTimeout(() => { el.hidden = true; setTimeout(nextGenFirst, 500); }, 10000);
 }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !genFirstBusy) nextGenFirst(); });
 function stopGenFirstListener() {
   if (genFirstUnsub) genFirstUnsub();
-  genFirstUnsub = null;
+  if (rebirthBroadcastUnsub) rebirthBroadcastUnsub();
+  genFirstUnsub = null; rebirthBroadcastUnsub = null;
   genFirstClaimed.clear(); genFirstTried.clear(); genFirstData.clear();
   stopHallOfFameListener();
 }
@@ -4409,6 +4506,23 @@ function startGenFirstListener() {
     });
     if ($("hofDialog") && $("hofDialog").open) renderHallOfFame();
   }, error => console.error("Generator firsts listener failed:", error));
+
+  // Rebirth 31+ announcements use the same global banner queue as first-to-buy notices.
+  let initialRebirthBroadcasts = true;
+  rebirthBroadcastUnsub = dbRef.collection("rebirthBroadcasts").onSnapshot(snapshot => {
+    const initial = initialRebirthBroadcasts;
+    initialRebirthBroadcasts = false;
+    if (initial) return; // Do not replay old milestones to players joining later.
+    snapshot.docChanges().forEach(change => {
+      if (change.type !== "added") return;
+      const d = change.doc.data();
+      if (typeof d.username !== "string" || !Number.isInteger(d.rebirth) || d.rebirth < 31) return;
+      genFirstQueue.push({
+        text: "🌟 GLOBAL: " + d.username + " has reached Rebirth " + d.rebirth + "!"
+      });
+      if (!genFirstBusy) nextGenFirst();
+    });
+  }, error => console.error("Rebirth broadcast listener failed:", error));
   startHallOfFameListener();
 }
 function maybeClaimGeneratorFirst(g, backfill = false) {
@@ -5311,7 +5425,7 @@ function renderSlots() {
     if (slot) {
       const g = getGenerator(slot.id);
       const earnings = cash(g.income * effectiveMultiplier() * generatorSpeedMultiplier()
-        * PERMANENT_CASH_MULTIPLIER * noteDuplicationExpectedMultiplier() / tickIntervalSeconds());
+        * PERMANENT_CASH_MULTIPLIER * teamCashMultiplier() * noteDuplicationExpectedMultiplier() / tickIntervalSeconds());
       const incomeEl = button.querySelector(".gen-income");
       if (incomeEl.textContent !== earnings + "/s") {
         incomeEl.textContent = earnings + "/s";
@@ -5327,7 +5441,7 @@ function renderSlotEarnings() {
     const generator = getGenerator(button.dataset.generatorId);
     if (!generator) return;
     const earnings = cash(generator.income * effectiveMultiplier() * generatorSpeedMultiplier()
-      * PERMANENT_CASH_MULTIPLIER * noteDuplicationExpectedMultiplier() / tickIntervalSeconds());
+      * PERMANENT_CASH_MULTIPLIER * teamCashMultiplier() * noteDuplicationExpectedMultiplier() / tickIntervalSeconds());
     const incomeEl = button.querySelector(".gen-income");
     const text = earnings + "/s";
     if (incomeEl.textContent !== text) {
@@ -5395,7 +5509,7 @@ function updateShopBuyButtons() {
     const earnings = row.querySelector(".generator-earn");
     if (earnings) {
       earnings.textContent = cash(generator.income * effectiveMultiplier() * generatorSpeedMultiplier()
-        * PERMANENT_CASH_MULTIPLIER * noteDuplicationExpectedMultiplier() / tickIntervalSeconds()) + "/sec";
+        * PERMANENT_CASH_MULTIPLIER * teamCashMultiplier() * noteDuplicationExpectedMultiplier() / tickIntervalSeconds()) + "/sec";
     }
     const xp = row.querySelector(".generator-xp");
     if (xp) xp.textContent = number(generator.xpPerSecond) + " XP/sec";
@@ -5487,10 +5601,44 @@ function maxAffordable(generator) {
   return Math.max(0, Math.min(1000000, Number.MAX_SAFE_INTEGER - owned(generator.id),
     Math.floor(state.money / price)));
 }
-function buyMax(id) {
+// ===== Themed confirmation dialog (1.6): returns a Promise<boolean> =====
+function askConfirm({ title = "Are you sure?", lines = [], confirmText = "Confirm", cancelText = "Cancel", danger = false } = {}) {
+  return new Promise(resolve => {
+    const dlg = document.createElement("dialog");
+    dlg.className = "sf-confirm";
+    const h = document.createElement("h3"); h.textContent = title; dlg.append(h);
+    lines.filter(Boolean).forEach(text => { const p = document.createElement("p"); p.textContent = text; dlg.append(p); });
+    const row = document.createElement("div"); row.className = "sf-confirm-row";
+    const no = document.createElement("button"); no.type = "button"; no.textContent = cancelText;
+    const yes = document.createElement("button"); yes.type = "button"; yes.textContent = confirmText; yes.className = danger ? "sf-danger" : "sf-primary";
+    let result = false;
+    no.addEventListener("click", () => dlg.close());
+    yes.addEventListener("click", () => { result = true; dlg.close(); });
+    dlg.addEventListener("close", () => { dlg.remove(); resolve(result); });
+    dlg.addEventListener("cancel", () => { result = false; });
+    row.append(no, yes); dlg.append(row);
+    document.body.append(dlg);
+    dlg.showModal();
+    no.focus();
+  });
+}
+async function buyMax(id) {
   const g = getGenerator(id);
   const quantity = maxAffordable(g);
   if (!g || !Number.isSafeInteger(quantity) || quantity < 1) return;
+  const totalCost = generatorPrice(g) * quantity;
+  const confirmed = await askConfirm({
+    title: "Buy all?",
+    lines: ["Generator: " + g.name, "Amount: " + quantity.toLocaleString("en-CA"), "Total cost: " + cash(totalCost), "You will spend that amount of your cash."],
+    confirmText: "Buy " + quantity.toLocaleString("en-CA")
+  });
+  if (!confirmed) return;
+  // Recheck after the confirmation in case the game state changed while the dialog was open.
+  const currentQuantity = maxAffordable(g);
+  if (currentQuantity < quantity) {
+    notify("Your available cash changed. Please review the new Buy all amount.", true);
+    return;
+  }
   buy(id, quantity);
 }
 function buy(id, quantity = 1) {
@@ -5692,7 +5840,7 @@ function clickSlot(index) {
     const g = getGenerator(slot.id);
     const refund = Math.floor(generatorSellBase(g) * 0.7);
     showModal(g.name, "This generator earns " + cash(g.income * effectiveMultiplier() * generatorSpeedMultiplier()
-      * PERMANENT_CASH_MULTIPLIER * noteDuplicationExpectedMultiplier() / tickIntervalSeconds())
+      * PERMANENT_CASH_MULTIPLIER * teamCashMultiplier() * noteDuplicationExpectedMultiplier() / tickIntervalSeconds())
       + " per second. You can return it to inventory or sell it now for " + cash(refund) + ".", [
       ["Return to inventory", () => {
         state.slots[index] = null;
@@ -6901,13 +7049,17 @@ startGlobalStarListener = function () { _origStartStar(); startGlobalWipeListene
   function start(){
     if(unsub)unsub();unsub=null;hide();
     if(!currentUser||!dbRef)return;
+    let firstSnap=true,lastId="";
     unsub=dbRef.collection("adminBroadcasts").doc("current").onSnapshot(s=>{
+      const initial=firstSnap; firstSnap=false;
       if(!s.exists)return hide();
       const d=s.data();
-      if(!d.active||typeof d.text!=="string"||!d.createdAt||!d.createdAt.toMillis)return hide();
-      const left=8000-(Date.now()-d.createdAt.toMillis());
-      if(left<=0)return hide();
-      show(d.text,left);
+      if(!d.active||typeof d.text!=="string")return hide();
+      if(d.broadcastId&&d.broadcastId===lastId)return; // same message, nothing new
+      const ts=d.createdAt&&d.createdAt.toMillis?d.createdAt.toMillis():Date.now(); // our own write has no server time yet
+      lastId=d.broadcastId||"";
+      if(initial&&Date.now()-ts>20000)return hide(); // an old message from before we joined
+      show(d.text,10000); // a NEW message always shows in full, whatever this device's clock says
     },e=>console.error("Broadcast listener failed:",e));
   }
   const prevStart=startGlobalStarListener;
@@ -7006,10 +7158,11 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     gold:{name:"Royal Gold",e:"👑",c:["#fff3b0","#ffc83d","#b8860b","#fff3b0"],anim:true},
     cyan:{name:"Frostbite",e:"🧊",c:["#e8fdff","#5ee0ff","#3a8dff"]},
     purple:{name:"Witchcraft",e:"🔮",c:["#d18bff","#7b2dff","#ff5de0","#d18bff"],anim:true},
-    pink:{name:"Cherry Blossom",e:"🌸",c:["#ffe0f0","#ff7fc0","#ff4fa0"]}
+    pink:{name:"Cherry Blossom",e:"🌸",c:["#ffe0f0","#ff7fc0","#ff4fa0"]},
+    pirate:{name:"Pirate Gold",e:"🏴‍☠️",c:["#fff3b0","#ffd23f","#c78a00","#fff3b0"],anim:true}
   };
-  const TT={hunter:["Star Hunter",50],rebirthed:["Rebirthed",60],baron:["Diamond Baron",100],billy:["Billy's Pal",50],owl:["Night Owl",50]};
-  const BI={fire:"🔥",gem:"💎",dragon:"🐉",clover:"🍀",moon:"🌙",bolt:"⚡"};
+  const TT={hunter:["Star Hunter",50],rebirthed:["Rebirthed",60],baron:["Diamond Baron",100],billy:["Billy's Pal",50],owl:["Night Owl",50],pirate:["Pirate",0]};
+  const BI={fire:"🔥",gem:"💎",dragon:"🐉",clover:"🍀",moon:"🌙",bolt:"⚡",pirate:"🏴‍☠️"};
   // (leaderboard flairs were removed in 1.0.1: leaderboard colours now come from rebirths)
   const AN={gold:["🎉","#ffd43b"],frost:["❄️","#8fd3ff"],pink:["💖","#ff8ad8"],clover:["🍀","#69db7c"]};
   const SEASON1_ENDS=new Date(2027,0,1).getTime();
@@ -7033,22 +7186,24 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
   const WAVE=o=>'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 60\'><path d=\'M0 30 Q50 0 100 30 T200 30 T300 30 T400 30 V60 H0Z\' fill=\'%23ffffff\' fill-opacity=\''+o+'\'/></svg>")';
   const RAYS="repeating-linear-gradient(105deg,transparent 0 90px,#bfeaff26 120px,transparent 170px)";
   const BGS=[
+    ["pr-gold","Treasure Cove",50,"A golden cove with gold dust drifting up from the treasure.","linear-gradient(180deg,#1a1200 0%,#4a3300 40%,#8a6000 75%,#d4a017 100%)",[{n:6,rx:2,ry:2,cols:["#ffd54a","#fff3b0","#ffb300"],tw:180,th:220,sx:.1,sy:-.4,m:1}],32],
+    ["ts-storm","Storm Front",55,"Dark storm clouds with rain streaks and a lightning flash every few seconds.","linear-gradient(180deg,#0b0d1a 0%,#1b2140 35%,#2c3563 65%,#46508a 100%)",[{n:6,rx:1,ry:6,cols:["#9fb6ff","#cfe0ff"],tw:120,th:150,sx:-.1,sy:1.2,m:1}],3],
+    ["ts-thunderhead","Thunderhead",55,"A towering purple thundercloud crackling with yellow sparks.","linear-gradient(180deg,#07070f 0%,#141433 40%,#2a1d66 75%,#4a2fa8 100%)",[{n:5,rx:2,ry:2,cols:["#ffe94d","#fff6a8","#7de8ff"],tw:200,th:240,sx:.1,sy:-.3,m:1}],34],
+    ["ts-volt","Voltage Grid",55,"A black-and-cyan electric field with arcs of blue sparks.","linear-gradient(180deg,#02060c 0%,#06223a 50%,#0a4a7a 100%)",[{n:6,rx:2,ry:2,cols:["#7de8ff","#ffffff","#4d9bff"],tw:170,th:210,sx:0,sy:-.4,m:1}],30],
     ["sky","Sky Background",45,"A bright blue sky with clouds drifting by.","linear-gradient(180deg,#1f78d8 0%,#4aa6ee 35%,#8fd0fa 70%,#d6efff 100%)",[{n:5,rx:2,ry:2,cols:["#ffffffe0","#fff6b0e0"],tw:210,th:250,sx:.6,sy:-.3,m:1}],110,[[CLOUD,"900px 150px","0 30px","900px 30px"],[CLOUD,"640px 107px","0 190px","640px 190px"],[CLOUD,"460px 77px","0 340px","460px 340px"],[CLOUD,"780px 130px","0 500px","780px 500px"]]],
     ["ocean","Ocean Background",45,"Deep blue water with bubbles floating up.","linear-gradient(180deg,#04304f 0%,#065a8a 50%,#0a86b8 100%)",[{n:4,rx:4,ry:4,cols:["#bfeaffb0","#e6f8ffb0"],tw:170,th:210,sx:0,sy:-1,m:1},{n:3,rx:8,ry:8,cols:["#8fd8ff70"],tw:260,th:310,sx:0,sy:-1,m:1}],22,[[WAVE(".22"),"400px 60px","0 100%","400px 100%"],[WAVE(".14"),"640px 96px","0 calc(100% - 14px)","-640px calc(100% - 14px)"],[RAYS,"420px 100%","0 0","420px 0"]]],
     ["christmas","Christmas Eve",50,"Snow and twinkling lights over a green and red sky.","linear-gradient(180deg,#0b2a14 0%,#14502a 55%,#7a1420 100%)",[{n:4,rx:3,ry:3,cols:["#ffffffee"],tw:150,th:180,sx:-.2,sy:1,m:1},{n:3,rx:3,ry:3,cols:["#ff3b4e","#ffd54a","#5dff8a"],tw:240,th:270,sx:0,sy:1,m:1}],30],
     ["forest","Firefly Forest",40,"Fireflies drift up through a dark forest.","linear-gradient(180deg,#04110a 0%,#0b2a18 60%,#143d22 100%)",[{n:5,rx:3,ry:3,cols:["#d9ff7a","#fff59a"],tw:200,th:230,sx:.3,sy:-1,m:1}],34],
     ["candy","Sprinkle Sky",40,"Colourful sprinkles rain down a candy-pink sky.","linear-gradient(180deg,#3a1458 0%,#7a2a8f 55%,#ff7ab8 100%)",[{n:6,rx:3,ry:3,cols:["#ffe14d","#4de1ff","#ff6bd6","#8affc1"],tw:170,th:200,sx:0,sy:1,m:1}],18],
     ["arctic","Arctic Night",40,"Fine, calm snow over an icy blue sky.","linear-gradient(180deg,#0b2236 0%,#2a5a80 55%,#a9d6ee 100%)",[{n:5,rx:2,ry:2,cols:["#ffffff"],tw:130,th:160,sx:0,sy:1,m:1},{n:3,rx:3,ry:3,cols:["#e4f6ff"],tw:210,th:250,sx:0,sy:1,m:1}],34],
-    ["gta-vice","Vice City Sunset",45,"A hot pink and orange sunset sky with neon sparks drifting up.","linear-gradient(180deg,#1a0638 0%,#7a1fa8 30%,#ff3d8f 60%,#ff9a3c 85%,#ffd36b 100%)",[{n:5,rx:2,ry:2,cols:["#ff6bd6","#4de1ff","#ffd36b"],tw:190,th:230,sx:.2,sy:-.5,m:1}],36],
-    ["gta-neon","Neon Strip Night",45,"A midnight skyline glowing magenta and cyan.","linear-gradient(180deg,#04030f 0%,#1a0f5a 45%,#c21e8f 80%,#19f6d2 100%)",[{n:6,rx:2,ry:2,cols:["#ff2bd6","#19f6d2","#ffffff"],tw:160,th:200,sx:-.2,sy:-.8,m:1}],26],
-    ["gta-beach","Ocean Drive",45,"A turquoise coast under a golden sky with rolling waves.","linear-gradient(180deg,#ff8a5c 0%,#ffc46b 35%,#4fd8d0 70%,#0a8fa0 100%)",[{n:3,rx:2,ry:2,cols:["#ffffffb0","#fff3c0b0"],tw:220,th:260,sx:.4,sy:-.2,m:1}],60,[[WAVE(".24"),"400px 60px","0 100%","400px 100%"],[WAVE(".14"),"640px 96px","0 calc(100% - 14px)","-640px calc(100% - 14px)"]]],
-    ["gta-sunset","Keys Sunset",45,"A blood-orange sun sinking behind warm, drifting embers.","linear-gradient(180deg,#2a0c1a 0%,#b0302f 45%,#ff7a3c 75%,#ffd36b 100%)",[{n:5,rx:2,ry:2,cols:["#ffd36b","#ff9a3c","#ffffff"],tw:200,th:240,sx:.2,sy:-.6,m:1}],38],
-    ["gta-heist","Heist Skyline",45,"A black skyline with slow gold sparks rising.","linear-gradient(180deg,#05050a 0%,#14141f 55%,#3a2f0a 100%)",[{n:5,rx:2,ry:2,cols:["#ffcf33","#fff3b0"],tw:210,th:250,sx:0,sy:-.7,m:1}],42],
-    ["gta-bayou","Leonida Bayou",45,"Fireflies glide over a dark green swamp with a purple glow.","linear-gradient(180deg,#120826 0%,#17402a 55%,#c9b037 120%)",[{n:5,rx:3,ry:3,cols:["#e8ff7a","#ffd36b"],tw:200,th:230,sx:.3,sy:-1,m:1}],34],
     ["chess","Chessboard",45,"A slowly sliding chessboard with drifting gold dust.","linear-gradient(180deg,#2b2118 0%,#1a130d 100%)",[{n:4,rx:2,ry:2,cols:["#e6c35c","#fff3b0"],tw:220,th:260,sx:0,sy:-.4,m:1}],60],
     ["desert","Dune Wind",40,"Sand blows sideways across a burning sunset.","linear-gradient(180deg,#2a1608 0%,#7a3f14 55%,#d28a3a 100%)",[{n:6,rx:2,ry:2,cols:["#f3c883","#ffe0a8"],tw:180,th:150,sx:-1,sy:.2,m:1}],10]
   ];
   const THEMES=[
+    ["ui-pr-gold","Pirate Gold","🏴‍☠️",50,"Black and gold, fit for a pirate captain.","#120d02","#1f1706","#2e2209","#ffd54a","#fff7d6","#e0c675","#ffb300","#b8860b","#3a2a08","#120d02",["#120d02","#4a3300","#ffd54a"],45],
+    ["ui-ts-storm","Storm Surge","⛈️",60,"Deep stormy blue with lightning-yellow accents.","#0a0f1f","#121a33","#1b2547","#6f8cff","#eef2ff","#a9b7e6","#ffe94d","#3b5bdb","#14204a","#070b18",["#0a0f1f","#1b2a5c","#6f8cff"],228],
+    ["ui-ts-volt","Voltage","⚡",60,"Near-black with electric yellow outlines and cyan sparks.","#0b0a05","#17140a","#241f0d","#ffd60a","#fffbe0","#d9cf8a","#7de8ff","#b88f00","#2b230a","#0b0a05",["#0b0a05","#3a2f05","#ffd60a"],48],
+    ["ui-ts-tempest","Tempest Violet","🌩️",60,"A purple storm with bright violet lightning.","#100820","#1c1036","#2a1a50","#b57bff","#f4ecff","#c7aef0","#7de8ff","#7b3fd1","#2b1658","#0b0516",["#100820","#4a2a8a","#b57bff"],270],
     ["ui-xmas","Christmas","🎄",55,"Festive red and green with gold outlines.","#0b2a14","#123d20","#1a4d2a","#e8c14a","#fff5f0","#bfe0c4","#ff4d5a","#c1272d","#7a1018","#0a2410",["#0b2a14","#14502a","#5a1119"],140],
     ["ui-sky","Sky Blue","☁️",50,"Bright sky blues with soft white text.","#0d2a4a","#17406b","#1d5085","#8fd0ff","#f2faff","#a9d3f2","#6fc3ff","#2f8fe8","#0f3358","#0c2a4a",["#1d6fc0","#3a93e0","#7cc2f5"],210],
     ["ui-forest","Forest Grove","🌲",50,"Mossy greens like a quiet forest.","#07130b","#12301c","#194127","#6bc47a","#eaffee","#9fd1a8","#7ddf64","#2f8f45","#0b2113","#06100a",["#06120a","#0f2e1a","#1b4a2a"],135],
@@ -7056,12 +7211,6 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     ["ui-lava","Lava Rock","🌋",50,"Charred rock with glowing orange cracks.","#120504","#2c0f0a","#3a150d","#ff6a1a","#fff1e8","#e0a98c","#ff8a3d","#d9480f","#1c0a06","#0e0403",["#0e0302","#2b0d06","#6a1a05"],15],
     ["ui-arctic","Arctic Ice","🧊",50,"Frozen blues and pale ice.","#0a2236","#164463","#1d5578","#bfeaff","#f4fcff","#a9d4e8","#9fe3ff","#3aa6d8","#0d2f4a","#09263d",["#0a2236","#2a6a96","#bfe6f5"],200],
     ["ui-sakura","Sakura","🌸",50,"Soft cherry-blossom pinks.","#2a1220","#4a2038","#5c2a46","#ffb3d1","#fff2f7","#e8b8cc","#ff9fc4","#d6578f","#351628","#220d19",["#2a1220","#6a2c52","#e88fb4"],330],
-    ["ui-gta-vice","Vice Pink","🌴",50,"Hot pink and electric cyan on deep purple.","#1a0630","#2d0a4e","#3f1366","#ff4fa8","#fff0fa","#e0b0f0","#4de1ff","#d6247f","#4a0f7a","#200640",["#1a0630","#6a1a8f","#ff4fa8"],320],
-    ["ui-gta-sunset","Leonida Sunset","🌅",50,"Burnt orange and crimson, like the sun going down over the keys.","#2a0c1a","#4a1630","#5e1e3a","#ff9a3c","#fff3e6","#f0c0a0","#ffb347","#e8541f","#7a1f3a","#260a16",["#2a0c1a","#b0302f","#ffa94d"],20],
-    ["ui-gta-neon","Neon Strip","🌃",50,"Midnight blue with glowing mint outlines.","#070a1f","#0f1640","#18215a","#19f6d2","#eafffb","#9fd8ea","#19f6d2","#7b2dff","#1a1060","#050818",["#070a1f","#2a1a7a","#ff2bd6"],280],
-    ["ui-gta-beach","Ocean Drive","🏖️",50,"Teal water, sandy gold outlines and coral buttons.","#06303a","#0b4d5c","#12677a","#ffd166","#fffbea","#bfeee8","#ffd166","#ef476f","#0f7a86","#052a33",["#06303a","#0aa5a0","#ffb86b"],180],
-    ["ui-gta-bayou","Gator Bayou","🐊",50,"Swamp greens with lime outlines.","#07150f","#12301f","#1a4a2e","#b8e04a","#f3ffe0","#a8c9a0","#b8e04a","#2f8f45","#1d5a36","#05110a",["#07150f","#1e5a34","#c9b037"],100],
-    ["ui-gta-heist","Heist Night","💰",50,"Black and gold, ready for the big score.","#0a0a0f","#17171f","#22222e","#ffcf33","#ffffff","#b9b9c9","#ffcf33","#b8860b","#2a2a38","#050508",["#0a0a0f","#262633","#6e5a10"],45],
     ["ui-chess","Chess Club","♞",50,"Dark walnut wood, cream outlines and gold accents.","#14110f","#211c18","#2e2721","#d9c7a0","#f6efe0","#c2b49a","#e6c35c","#6b4a2b","#3a2f25","#0e0c0a",["#14110f","#4a3a2a","#e9dcc3"],35],
     ["ui-checkmate","Checkmate","♚",50,"Pure black and white, like the board itself.","#0a0a0a","#161616","#222222","#ffffff","#ffffff","#bdbdbd","#ffffff","#3a3a3a","#2a2a2a","#000000",["#000000","#444444","#ffffff"],0],
     ["ui-desert","Desert Dune","🏜️",50,"Warm sand and copper.","#1e1208","#4a2f14","#5c3a18","#e0a458","#fff4e0","#dcc29a","#f0b35a","#b8742a","#2e1b0b","#1a0f06",["#1e1208","#6b3c14","#d28a3a"],30]
@@ -7076,12 +7225,15 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
         S.push(w+"px "+h+"px"); P.push(Math.round(g.sx*w*g.m)+"px "+Math.round(g.sy*h*g.m)+"px"); Z.push("0 0"); R.push("repeat");
       }});
       (ex||[]).slice().reverse().forEach(e=>{L.unshift(e[0]);S.unshift(e[1]);Z.unshift(e[2]);P.unshift(e[3]);R.unshift("repeat-x");});
-      const z=Z.join(","),tw=["christmas","forest","arctic","candy","gta-vice","gta-neon","gta-bayou","gta-sunset","gta-heist"].includes(id)?",dmtw 3.2s ease-in-out infinite alternate":"";
+      const z=Z.join(","),tw=["pr-gold","ts-storm","ts-thunderhead","ts-volt","christmas","forest","arctic","candy","gta-vice","gta-neon","gta-bayou","gta-sunset","gta-heist"].includes(id)?",dmtw 3.2s ease-in-out infinite alternate":"";
       css+="body.dm-snow-"+id+"::before{background-image:"+sky+"!important;background-size:100% 240%!important;background-position:0 0;background-repeat:no-repeat!important;animation:dmsky 26s ease-in-out infinite alternate!important}"
         +"body.dm-snow-"+id+" .game-shell::before{background-image:"+L.join(",")+"!important;background-size:"+S.join(",")+"!important;background-repeat:"+R.join(",")+"!important;background-position:"+z+";opacity:1!important;animation:dmg-"+id+" "+secs+"s linear infinite"+tw+"!important}"
         +"@keyframes dmg-"+id+"{to{background-position:"+P.join(",")+"}}";
     });
     css+="@keyframes dmsky{to{background-position:0 100%}}@keyframes dmtw{from{opacity:1}to{opacity:.55}}";
+    css+="body.dm-snow-ts-storm::before{animation:dmsky 26s ease-in-out infinite alternate,ts-flash 7s linear infinite!important}"
+      +"body.dm-snow-ts-thunderhead::before{animation:dmsky 26s ease-in-out infinite alternate,ts-flash 11s linear infinite!important}"
+      +"@keyframes ts-flash{0%,91%,100%{filter:none}92%{filter:brightness(2.6) saturate(.5)}93%{filter:none}94%{filter:brightness(2) saturate(.6)}96%{filter:none}}";
     [1].forEach(()=>{
     });
     THEMES.forEach(([id,,,,,bg,pn,p2,ln,tx,mu,ac,bt,hd,hdr,gr,hue])=>{
@@ -7107,14 +7259,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
   // To add a limited-time offer: give its cosmetics {ltd:"name"} (they then never show in the normal shop sections),
   // make a BUNDLES entry with ltd:true (free:true makes it free), then add a line here.
   // ends = a timestamp in ms (e.g. new Date(2026,11,31,23,59).getTime()) or null for no end. Owned items always stay owned.
-  const GTA6_ENDS=Date.UTC(2026,10,20,7,0,0); // 20 Nov 2026, 00:00 Alberta time (UTC-7). Change this to move the end date.
   const LIMITEDS=[
-    {bundle:"b-gta6-vice",tag:"🌴",ends:GTA6_ENDS,blurb:"Pink and cyan Vice City, on the house."},
-    {bundle:"b-gta6-sunset",tag:"🌅",ends:GTA6_ENDS,blurb:"A burning orange Leonida evening."},
-    {bundle:"b-gta6-neon",tag:"🌃",ends:GTA6_ENDS,blurb:"Midnight neon, with a palm tree cursor."},
-    {bundle:"b-gta6-beach",tag:"🏖️",ends:GTA6_ENDS,blurb:"Turquoise waves and golden light."},
-    {bundle:"b-gta6-bayou",tag:"🐊",ends:GTA6_ENDS,blurb:"Swamp greens and fireflies."},
-    {bundle:"b-gta6-heist",tag:"💰",ends:GTA6_ENDS,blurb:"Black and gold for the big score."}
   ];
   const freeToClaim=()=>{if(typeof state==="undefined"||!currentUser||isAdm())return null;
     return LIMITEDS.map(L=>BUNDLES.find(b=>b.id===L.bundle)).find((b,i)=>b&&b.free&&(!LIMITEDS[i].ends||Date.now()<LIMITEDS[i].ends)&&!b.items.every(id=>owned()[id]))||null;};
@@ -7122,7 +7267,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
   const GROUPS=[["snow","Background & snow"],["frame","Tile frames"],["ui","UI themes"],["star","Star skins"],["coin","Billy coin skins"],["cursor","Cursors"],["click","Click effects"],["overlay","Overlays"],["font","Fonts"]];
   const COS=[
     C("classic","snow","Classic (solid colour)",0,"A plain solid colour. Pick the colour with sliders in your Inventory.","dm-snow-classic"),
-    ...BGS.map(b=>Object.assign(C(b[0],"snow",b[1],b[2],b[3],"dm-snow-"+b[0]),b[0].indexOf("gta-")===0?{ltd:"gta6"}:{})),
+    ...BGS.map(b=>Object.assign(C(b[0],"snow",b[1],b[2],b[3],"dm-snow-"+b[0]),b[0].indexOf("pr-")===0?{ltd:"pirate"}:{})),
     C("aurora","snow","Aurora Sky",45,"A glowing northern-lights sky with drifting light curtains.","dm-aurora"),
     C("ember","snow","Ember Rise",35,"Orange sparks rise up the screen.","dm-snow-ember"),
     C("blizzard","snow","Blizzard",40,"Heavy, fast, slanted snow on a stormy sky.","dm-snow-blizzard"),
@@ -7137,8 +7282,17 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     C("f-emerald","frame","Emerald Frames",35,"Pulsing green gem outlines.","dm-f-emerald"),
     C("f-neon","frame","Neon Pulse Frames",55,"Outlines that fade between pink and cyan.","dm-f-neon"),
     C("f-chess","frame","Chess Frames",50,"Black and white checkered outlines.","dm-f-chess"),
-    Object.assign(C("f-gta-vice","frame","Vice Frames",50,"Outlines that glow from hot pink to sunset orange.","dm-f-gta-vice"),{ltd:"gta6"}),
-    Object.assign(C("f-gta-palm","frame","Palm Neon Frames",50,"Outlines that fade between cyan and lime.","dm-f-gta-palm"),{ltd:"gta6"}),
+    C("f-ts-bolt","frame","Lightning Frames",55,"Tile outlines crackle between electric blue and yellow.","dm-f-ts-bolt"),
+    C("f-ts-static","frame","Static Charge Frames",55,"Outlines that pulse from violet to white, like static.","dm-f-ts-static"),
+    C("star-ts","star","Bolt Star",45,"Stars glow electric yellow inside a blue halo.","dm-star-ts"),
+    C("cur-bolt","cursor","Lightning Bolt Cursor",40,"Your pointer is a lightning bolt.","dm-cursor-bolt"),
+    C("fx-ts","click","Thunder Crack",50,"Bolts and sparks crack out of every click.","dm-fx-ts"),
+    C("ov-ts","overlay","Storm Haze",45,"A cool, electric blue haze over the screen.","dm-ov-ts"),
+    Object.assign(C("f-pr-gold","frame","Doubloon Frames",50,"Tile outlines glow gold like fresh doubloons.","dm-f-pr-gold"),{ltd:"pirate"}),
+    Object.assign(C("star-pr","star","Doubloon Star",50,"Stars are shiny gold doubloons.","dm-star-pr"),{ltd:"pirate"}),
+    Object.assign(C("cur-pr-flag","cursor","Jolly Roger Cursor",50,"Your pointer is a pirate flag.","dm-cursor-prflag"),{ltd:"pirate"}),
+    Object.assign(C("fx-pr","click","Gold Coin Burst",50,"Gold coins burst out of every click.","dm-fx-pr"),{ltd:"pirate"}),
+    Object.assign(C("ov-pr","overlay","Gold Dust",50,"A warm golden glow over the screen.","dm-ov-pr"),{ltd:"pirate"}),
     C("gameboy","ui","Gameboy Green",50,"A green monochrome palette.","dm-ui-gb"),
     C("neon","ui","Neon Night",50,"Dark panels with neon outlines.","dm-ui-neon"),
     C("parchment","ui","Parchment",40,"Warm tan, like old game menus.","dm-ui-parch"),
@@ -7148,16 +7302,14 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     C("ui-sunset","ui","Sunset Synth",55,"Purple dusk fading into an orange horizon.","dm-ui-sunset"),
     C("ui-mono","ui","Mono Terminal",40,"Pure black and white, like an old terminal.","dm-ui-mono"),
     C("ui-royal","ui","Royal Gold",55,"Black and gold, fit for a king.","dm-ui-royal"),
-    ...THEMES.map(t=>Object.assign(C(t[0],"ui",t[1],t[3],t[4],"dm-"+t[0]),t[0].indexOf("ui-gta-")===0?{ltd:"gta6"}:{})),
+    ...THEMES.map(t=>Object.assign(C(t[0],"ui",t[1],t[3],t[4],"dm-"+t[0]),t[0].indexOf("ui-pr-")===0?{ltd:"pirate"}:{})),
     C("star-pixel","star","Pixel Star",30,"A proper pixel-art Star with a bobbing animation.","dm-star-pixel"),
     C("star-comet","star","Comet Star",35,"A blazing comet with a flickering tail and sparks.","dm-star-comet"),
     C("star-snow","star","Snowflake Star",30,"Stars look like snowflakes.","dm-star-snow"),
-    Object.assign(C("star-gta","star","Vice Star",40,"Stars glow hot pink with an electric cyan halo.","dm-star-gta"),{ltd:"gta6"}),
     C("coin-gold","coin","Gold Coin Billy",30,"Billy's coins look like shiny gold coins.","dm-coin-gold"),
     C("coin-diamond","coin","Diamond Coin Billy",30,"Billy's coins look like diamonds.","dm-coin-diamond"),
     C("sword","cursor","Pixel Sword Cursor",35,"Your mouse pointer becomes a pixel sword.","dm-cursor-sword"),
     C("cur-knight","cursor","Knight Cursor",35,"Your pointer is a chess knight.","dm-cursor-knight"),
-    Object.assign(C("cur-palm","cursor","Palm Tree Cursor",35,"Your pointer is a palm tree.","dm-cursor-palm"),{ltd:"gta6"}),
     C("cur-heart","cursor","Heart Cursor",30,"A red heart pointer.","dm-cursor-heart"),
     C("cur-star","cursor","Star Cursor",30,"A golden star pointer.","dm-cursor-star"),
     C("cur-cross","cursor","Crosshair Cursor",30,"A red crosshair pointer.","dm-cursor-cross"),
@@ -7166,7 +7318,6 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     C("cur-arrow","cursor","Retro Arrow Cursor",25,"A big classic white arrow.","dm-cursor-arrow"),
     C("sparkle","click","Click Sparkles",45,"Sparkles burst where you click.","dm-click-sparkle"),
     C("fx-chess","click","Chess Pieces",45,"Chess pieces scatter from every click.","dm-fx-chess"),
-    Object.assign(C("fx-gta","click","Neon Sparks",45,"Pink, cyan and orange sparks fly out of every click.","dm-fx-gta"),{ltd:"gta6"}),
     C("fx-hearts","click","Click Hearts",45,"Hearts float up from every click.","dm-fx-hearts"),
     C("fx-confetti","click","Click Confetti",50,"Confetti pops where you click.","dm-fx-confetti"),
     C("fx-ripple","click","Click Ripples",40,"Water rings spread from every click.","dm-fx-ripple"),
@@ -7176,7 +7327,6 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     C("fx-snow","click","Snowflake Puff",40,"Snowflakes puff out and drift.","dm-fx-snow"),
     C("fx-stars","click","Star Burst",45,"Little stars burst from clicks.","dm-fx-stars"),
     C("crt","overlay","CRT Scanlines",60,"Retro scanline overlay.","dm-crt"),
-    Object.assign(C("ov-gta","overlay","Vice Haze",40,"A pink-to-cyan neon haze over the screen.","dm-ov-gta"),{ltd:"gta6"}),
     C("ov-vignette","overlay","Vignette",35,"Darkened screen corners.","dm-ov-vignette"),
     C("ov-grain","overlay","Film Grain",45,"Animated film grain.","dm-ov-grain"),
     C("ov-vhs","overlay","VHS Tape",60,"Scanlines, colour fringes and a rolling bar.","dm-ov-vhs"),
@@ -7202,20 +7352,19 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     {id:"b-arcade",name:"Neon Arcade Bundle",off:.3,items:["aurora","f-neon","rainbow","star-comet","fx-confetti","cur-star","ov-vhs"]},
     {id:"b-xmas",name:"Christmas Bundle",off:.3,items:["christmas","ui-xmas","f-emerald","star-snow","fx-snow","cur-star","ov-vignette"]},
     {id:"b-sea",name:"Sea & Sky Bundle",off:.3,items:["sky","ocean","ui-sky","ui-ocean","fx-ripple","coin-diamond"]},
-    {id:"b-gta6-vice",name:"GTA 6: Vice City",off:1,free:true,ltd:true,nkey:"gta6",items:["ui-gta-vice","gta-vice","f-gta-vice","star-gta","fx-gta","ov-gta"]},
-    {id:"b-gta6-sunset",name:"GTA 6: Leonida Sunset",off:1,free:true,ltd:true,nkey:"gta6",items:["ui-gta-sunset","gta-sunset"]},
-    {id:"b-gta6-neon",name:"GTA 6: Neon Strip",off:1,free:true,ltd:true,nkey:"gta6",items:["ui-gta-neon","gta-neon","f-gta-palm","cur-palm"]},
-    {id:"b-gta6-beach",name:"GTA 6: Ocean Drive",off:1,free:true,ltd:true,nkey:"gta6",items:["ui-gta-beach","gta-beach"]},
-    {id:"b-gta6-bayou",name:"GTA 6: Gator Bayou",off:1,free:true,ltd:true,nkey:"gta6",items:["ui-gta-bayou","gta-bayou"]},
-    {id:"b-gta6-heist",name:"GTA 6: Heist Night",off:1,free:true,ltd:true,nkey:"gta6",items:["ui-gta-heist","gta-heist"]},
     {id:"b-chess",name:"Chess Set",off:.2,items:["ui-chess","chess","f-chess","cur-knight","fx-chess"]},
-    {id:"b-all",name:"Collector's Vault",off:.4,all:true,items:COS.filter(o=>!o.ltd).map(o=>o.id)}
+    {id:"b-ts-storm",name:"Thunderstruck: Storm Front",off:.3,items:["ts-storm","ui-ts-storm","f-ts-static","ov-ts"]},
+    {id:"b-ts-volt",name:"Thunderstruck: Voltage",off:.3,items:["ts-volt","ui-ts-volt","f-ts-bolt","star-ts","cur-bolt"]},
+    {id:"b-ts-tempest",name:"Thunderstruck: Tempest",off:.3,items:["ts-thunderhead","ui-ts-tempest","fx-ts"]}
   ];
+  // Used by the full-reset flow to preserve cosmetics that came from actual bundles.
+  window.dmBundleItemIds = () => Array.from(new Set(BUNDLES.flatMap(b => [b.id, ...b.items])));
   const PROF=[];
   Object.keys(NC).forEach(k=>PROF.push({id:"nc-"+k,sec:"Name colors",kind:"nameColor",val:k,name:NC[k].e+" "+NC[k].name,cost:50,desc:"Your name is "+NC[k].name+" in chat and on the leaderboard. Other players see it.",sw:NC[k].c[0]}));
   Object.keys(TT).forEach(k=>PROF.push({id:"tt-"+k,sec:"Chat titles",kind:"title",val:k,name:"["+TT[k][0]+"]",cost:TT[k][1],desc:k==="season1"?"Limited: only buyable until the end of 2026.":"Shown before your name in global chat.",limited:k==="season1"}));
   PROF.push({id:"anim",sec:"Prestige",kind:"nameAnim",val:true,name:"Shimmering name",cost:150,desc:"Your chat name shimmers with moving colours."});
   Object.keys(BI).forEach(k=>PROF.push({id:"bi-"+k,sec:"Badge icons",kind:"badgeIcon",val:k,name:BI[k]+" badge icon",cost:30,desc:"Replaces the emoji on your chat leaderboard badge."}));
+  PROF.forEach(p=>{ if(p.id==="nc-pirate"||p.id==="tt-pirate"||p.id==="bi-pirate")p.pirate=true; }); // only a Pirate Token unlocks these
   // (flair items removed)
   Object.keys(AN).forEach(k=>PROF.push({id:"an-"+k,sec:"Announcement styles",kind:"annStyle",val:k,name:AN[k][0]+" announcements",cost:75,desc:"Your rebirth and multiplier announcements in chat get this colour and icon.",sw:AN[k][1]}));
 
@@ -7302,7 +7451,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
   function after(pub){ applyCos(); lastShown=-1; refresh(); renderInv(); try{window.dmTutCheck&&window.dmTutCheck();}catch(e){} try{save();}catch(e){} if(pub){try{publishLeaderboardEntry(true);}catch(e){}} }
   function equipCos(it,on){ if(on&&it.group)COS.forEach(o=>{if(o.group===it.group&&o.id!==it.id)equipped()[o.id]=false;}); equipped()[it.id]=!!on; }
   function buy(it){
-    const l=it.type==="perk"?lvl(it.id):0, c=it.type==="use"?useCost(it):(typeof it.cost==="function"?it.cost(l):it.cost);
+    const l=it.type==="perk"?lvl(it.id):0, c=pirateFree()?0:(it.type==="use"?useCost(it):(typeof it.cost==="function"?it.cost(l):it.cost));
     if(D()<c||(it.type==="perk"&&l>=it.max)||(it.type==="cos"&&owned()[it.id]))return;
     if(it.type==="use"&&it.can&&!it.can()){toast(it.cant||"Not available right now.",2600);return;}
     state.diamonds=D()-c;
@@ -7313,7 +7462,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
   }
   const cost0=id=>{const o=COS.find(x=>x.id===id);return o?o.cost:0};
   const bFull=b=>b.items.reduce((s,id)=>s+cost0(id),0);
-  const bPrice=b=>b.free?0:Math.max(1,Math.round(b.items.filter(id=>!owned()[id]).reduce((s,id)=>s+cost0(id),0)*(1-b.off)));
+  const bPrice=b=>b.free||pirateFree()?0:Math.max(1,Math.round(b.items.filter(id=>!owned()[id]).reduce((s,id)=>s+cost0(id),0)*(1-b.off)));
   // Equip every owned item of a bundle in one click (one item per slot: the bundles are built that way)
   const bundleEquipIds=b=>b.all?[]:b.items.filter(id=>owned()[id]&&byId(id)&&byId(id).type==="cos");
   function equipBundle(b){
@@ -7413,8 +7562,9 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
   }
   function profAvailable(p){ return !p.limited||owned()[p.id]||Date.now()<SEASON1_ENDS; }
   function buyProf(p){
-    if(D()<p.cost||owned()[p.id]||!profAvailable(p))return;
-    state.diamonds=D()-p.cost; owned()[p.id]=true; after(true); toast(p.name+" bought. You can find it in your inventory!",3400);
+    const pc=pirateFree()?0:p.cost;
+    if(D()<pc||owned()[p.id]||!profAvailable(p)||p.pirate)return;
+    state.diamonds=D()-pc; owned()[p.id]=true; after(true); toast(p.name+" bought. You can find it in your inventory!",3400);
   }
   function equipProf(p,on){ if(p.kind==="nameAnim")prof().nameAnim=!!on; else prof()[p.kind]=on?p.val:""; after(true); }
   let pv=null,pvTick=null;
@@ -7479,7 +7629,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     const r=dayRng(day*7919+104729), perGroup={}, cos=[];
     shuffled(COS.filter(it=>it.cost>0&&!it.ltd),r).forEach(it=>{if(cos.length>=DAILY_COS||(perGroup[it.group]||0)>=2)return;perGroup[it.group]=(perGroup[it.group]||0)+1;cos.push(it);});
     const bundles=shuffled(BUNDLES.filter(b=>!b.ltd&&!b.all),r).slice(0,DAILY_BUNDLES);
-    const prof=shuffled(PROF.filter(p=>!(p.kind==="annStyle"&&isPrivilegedUser())&&(!p.limited||Date.now()<SEASON1_ENDS)),r).slice(0,DAILY_PROF);
+    const prof=shuffled(PROF.filter(p=>!p.pirate&&!(p.kind==="annStyle"&&isPrivilegedUser())&&(!p.limited||Date.now()<SEASON1_ENDS)),r).slice(0,DAILY_PROF);
     return {cos,bundles,prof};
   }
   const fmtClock=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/3600)+"h "+String(Math.floor(s%3600/60)).padStart(2,"0")+"m "+String(s%60).padStart(2,"0")+"s";};
@@ -7501,7 +7651,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
       const bar=document.createElement("div");bar.className="dm-btnrow";[].concat(btns).forEach(b=>bar.append(b));
       row.append(t,d); if(extra)row.append(extra); row.append(bar); host.append(row);
     };
-    const buyBtn=(c,fn,off)=>makeButton("Buy · 💎 "+c,fn,off||D()<c,"dm-btn dm-buy");
+    const buyBtn=(c,fn,off)=>{const free=pirateFree(); return makeButton(free?"FREE 🏴‍☠️":"Buy · 💎 "+c,fn,off||(!free&&D()<c),"dm-btn dm-buy"+(free?" dm-free":""));};
     const pvBtn=fn=>makeButton("👁 Preview",fn,false,"dm-btn dm-pv");
     // ===== Limiteds: add new limited-time bundles to LIMITEDS (see its comment) =====
     {const live=LIMITEDS.filter(L=>{const b=BUNDLES.find(x=>x.id===L.bundle);return b&&(!L.ends||Date.now()<L.ends||owned()[b.id]);});
@@ -7540,6 +7690,12 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
       const pb=pvBtn(()=>{if(openS.has(p.id))openS.delete(p.id);else openS.add(p.id);renderShop2();});
       card(p.name,(p.sec?p.sec+" · ":"")+p.desc,[pb,btn],p.sw,openS.has(p.id)?sampleFor(p):null);
     };
+    // ===== Pirate Shop (only while a Pirate Token is active) =====
+    if(pirateFree()){
+      head("🏴‍☠️ Pirate Shop"); host.lastElementChild.classList.add("dm-pirate");
+      {const note=document.createElement("p");note.className="dm-desc";note.textContent="You found a Pirate Token! Everything in the whole shop is FREE until it refreshes, and these gold items are only here.";host.append(note);}
+      COS.filter(o=>o.ltd==="pirate").forEach(it=>{cosCard(it);host.lastElementChild.classList.add("dm-gold-card");});
+    }
     // ===== Today's shop =====
     const day=Math.floor(Date.now()/864e5); shownDay=day;
     const picks=dailyPicks(day);
@@ -7568,7 +7724,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     try{window.dmTutOnInv&&window.dmTutOnInv();}catch(e){}
     const keep=document.querySelector(".main-tab-content"),top=keep?keep.scrollTop:0;
     host.replaceChildren();
-    const INV_TITLES=["Loadouts",...GROUPS.map(x=>x[1]),"Name colour","Chat titles","Prestige","Badge icons","Announcement styles"];
+    const INV_TITLES=["Loadouts","Bundles",...GROUPS.map(x=>x[1]),"Name colour","Chat titles","Prestige","Badge icons","Announcement styles"];
     let closed; try{closed=new Set(JSON.parse(localStorage.getItem("sfInvClosed")||"[]"));}catch(e){closed=new Set();}
     const setClosed=()=>{try{localStorage.setItem("sfInvClosed",JSON.stringify([...closed]));}catch(e){}};
     {const bar=document.createElement("div");bar.className="inv-bar";
@@ -7600,6 +7756,14 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
          state.dmLoadouts[i]={ids};after(false);toast("Loadout "+(i+1)+" saved ("+ids.length+" items).",2200);
        },false,"inv-btn");
        c.append(n,d,eq,sv);g.append(c);
+     });}
+    {const g=sec("Bundles","Equip a whole bundle in one click. Bundles you own, or have at least one item from, appear here.");
+     const mine=BUNDLES.filter(b=>!b.all&&b.items.some(id=>owned()[id]));
+     if(!mine.length)empty(g);
+     mine.forEach(b=>{
+       const have=b.items.filter(id=>owned()[id]&&byId(id)).length,total=b.items.length,ids=bundleEquipIds(b);
+       const allOn=ids.length>0&&ids.every(id=>equipped()[id]);
+       cell(g,b.name,have+" of "+total+" items owned"+(have<total?" (equips the ones you own)":""),allOn,false,()=>equipBundle(b));
      });}
     GROUPS.forEach(([grp,title])=>{
       const g=sec(title),list=COS.filter(o=>o.group===grp&&owned()[o.id]);
@@ -7745,6 +7909,29 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     if(st===5||st===6){const card=named("Loadout 1");if(card){const bs=card.querySelectorAll(".inv-btn");tutHighlight(st===5?bs[1]:bs[0]);}}
   };
   {const rb=document.getElementById("dmTutReplayBtn");if(rb)rb.addEventListener("click",()=>{if(typeof state==="undefined"||!currentUser){toast("Sign in first.",2000);return;}tutStart(true);});}
+  // ===== 1.6: Pirate Token (1 in 1,000,000,000 per generator note) =====
+  const PIRATE_CHANCE=1e-9;
+  const pirateDay=()=>Math.floor(Date.now()/864e5);
+  function pirateFree(){ return typeof state!=="undefined"&&!!state&&!!state.pirate&&state.pirate.freeDay===pirateDay(); }
+  function pirateFound(){
+    if(typeof state==="undefined"||!currentUser)return;
+    const t=(state.pirate=state.pirate&&typeof state.pirate==="object"?state.pirate:{found:0,freeDay:-1});
+    t.found=(Number(t.found)||0)+1; t.freeDay=pirateDay();
+    ["nc-pirate","tt-pirate","bi-pirate"].forEach(id=>{owned()[id]=true;});
+    const pf=prof(); pf.nameColor="pirate"; pf.badgeIcon="pirate";
+    const best=bestOwnedGenerator(), next=GENERATORS.find(g=>g.index===best.index+1), gift=next||best;
+    state.inventory[gift.id]=(Number(state.inventory[gift.id])||0)+1;
+    if(typeof state.bestGeneratorIndex==="number"&&gift.index>state.bestGeneratorIndex)state.bestGeneratorIndex=gift.index;
+    lastShown=-1; after(true); refresh();
+    notify("🏴‍☠️ PIRATE TOKEN! The Diamond Shop is free until it refreshes, and you got a "+gift.name+" generator.");
+    askConfirm({title:"🏴‍☠️ PIRATE TOKEN FOUND!",confirmText:"Arr!",cancelText:"Close",lines:[
+      "You found one of the rarest items in the game (1 in 1,000,000,000 notes).",
+      "• A free gold Pirate Shop, and the WHOLE Diamond Shop is free until it refreshes.",
+      "• A "+gift.name+" generator (one tier above your best).",
+      "• A pirate badge emoji and the gold Pirate Gold name colour."]});
+  }
+  window.sfPirateFound=pirateFound;
+  window.sfPirateRoll=notes=>{ if(!currentUser||!(notes>0))return; const chance=Number(window.__sfPirateChance)||PIRATE_CHANCE; if(Math.random()<notes*chance)pirateFound(); };
   window.dmRenderInventory=renderInv;
   // Hooks used by chat and the leaderboard
   window.dmChatFields=function(){const p=prof(),o={};const id=effectiveId();if(id)o.nameColor=id;const rt=rbTitle(p.title);if(TT[p.title]||(rt&&rbOpen(rt)))o.title=p.title;if(p.nameAnim===true)o.nameAnim=true;return o;};
@@ -7760,11 +7947,12 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     "dm-fx-hearts":{n:7,ch:"♥",cols:["#ff4d6d","#ff8fa3","#ff5d8f"],fs:16,d:[20,50],up:1},
     "dm-fx-confetti":{n:16,cols:["#ff595e","#ffca3a","#8ac926","#1982c4","#6a4c93"],box:7,d:[30,80],grav:1,spin:1},
     "dm-fx-pixels":{n:12,cols:["#ffffff","#ffd23f","#7de3ff","#ff6a6a"],box:5,d:[24,60],steps:1},
+    "dm-fx-pr":{n:8,ch:"🪙",cols:["#ffd54a"],fs:17,d:[26,62]},
+    "dm-fx-ts":{n:9,ch:"⚡",cols:["#ffe94d","#7de8ff","#ffffff"],fs:18,d:[26,64]},
     "dm-fx-bolt":{n:5,ch:"⚡",cols:["#ffe14d"],fs:18,d:[22,46]},
     "dm-fx-coins":{n:6,ch:"🪙",cols:["#ffffff"],fs:16,d:[24,56],up:1},
     "dm-fx-snow":{n:9,ch:"❄",cols:["#d6f1ff","#9fdcff","#ffffff"],fs:15,d:[20,50],grav:.5},
     "dm-fx-chess":{n:7,ch:"♟",chs:["♔","♕","♖","♗","♘","♙"],cols:["#ffffff","#e6c35c","#d9c7a0"],fs:20,d:[24,58],spin:1},
-    "dm-fx-gta":{n:10,ch:"✦",cols:["#ff4fa8","#4de1ff","#ffb347","#ffffff"],fs:17,d:[24,60]},
     "dm-fx-stars":{n:8,ch:"★",cols:["#ffe14d","#fff3a0","#ffb300"],fs:15,d:[24,56]}
   };
   document.addEventListener("pointerdown",e=>{
@@ -7895,35 +8083,503 @@ $("claimOfflineCashBtn").addEventListener("click", () => { void claimOfflineCash
 $("rebirthBtn").addEventListener("click", rebirth);
 $("globalBoostBtn").addEventListener("click", contributeToGlobalBoost);
 $("resetUpgradesBtn").addEventListener("click", resetUpgrades);
-$("resetBtn").addEventListener("click", () => {
-  if (!confirm("Reset your money, lifetime earnings, inventory, level, rebirths, rebirth points, upgrades, achievements, XP, multiplier, Note Fever progress, speed boosts, and placed generators? Crates and quest progress are kept, but your Stars collected are reset. This cannot be undone.")) return;
-  syncNewAccountBoostRemaining();
-  const taskProgress = {
-    lowPerformanceMode: state.lowPerformanceMode,
-    snowEnabled: state.snowEnabled,
-    reducedMotion: state.reducedMotion,
-    crateInventory: state.crateInventory,
-    completedTaskObjectives: state.completedTaskObjectives,
-    announcedTaskCompletions: state.announcedTaskCompletions,
-    claimedTaskRewards: state.claimedTaskRewards,
-    taskGenerationsPlaced: state.taskGenerationsPlaced,
-    taskBonusStarEvents: state.taskBonusStarEvents,
-    taskRebirthPointsSpent: state.taskRebirthPointsSpent,
-    taskSpentAllRebirthPoints: state.taskSpentAllRebirthPoints,
-    tutorialCrateAwarded: state.tutorialCrateAwarded,
-    generatorGiftRefunds: state.generatorGiftRefunds,
-    newAccountBoostRemainingMs: state.newAccountBoostRemainingMs,
-    dailyWheelLastSpinAt: state.dailyWheelLastSpinAt
-  };
-  state = { ...freshState(), ...taskProgress };
+// ===== Teams (1.6) =====
+var teamFxState = null; // {coinMult, cashMult, multiBonus, speedMult} while you are in a team
+// <<teams-pure>>
+const TEAM_ROLES = { owner: 4, coowner: 3, officer: 2, member: 1 };
+const TEAM_ROLE_NAMES = { owner: "Owner", coowner: "Co-owner", officer: "Officer", member: "Member" };
+const TEAM_BASE_CAPACITY = 4, TEAM_MAX_LEVEL = 6;
+const TEAM_LEVELS = [null,
+  { cash: 1e6, coins: 25, cap: 1, mult: 2 },
+  { cash: 1e9, coins: 100, cap: 1, mult: 3 },
+  { cash: 1e12, coins: 250, cap: 1, mult: 5 },
+  { cash: 1e15, coins: 750, cap: 2, mult: 7 },
+  { cash: 1e18, coins: 2500, cap: 3, mult: 15 },
+  { cash: 1e21, coins: 5000, cap: 3, mult: 25 }];
+const TEAM_UPGRADES = {
+  cash: { name: "More Cash", cost: 1, text: "×1.10 cash for every member (stacks)" },
+  multi: { name: "Better Multiplier Chances", cost: 10, text: "+100% multiplier chances for every member" },
+  speed: { name: "Faster Notes", cost: 5, text: "+50% note speed for every member" }
+};
+const TEAM_MAX_UPGRADE_BUYS = 40;
+const teamRank = role => TEAM_ROLES[role] || 0;
+const teamCanManage = (actor, target) => teamRank(actor) > teamRank(target); // only members BELOW your rank
+function teamCanSetRole(actor, target, newRole) {
+  return !!TEAM_ROLES[newRole] && newRole !== "owner" && teamCanManage(actor, target)
+    && teamRank(newRole) < teamRank(actor)                 // never promote to your own rank or higher
+    && (newRole !== "coowner" || actor === "owner");       // only the Owner appoints Co-owners
+}
+const teamCanInvite = role => teamRank(role) >= TEAM_ROLES.officer;
+const teamCanBuy = role => teamRank(role) >= TEAM_ROLES.coowner; // Owners and Co-owners buy upgrades
+function teamCapacity(level) { let c = TEAM_BASE_CAPACITY; for (let i = 1; i <= Math.min(level, TEAM_MAX_LEVEL); i++) c += TEAM_LEVELS[i].cap; return c; }
+const teamCoinMultiplier = level => level > 0 ? TEAM_LEVELS[Math.min(level, TEAM_MAX_LEVEL)].mult : 1;
+const teamUpgradeCost = (kind, bought) => TEAM_UPGRADES[kind].cost * Math.pow(2, bought); // doubles every purchase
+function teamEffects(team) {
+  const u = (team && team.upgrades) || {};
+  return { coinMult: teamCoinMultiplier(Number(team && team.level) || 0), cashMult: Math.pow(1.1, Number(u.cash) || 0),
+    multiBonus: (Number(u.multi) || 0) * 1, speedMult: 1 + 0.5 * (Number(u.speed) || 0) };
+}
+// <</teams-pure>>
+function teamCashMultiplier() { return teamFxState ? teamFxState.cashMult : 1; }
+function teamSpeedMultiplier() { return teamFxState ? teamFxState.speedMult : 1; }
+function teamMultiChanceBonus() { return teamFxState ? teamFxState.multiBonus : 0; }
+
+let teamDoc = null, teamMe = null, teamMembers = [], teamBound = "", teamUnsubs = [], teamMembersUnsub = null, teamFlushTimer = null;
+const tEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const teamRefOf = (id = state.teamId) => dbRef.collection("teams").doc(id);
+const memberRefOf = (uid, id = state.teamId) => teamRefOf(id).collection("members").doc(uid);
+const teamServerTime = () => firebase.firestore.FieldValue.serverTimestamp();
+function teamToast(text) {
+  const t = tEl("div", "team-toast", text); document.body.append(t);
+  setTimeout(() => t.classList.add("team-toast-out"), 2200); setTimeout(() => t.remove(), 2800);
+}
+
+// ----- coins -----
+function teamAddCoins(base, label) {
+  if (!teamFxState || !(base > 0)) return;
+  const coins = base * teamFxState.coinMult;
+  state.teamPendingCoins = (Number(state.teamPendingCoins) || 0) + coins;
+  if (label) teamToast("🪙 +" + coins.toLocaleString("en-CA") + " team coin" + (coins === 1 ? "" : "s") + " · " + label);
+  if (!teamFlushTimer) teamFlushTimer = setTimeout(teamFlush, 20000);
+}
+function teamNotesEarned(notes) { // 25,000 notes = 1 coin
+  if (!teamFxState || !(notes > 0)) return;
+  state.teamNoteProgress = (Number(state.teamNoteProgress) || 0) + notes;
+  const n = Math.floor(state.teamNoteProgress / 25000);
+  if (n > 0) { state.teamNoteProgress -= n * 25000; teamAddCoins(n, "25,000 notes"); }
+}
+function teamStarCollected(hyper) { // Star 1, Hyper Star 5; a 10% "coin bonus" makes it 5 / 25
+  if (!teamFxState) return;
+  const bonus = Math.random() < 0.1;
+  teamAddCoins(hyper ? (bonus ? 25 : 5) : (bonus ? 5 : 1), (hyper ? "Hyper Star" : "Star") + (bonus ? " with coin bonus!" : ""));
+}
+function teamFeverStarted() { teamAddCoins(3, "Fever started"); }
+async function teamFlush() {
+  teamFlushTimer = null;
+  const coins = Math.floor(Number(state.teamPendingCoins) || 0);
+  if (!teamFxState || coins < 1 || !dbRef || !currentUser || !state.teamId) return;
+  state.teamPendingCoins -= coins;
+  try {
+    const inc = firebase.firestore.FieldValue.increment(coins), batch = dbRef.batch();
+    batch.update(teamRefOf(), { bankCoins: inc });
+    batch.update(memberRefOf(currentUser.uid), { coinsGiven: firebase.firestore.FieldValue.increment(coins) });
+    await batch.commit();
+  } catch (e) { state.teamPendingCoins += coins; }
+}
+window.addEventListener("pagehide", () => { void teamFlush(); });
+
+// ----- listeners -----
+function stopTeamListeners() {
+  teamUnsubs.forEach(u => u()); teamUnsubs = [];
+  if (teamMembersUnsub) teamMembersUnsub(); teamMembersUnsub = null;
+  teamBound = ""; teamFxState = null; teamDoc = null; teamMe = null; teamMembers = [];
+}
+function teamLost(message) {
+  state.teamId = ""; state.teamPendingCoins = 0; state.teamNoteProgress = 0;
+  stopTeamListeners(); notify(message); try { save(); } catch (e) { /* ignore */ }
+  renderTeam();
+}
+function syncTeam() {
+  const key = currentUser && cloudSaveReady && dbRef && state.teamId ? currentUser.uid + ":" + state.teamId : "";
+  if (key === teamBound) return;
+  stopTeamListeners(); teamBound = key;
+  if (!key) { renderTeam(); return; }
+  const id = state.teamId;
+  teamUnsubs.push(teamRefOf(id).onSnapshot(snap => {
+    if (!snap.exists) { teamLost("Your team no longer exists."); return; }
+    teamDoc = Object.assign({ id }, snap.data()); teamFxState = teamEffects(teamDoc); renderTeam();
+  }, e => console.error("Team listener failed:", e)));
+  teamUnsubs.push(memberRefOf(currentUser.uid, id).onSnapshot(snap => {
+    if (!snap.exists) { teamLost("You are no longer in your team."); return; }
+    teamMe = snap.data(); renderTeam();
+  }, e => console.error("Team member listener failed:", e)));
+  if ($("teamDialog").open) startMembersListener();
+}
+function startMembersListener() {
+  if (teamMembersUnsub || !teamBound) return;
+  teamMembersUnsub = teamRefOf().collection("members").onSnapshot(snap => {
+    teamMembers = snap.docs.map(d => Object.assign({ uid: d.id }, d.data()));
+    renderTeam();
+  }, e => console.error("Team members listener failed:", e));
+}
+setInterval(syncTeam, 2000);
+
+// ----- actions -----
+const teamLinkPlayer = async name => {
+  const found = await dbRef.collection("leaderboard").where("username", "==", name).limit(1).get();
+  if (found.empty) throw new Error("No player called " + name + " was found.");
+  return { uid: found.docs[0].id, username: found.docs[0].data().username || name };
+};
+let teamBusy = false;
+async function teamDo(label, fn) {
+  if (teamBusy) return; teamBusy = true; setTeamStatus(label + "...");
+  try { await fn(); setTeamStatus(""); } catch (e) { setTeamStatus((e && e.message) || "That did not work."); }
+  finally { teamBusy = false; renderTeam(); }
+}
+function setTeamStatus(text) { const s = $("teamStatus"); if (s) s.textContent = text; }
+function teamMemberDoc(role) { return { uid: currentUser.uid, username: currentUsername, role, bank: true, joinedAt: teamServerTime(), cashGiven: 0, coinsGiven: 0 }; }
+async function teamCreate(name, privacy, minRebirth, minLevel) {
+  name = name.trim();
+  if (!/^[A-Za-z0-9 _-]{3,20}$/.test(name)) throw new Error("Team names are 3-20 letters, numbers, spaces, - or _.");
+  if (state.teamId) throw new Error("You are already in a team.");
+  const id = dbRef.collection("teams").doc().id, nameRef = dbRef.collection("teamNames").doc(name.toLowerCase());
+  await dbRef.runTransaction(async tx => {
+    if ((await tx.get(nameRef)).exists) throw new Error("That team name is taken.");
+    tx.set(nameRef, { teamId: id, name });
+    tx.set(teamRefOf(id), { name, nameLower: name.toLowerCase(), ownerUid: currentUser.uid, ownerName: currentUsername, privacy, minRebirth: Math.max(0, minRebirth | 0),
+      minLevel: Math.max(0, minLevel | 0), level: 0, capacity: TEAM_BASE_CAPACITY, memberCount: 1, bankCash: 0, bankCoins: 0, upgrades: { cash: 0, multi: 0, speed: 0 }, createdAt: teamServerTime() });
+    tx.set(memberRefOf(currentUser.uid, id), teamMemberDoc("owner"));
+  });
+  state.teamId = id; state.teamPendingCoins = 0; state.teamNoteProgress = 0; await saveUserState(true, true);
+  notify("Team " + name + " created!");
+}
+async function teamJoin(id, inviteId) {
+  if (state.teamId) throw new Error("Leave your current team first.");
+  await dbRef.runTransaction(async tx => {
+    const snap = await tx.get(teamRefOf(id)); if (!snap.exists) throw new Error("That team no longer exists.");
+    const t = snap.data(), invite = inviteId ? await tx.get(dbRef.collection("teamInvites").doc(inviteId)) : null;
+    if (t.privacy !== "open" && !(invite && invite.exists)) throw new Error("That team is invite only.");
+    if (!invite || !invite.exists) {
+      if ((Number(state.rebirths) || 0) < (t.minRebirth || 0)) throw new Error("You need " + t.minRebirth + " rebirths to join this team.");
+      if ((Number(state.level) || 1) < (t.minLevel || 0)) throw new Error("You need level " + t.minLevel + " to join this team.");
+    }
+    if ((t.memberCount || 0) >= (t.capacity || TEAM_BASE_CAPACITY)) throw new Error("That team is full.");
+    if ((await tx.get(memberRefOf(currentUser.uid, id))).exists) throw new Error("You are already in that team.");
+    tx.set(memberRefOf(currentUser.uid, id), teamMemberDoc("member"));
+    tx.update(teamRefOf(id), { memberCount: (t.memberCount || 0) + 1 });
+    if (invite && invite.exists) tx.delete(dbRef.collection("teamInvites").doc(inviteId));
+  });
+  state.teamId = id; state.teamPendingCoins = 0; state.teamNoteProgress = 0; await saveUserState(true, true);
+  notify("You joined the team!");
+}
+async function teamLeave() {
+  const id = state.teamId, me = teamMe && teamMe.role;
+  await dbRef.runTransaction(async tx => {
+    const snap = await tx.get(teamRefOf(id)); if (!snap.exists) return;
+    const t = snap.data();
+    if (me === "owner" && (t.memberCount || 1) > 1) throw new Error("Transfer ownership to someone else before you leave.");
+    tx.delete(memberRefOf(currentUser.uid, id));
+    if (me === "owner") { tx.delete(teamRefOf(id)); tx.delete(dbRef.collection("teamNames").doc(String(t.nameLower))); }
+    else tx.update(teamRefOf(id), { memberCount: Math.max(0, (t.memberCount || 1) - 1) });
+  });
+  state.teamId = ""; state.teamPendingCoins = 0; state.teamNoteProgress = 0; stopTeamListeners(); await saveUserState(true, true);
+  notify("You left the team.");
+}
+async function teamKick(m) {
+  if (!teamCanManage(teamMe.role, m.role)) throw new Error("You cannot remove that member.");
+  await dbRef.runTransaction(async tx => {
+    const snap = await tx.get(teamRefOf()); if (!snap.exists) return;
+    tx.delete(memberRefOf(m.uid)); tx.update(teamRefOf(), { memberCount: Math.max(1, (snap.data().memberCount || 1) - 1) });
+  });
+}
+async function teamSetRole(m, role) {
+  if (!teamCanSetRole(teamMe.role, m.role, role)) throw new Error("You cannot give that role.");
+  await memberRefOf(m.uid).update({ role });
+}
+async function teamToggleBank(m) {
+  if (!teamCanManage(teamMe.role, m.role)) throw new Error("You cannot change that member's bank access.");
+  await memberRefOf(m.uid).update({ bank: m.bank === false });
+}
+async function teamTransfer(m) {
+  if (teamMe.role !== "owner") throw new Error("Only the Owner can transfer ownership.");
+  const batch = dbRef.batch();
+  batch.update(memberRefOf(m.uid), { role: "owner" }); batch.update(memberRefOf(currentUser.uid), { role: "coowner" });
+  batch.update(teamRefOf(), { ownerUid: m.uid, ownerName: m.username });
+  await batch.commit();
+}
+async function teamInvite(name) {
+  if (!teamCanInvite(teamMe.role)) throw new Error("Officers and above can invite players.");
+  if ((teamDoc.memberCount || 0) >= (teamDoc.capacity || 0)) throw new Error("Your team is full.");
+  const target = await teamLinkPlayer(name.trim());
+  await dbRef.collection("teamInvites").doc(state.teamId + "_" + target.uid).set({ teamId: state.teamId, teamName: teamDoc.name, toUid: target.uid,
+    toUsername: target.username, fromUsername: currentUsername, createdAt: teamServerTime() });
+  notify("Invited " + target.username + ".");
+}
+async function teamDeposit(amount) {
+  amount = Math.floor(amount);
+  if (!(amount > 0)) throw new Error("Type an amount to deposit.");
+  if (teamMe.bank === false) throw new Error("You do not have bank access.");
+  if (amount > state.money) throw new Error("You do not have that much cash.");
+  await dbRef.runTransaction(async tx => {
+    const snap = await tx.get(teamRefOf()); tx.update(teamRefOf(), { bankCash: (snap.data().bankCash || 0) + amount });
+    tx.update(memberRefOf(currentUser.uid), { cashGiven: (Number(teamMe.cashGiven) || 0) + amount });
+  });
+  state.money -= amount; try { save(); } catch (e) { /* ignore */ } // nobody can withdraw it again, only spend it on upgrades
+  notify("Deposited " + cash(amount) + " into the team bank.");
+}
+async function teamBuyLevel() {
+  if (!teamCanBuy(teamMe.role)) throw new Error("Only Owners and Co-owners can buy team upgrades.");
+  await dbRef.runTransaction(async tx => {
+    const snap = await tx.get(teamRefOf()), t = snap.data(), next = (t.level || 0) + 1;
+    if (next > TEAM_MAX_LEVEL) throw new Error("Your team is already at the maximum level.");
+    const cost = TEAM_LEVELS[next];
+    if ((t.bankCash || 0) < cost.cash) throw new Error("The bank needs " + cash(cost.cash) + ".");
+    if ((t.bankCoins || 0) < cost.coins) throw new Error("The bank needs " + cost.coins + " coins.");
+    tx.update(teamRefOf(), { level: next, capacity: teamCapacity(next), bankCash: t.bankCash - cost.cash, bankCoins: t.bankCoins - cost.coins });
+  });
+  notify("Team level up!");
+}
+async function teamBuyUpgrade(kind) {
+  if (!teamCanBuy(teamMe.role)) throw new Error("Only Owners and Co-owners can buy team upgrades.");
+  await dbRef.runTransaction(async tx => {
+    const snap = await tx.get(teamRefOf()), t = snap.data(), bought = Number((t.upgrades || {})[kind]) || 0;
+    if (bought >= TEAM_MAX_UPGRADE_BUYS) throw new Error("That upgrade is maxed out.");
+    const cost = teamUpgradeCost(kind, bought);
+    if ((t.bankCoins || 0) < cost) throw new Error("The bank needs " + cost.toLocaleString("en-CA") + " coins.");
+    tx.update(teamRefOf(), { bankCoins: t.bankCoins - cost, upgrades: Object.assign({ cash: 0, multi: 0, speed: 0 }, t.upgrades, { [kind]: bought + 1 }) });
+  });
+  notify(TEAM_UPGRADES[kind].name + " bought for the whole team!");
+}
+async function teamSaveSettings(privacy, minRebirth, minLevel) {
+  if (teamMe.role !== "owner") throw new Error("Only the Owner can change team settings.");
+  await teamRefOf().update({ privacy, minRebirth: Math.max(0, minRebirth | 0), minLevel: Math.max(0, minLevel | 0) });
+}
+async function teamLeaveForReset() { // a full reset also removes you from your team
+  if (!state.teamId) return true;
+  try {
+    if (!teamMe) { const m = await memberRefOf(currentUser.uid).get(); teamMe = m.exists ? m.data() : null; }
+    if (!teamMe) { state.teamId = ""; return true; }
+    await teamLeave(); return true;
+  } catch (e) { alert((e && e.message) || "Could not leave your team."); return false; }
+}
+window.sfTeams = { leaveForReset: teamLeaveForReset, addCoins: teamAddCoins, flush: teamFlush, info: () => ({ team: teamDoc, me: teamMe, fx: teamFxState }) };
+
+// ----- screen -----
+let teamSearchResults = null, teamInvites = [];
+function renderTeam() {
+  const dlg = $("teamDialog"), body = $("teamBody"); if (!dlg || !dlg.open || !body) return;
+  body.replaceChildren();
+  if (!currentUser) { body.append(tEl("p", "muted", "Sign in to use Teams.")); return; }
+  if (!state.teamId) return renderTeamBrowse(body);
+  if (!teamDoc || !teamMe) { body.append(tEl("p", "muted", "Loading your team...")); return; }
+  const t = teamDoc, role = teamMe.role, fx = teamEffects(t), next = TEAM_LEVELS[(t.level || 0) + 1];
+  const head = tEl("div", "team-sec"); head.append(tEl("h3", "", t.name + " · Level " + (t.level || 0)),
+    tEl("p", "muted small", (t.memberCount || 0) + " / " + t.capacity + " members · " + (t.privacy === "open" ? "Open to anyone" : "Invite only")
+      + " · you are " + TEAM_ROLE_NAMES[role] + " · team coins ×" + fx.coinMult));
+  body.append(head);
+  const bank = tEl("div", "team-sec"); bank.append(tEl("h3", "", "🏦 Team bank"),
+    tEl("p", "", "Cash: " + cash(t.bankCash || 0) + "   ·   Coins: " + Math.floor(t.bankCoins || 0).toLocaleString("en-CA")
+      + (state.teamPendingCoins >= 1 ? "   (+" + Math.floor(state.teamPendingCoins) + " on the way)" : "")),
+    tEl("p", "muted small", "Members can deposit cash but nobody can withdraw it: the bank only pays for team upgrades. Coins come from your notes, Stars and Fevers."));
+  if (teamMe.bank !== false) {
+    const row = tEl("div", "team-row"), input = tEl("input"); input.type = "number"; input.min = "0"; input.placeholder = "Cash to deposit"; input.setAttribute("aria-label", "Cash to deposit");
+    row.append(input, makeButton("Deposit", () => teamDo("Depositing", () => teamDeposit(Number(input.value))), false, ""),
+      makeButton("Deposit all", () => teamDo("Depositing", () => teamDeposit(state.money)), false, "")); bank.append(row);
+  } else bank.append(tEl("p", "muted small", "A leader turned off your bank access."));
+  body.append(bank);
+  const up = tEl("div", "team-sec"); up.append(tEl("h3", "", "⬆️ Upgrades"),
+    tEl("p", "muted small", teamCanBuy(role) ? "You can buy upgrades. Every member benefits equally." : "Only Owners and Co-owners can buy upgrades. Every member benefits equally."));
+  const lvl = tEl("div", "team-row"); lvl.append(tEl("span", "", next ? "Team level " + ((t.level || 0) + 1) + ": " + cash(next.cash) + " + " + next.coins + " coins → +" + next.cap + " slot" + (next.cap === 1 ? "" : "s") + ", coins ×" + next.mult : "Team level is maxed (15 slots, coins ×25)"));
+  if (next) lvl.append(makeButton("Buy level", () => teamDo("Upgrading", teamBuyLevel), !teamCanBuy(role), "")); up.append(lvl);
+  Object.keys(TEAM_UPGRADES).forEach(kind => {
+    const u = TEAM_UPGRADES[kind], bought = Number((t.upgrades || {})[kind]) || 0, row = tEl("div", "team-row");
+    row.append(tEl("span", "", u.name + " (" + bought + " bought): " + u.text + " · next " + teamUpgradeCost(kind, bought).toLocaleString("en-CA") + " coins"),
+      makeButton("Buy", () => teamDo("Buying", () => teamBuyUpgrade(kind)), !teamCanBuy(role), "")); up.append(row);
+  });
+  body.append(up);
+  const mem = tEl("div", "team-sec"); mem.append(tEl("h3", "", "👥 Members"));
+  startMembersListener();
+  teamMembers.slice().sort((a, b) => teamRank(b.role) - teamRank(a.role) || String(a.username).localeCompare(String(b.username))).forEach(m => {
+    const row = tEl("div", "team-row"); row.append(tEl("strong", "", m.username + (m.uid === currentUser.uid ? " (you)" : "")), tEl("span", "team-role " + m.role, TEAM_ROLE_NAMES[m.role]),
+      tEl("span", "muted small", "gave " + cash(m.cashGiven || 0) + " · " + Math.floor(m.coinsGiven || 0) + " coins" + (m.bank === false ? " · no bank" : "")));
+    if (m.uid !== currentUser.uid) {
+      if (teamCanSetRole(role, m.role, "coowner") && m.role !== "coowner") row.append(makeButton("Make Co-owner", () => teamDo("Updating", () => teamSetRole(m, "coowner")), false, ""));
+      if (teamCanSetRole(role, m.role, "officer") && m.role !== "officer") row.append(makeButton(m.role === "member" ? "Promote to Officer" : "Demote to Officer", () => teamDo("Updating", () => teamSetRole(m, "officer")), false, ""));
+      if (teamCanSetRole(role, m.role, "member") && m.role !== "member") row.append(makeButton("Demote to Member", () => teamDo("Updating", () => teamSetRole(m, "member")), false, ""));
+      if (teamCanManage(role, m.role)) {
+        row.append(makeButton(m.bank === false ? "Give bank access" : "Remove bank access", () => teamDo("Updating", () => teamToggleBank(m)), false, ""));
+        row.append(makeButton("Remove", async () => { if (await askConfirm({ title: "Remove " + m.username + "?", confirmText: "Remove", danger: true, lines: ["They will leave the team."] })) teamDo("Removing", () => teamKick(m)); }, false, ""));
+      }
+      if (role === "owner") row.append(makeButton("Make Owner", async () => { if (await askConfirm({ title: "Transfer ownership?", confirmText: "Transfer", danger: true, lines: ["You will become a Co-owner and " + m.username + " the Owner."] })) teamDo("Transferring", () => teamTransfer(m)); }, false, ""));
+    }
+    mem.append(row);
+  });
+  if (teamCanInvite(role)) {
+    const row = tEl("div", "team-row"), input = tEl("input"); input.type = "text"; input.maxLength = 20; input.placeholder = "Invite a player (username)"; input.setAttribute("aria-label", "Invite a player");
+    row.append(input, makeButton("Invite", () => teamDo("Inviting", () => teamInvite(input.value)), false, "")); mem.append(row);
+  }
+  body.append(mem);
+  if (role === "owner") {
+    const set = tEl("div", "team-sec"); set.append(tEl("h3", "", "⚙️ Team settings"));
+    const row = tEl("div", "team-row"), sel = tEl("select"); [["open", "Open to anyone"], ["invite", "Invite only"]].forEach(([v, l]) => { const o = tEl("option", "", l); o.value = v; if (v === t.privacy) o.selected = true; sel.append(o); });
+    const rb = tEl("input"); rb.type = "number"; rb.min = "0"; rb.value = t.minRebirth || 0; rb.setAttribute("aria-label", "Minimum rebirths");
+    const lv = tEl("input"); lv.type = "number"; lv.min = "0"; lv.value = t.minLevel || 0; lv.setAttribute("aria-label", "Minimum level");
+    row.append(sel, tEl("span", "muted small", "min rebirths"), rb, tEl("span", "muted small", "min level"), lv,
+      makeButton("Save", () => teamDo("Saving", () => teamSaveSettings(sel.value, Number(rb.value), Number(lv.value))), false, "")); set.append(row); body.append(set);
+  }
+  const leave = tEl("div", "team-sec"); leave.append(makeButton(role === "owner" && (t.memberCount || 1) <= 1 ? "Disband team" : "Leave team", async () => {
+    if (await askConfirm({ title: "Leave " + t.name + "?", confirmText: "Leave", danger: true, lines: [role === "owner" ? "You are the only member, so the team will be deleted." : "Coins and cash you gave stay in the bank."] })) teamDo("Leaving", teamLeave);
+  }, false, "")); body.append(leave);
+}
+function renderTeamBrowse(body) {
+  const create = tEl("div", "team-sec"); create.append(tEl("h3", "", "Create a team"), tEl("p", "muted small", "Teams start with 4 slots and can grow to 15."));
+  const row = tEl("div", "team-row"), name = tEl("input"); name.type = "text"; name.maxLength = 20; name.placeholder = "Team name"; name.setAttribute("aria-label", "Team name");
+  const sel = tEl("select"); [["open", "Open to anyone"], ["invite", "Invite only"]].forEach(([v, l]) => { const o = tEl("option", "", l); o.value = v; sel.append(o); });
+  const rb = tEl("input"); rb.type = "number"; rb.min = "0"; rb.value = "0"; rb.setAttribute("aria-label", "Minimum rebirths to join");
+  row.append(name, sel, tEl("span", "muted small", "min rebirths"), rb, makeButton("Create", () => teamDo("Creating", () => teamCreate(name.value, sel.value, Number(rb.value), 0)), false, "")); create.append(row); body.append(create);
+  if (teamInvites.length) {
+    const inv = tEl("div", "team-sec"); inv.append(tEl("h3", "", "✉️ Invitations"));
+    teamInvites.forEach(i => { const r = tEl("div", "team-row"); r.append(tEl("span", "", i.teamName + " invited you (from " + i.fromUsername + ")"),
+      makeButton("Join", () => teamDo("Joining", () => teamJoin(i.teamId, i.id)), false, ""),
+      makeButton("Decline", () => teamDo("Declining", async () => { await dbRef.collection("teamInvites").doc(i.id).delete(); await loadTeamBrowse(); }), false, "")); inv.append(r); });
+    body.append(inv);
+  }
+  const find = tEl("div", "team-sec"); find.append(tEl("h3", "", "Find a team"));
+  const frow = tEl("div", "team-row"), q = tEl("input"); q.type = "text"; q.placeholder = "Search by name (or leave empty)"; q.setAttribute("aria-label", "Search teams");
+  frow.append(q, makeButton("Search", () => loadTeamBrowse(q.value.trim().toLowerCase()), false, "")); find.append(frow);
+  (teamSearchResults || []).forEach(t => {
+    const r = tEl("div", "team-row"); r.append(tEl("strong", "", t.name), tEl("span", "muted small", (t.memberCount || 0) + "/" + t.capacity + " · level " + (t.level || 0) + " · "
+      + (t.privacy === "open" ? "open" + (t.minRebirth ? " · needs " + t.minRebirth + " rebirths" : "") : "invite only") + " · owner " + t.ownerName));
+    r.append(makeButton("Join", () => teamDo("Joining", () => teamJoin(t.id)), t.privacy !== "open" || (t.memberCount || 0) >= t.capacity, "")); find.append(r);
+  });
+  if (teamSearchResults && !teamSearchResults.length) find.append(tEl("p", "muted small", "No teams found."));
+  body.append(find);
+}
+async function loadTeamBrowse(q = "") {
+  if (!currentUser || !dbRef) return;
+  try {
+    let query = dbRef.collection("teams");
+    query = q ? query.where("nameLower", ">=", q).where("nameLower", "<", q + "\uf8ff").limit(20) : query.orderBy("memberCount", "desc").limit(20);
+    teamSearchResults = (await query.get()).docs.map(d => Object.assign({ id: d.id }, d.data()));
+    teamInvites = (await dbRef.collection("teamInvites").where("toUid", "==", currentUser.uid).get()).docs.map(d => Object.assign({ id: d.id }, d.data()));
+  } catch (e) { setTeamStatus((e && e.message) || "Could not load teams."); }
+  renderTeam();
+}
+$("teamOpenBtn").addEventListener("click", () => {
+  $("teamDialog").showModal(); setTeamStatus("");
+  if (state.teamId) { startMembersListener(); renderTeam(); } else { teamSearchResults = null; renderTeam(); void loadTeamBrowse(); }
+});
+$("teamCloseBtn").addEventListener("click", () => $("teamDialog").close());
+$("teamDialog").addEventListener("close", () => { if (teamMembersUnsub) { teamMembersUnsub(); teamMembersUnsub = null; } });
+
+// ===== Account management (1.6) =====
+const USERNAME_RE = /^[A-Za-z0-9_]{2,20}$/;
+function accountError(e) {
+  const code = e && e.code ? String(e.code) : "";
+  if (/wrong-password|invalid-credential|invalid-login/.test(code)) return "That password is not correct.";
+  if (/too-many-requests/.test(code)) return "Too many tries. Please wait a few minutes.";
+  if (/weak-password/.test(code)) return "That password is too weak. Use 6 or more characters.";
+  if (/requires-recent-login/.test(code)) return "Please sign out, sign in again, and retry.";
+  return (e && e.message) || "That did not work. Please try again.";
+}
+async function reauthenticate(currentPassword) {
+  const user = authRef && authRef.currentUser;
+  if (!user || !currentUsername) throw new Error("Sign in first.");
+  const credential = firebase.auth.EmailAuthProvider.credential(usernameToAuthEmail(currentUsername), currentPassword);
+  await user.reauthenticateWithCredential(credential);
+  await user.getIdToken(true); // refresh so the server can see that you just proved your password
+  return user;
+}
+async function callAccountFunction(name, data) {
+  if (!functionsRef) throw new Error("The secure account service is not connected yet.");
+  const result = await functionsRef.httpsCallable(name)(data);
+  return result.data || {};
+}
+$("acctChangePwBtn").addEventListener("click", async () => {
+  const status = $("acctStatus"), current = $("acctCurrentPw").value, next = $("acctNewPw").value, again = $("acctNewPw2").value;
+  if (!current) { status.textContent = "Type your current password."; return; }
+  if (next.length < 6) { status.textContent = "The new password must be at least 6 characters."; return; }
+  if (next !== again) { status.textContent = "The two new passwords do not match."; return; }
+  if (next === current) { status.textContent = "Choose a different password."; return; }
+  status.textContent = "Changing password...";
+  try {
+    const user = await reauthenticate(current);
+    await user.updatePassword(next);
+    $("acctCurrentPw").value = $("acctNewPw").value = $("acctNewPw2").value = "";
+    status.textContent = "Password changed.";
+    notify("Your password was changed.");
+  } catch (e) { status.textContent = accountError(e); }
+});
+$("acctChangeNameBtn").addEventListener("click", async () => {
+  const status = $("acctStatus"), current = $("acctCurrentPw").value, newName = $("acctNewName").value.trim();
+  if (!current) { status.textContent = "Type your current password."; return; }
+  if (!USERNAME_RE.test(newName)) { status.textContent = "Usernames are 2-20 letters, numbers or underscores."; return; }
+  if (newName === currentUsername) { status.textContent = "That is already your username."; return; }
+  status.textContent = "Changing username...";
+  try {
+    await reauthenticate(current);
+    await callAccountFunction("changeUsername", { newUsername: newName });
+    $("acctCurrentPw").value = ""; $("acctNewName").value = "";
+    status.textContent = "";
+    alert("Your username is now " + newName + ". Please sign in again with your new username.");
+    await logoutUser();
+  } catch (e) { status.textContent = accountError(e); }
+});
+async function adminAccountAction(kind) {
+  const status = $("adminAcctStatus"), oldName = $("adminAcctUser").value.trim();
+  if ($("adminPanel").hidden || !currentUser || !functionsRef) { status.textContent = "Admin access and the secure account service are required."; return; }
+  if (!USERNAME_RE.test(oldName)) { status.textContent = "Type the player's current username."; return; }
+  try {
+    if (kind === "rename") {
+      const newName = $("adminAcctNewName").value.trim();
+      if (!USERNAME_RE.test(newName)) { status.textContent = "The new username must be 2-20 letters, numbers or underscores."; return; }
+      if (!(await askConfirm({ title: "Change username?", lines: [oldName + " will become " + newName + ".", "They must sign in with the new name."], confirmText: "Change it" }))) return;
+      status.textContent = "Changing username...";
+      await callAccountFunction("adminChangeUsername", { username: oldName, newUsername: newName });
+      status.textContent = oldName + " is now " + newName + ".";
+      $("adminAcctNewName").value = "";
+    } else {
+      const pw = $("adminAcctNewPw").value;
+      if (pw.length < 6) { status.textContent = "The new password must be at least 6 characters."; return; }
+      if (!(await askConfirm({ title: "Set a new password?", lines: ["This replaces " + oldName + "'s password and signs them out everywhere."], confirmText: "Set password" }))) return;
+      status.textContent = "Setting password...";
+      await callAccountFunction("adminSetPassword", { username: oldName, newPassword: pw });
+      status.textContent = "New password set for " + oldName + ".";
+      $("adminAcctNewPw").value = "";
+    }
+  } catch (e) { status.textContent = accountError(e); }
+}
+$("adminPirateBtn").addEventListener("click", () => { if (!$("adminPanel").hidden && window.sfPirateFound) window.sfPirateFound(); });
+$("adminAcctRenameBtn").addEventListener("click", () => adminAccountAction("rename"));
+$("adminAcctPwBtn").addEventListener("click", () => adminAccountAction("password"));
+
+async function removeFromLeaderboards(uid) {
+  if (!uid || !dbRef) return;
+  try { await dbRef.collection("leaderboard").doc(uid).delete(); } catch (e) { /* already gone */ }
+  const cur = utcMonthKey();
+  for (const key of [cur, prevMonthKey(cur, 1), prevMonthKey(cur, 2)]) {
+    try { await dbRef.collection("monthlyCash").doc(key).collection("entries").doc(uid).delete(); } catch (e) { /* already gone */ }
+  }
+}
+$("resetBtn").addEventListener("click", async () => {
+  const keepAlpha = Math.max(0, Math.floor(Number(state.inventory && state.inventory.alpha) || 0));
+  const confirmed = await askConfirm({
+    title: "Full reset",
+    danger: true,
+    confirmText: "Reset everything",
+    lines: [
+      "This wipes ALL game progress: cash, generators, quests, crates, Stars, currencies, Diamonds, upgrades, levels, rebirths, achievements, playtime and your leaderboard records.",
+      keepAlpha > 0 ? "Kept: your " + keepAlpha.toLocaleString("en-CA") + " Alpha Generator" + (keepAlpha === 1 ? "" : "s") + "." : "",
+      "Kept: your cosmetic bundles and the cosmetics in them.",
+      "You will also be removed from every leaderboard. This cannot be undone."
+    ]
+  });
+  if (!confirmed) return;
+  if (window.sfTeams && window.sfTeams.leaveForReset && !(await window.sfTeams.leaveForReset())) return;
+  // Keep Alpha generators and cosmetics that belong to a bundle. Everything else resets.
+  const bundleIds = new Set(typeof window.dmBundleItemIds === "function" ? window.dmBundleItemIds() : []);
+  const previousOwnedCosmetics = state.dmOwned && typeof state.dmOwned === "object" ? state.dmOwned : {};
+  const previousEquippedCosmetics = state.dmEquipped && typeof state.dmEquipped === "object" ? state.dmEquipped : {};
+  const keptBundleCosmetics = Object.fromEntries(Object.entries(previousOwnedCosmetics).filter(([id, isOwned]) => bundleIds.has(id) && isOwned));
+  const keptBundleEquipped = Object.fromEntries(Object.entries(previousEquippedCosmetics).filter(([id, isEquipped]) => bundleIds.has(id) && isEquipped));
+  state = freshState();
+  if (keepAlpha > 0) {
+    state.inventory = { alpha: keepAlpha };
+    state.alphaStarterGranted = true;
+  }
+  if (Object.keys(keptBundleCosmetics).length) state.dmOwned = keptBundleCosmetics;
+  if (Object.keys(keptBundleEquipped).length) state.dmEquipped = keptBundleEquipped;
+  state.lbHiddenAfterReset = true; // stay off the leaderboards until you have earned a little again
   currentSlotPage = 0;
   applyDisplaySettings();
   configureGameTickTimer();
   render();
   allowProgressDrop = true;
-  saveUserState(true, true);
-  publishLeaderboardEntry(true);
-  notify("Game reset.");
+  resetLeaderboardWriteMemory();
+  lastMonthlyValue = null;
+  await saveUserState(true, true);
+  await removeFromLeaderboards(currentUser && currentUser.uid);
+  notify("Game fully reset. Your Alpha generators and bundles were kept, and you were removed from all leaderboards.");
 });
 window.addEventListener("beforeunload", () => { void saveUserState(true, true); });
 
@@ -7946,7 +8602,7 @@ function gameTick() {
   const activeGenerators = state.generatorsDisabledUntil > Date.now()
     ? []
     : state.slots.filter(Boolean).map(slot => getGenerator(slot.id));
-  const payoutMultiplier = effectiveMultiplier() * generatorSpeedMultiplier() * PERMANENT_CASH_MULTIPLIER;
+  const payoutMultiplier = effectiveMultiplier() * generatorSpeedMultiplier() * PERMANENT_CASH_MULTIPLIER * teamCashMultiplier();
   const duplicateChance = state.upgrades.noteDuplication * 0.05;
   let generatedCash = 0;
   let generatedNotes = 0;
@@ -7956,6 +8612,8 @@ function gameTick() {
     generatedNotes += dropCount * (1 + duplicateChance);
   });
   state.money += generatedCash;
+  if (window.sfPirateRoll) window.sfPirateRoll(generatedNotes); // 1 in 1,000,000,000 per note
+  teamNotesEarned(generatedNotes);
   const statCash = generatedCash / globalBoostMultiplier(); // global boost does not count toward stats or rankings
   state.lifetime += statCash;
   state.generatorCashEarned += statCash;
@@ -8462,7 +9120,7 @@ async function runBanAction(unban) {
         bannedAt: firebase.firestore.FieldValue.serverTimestamp(),
         bannedBy: currentUser.uid
       });
-      try { await dbRef.collection("leaderboard").doc(target.uid).delete(); } catch (e) {}
+      await removeFromLeaderboards(target.uid);
       status.textContent = target.username + " was banned and removed from the leaderboard.";
     }
     void loadFlags();
