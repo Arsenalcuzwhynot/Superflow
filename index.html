@@ -90,7 +90,7 @@ h2{font-size:15px;margin:0}.muted{color:var(--muted)}.small{font-size:11px}
 .slot.filled::before{content:"";display:none;position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;opacity:.38;background:var(--cycle-from,var(--tier-color))}
 .slot.filled.color-cycling::before{display:block;animation:tier-color-cycle var(--cycle-duration,2.4s) ease-in-out infinite alternate}
 .slot.filled.cycle-chroma::before{animation-name:tier-rainbow;animation-timing-function:linear;animation-iteration-count:infinite;animation-direction:normal}
-.slot.filled.cycle-blossom::before,.slot.filled.cycle-absolute::before,.slot.filled.cycle-astral::before,.slot.filled.cycle-celestial::before,.slot.filled.cycle-aether::before,.slot.filled.cycle-nebulous::before,.slot.filled.cycle-dragon::before,.slot.filled.cycle-singularity::before,.slot.filled.cycle-arsenal::before,.slot.filled.cycle-extravagent::before,.slot.filled.cycle-abyssal::before,.slot.filled.cycle-resplendent::before,.slot.filled.cycle-opulent::before,.slot.filled.cycle-transcendent::before,.slot.filled.cycle-eternal::before{animation-direction:alternate}
+.slot.filled.cycle-blossom::before,.slot.filled.cycle-absolute::before,.slot.filled.cycle-astral::before,.slot.filled.cycle-celestial::before,.slot.filled.cycle-aether::before,.slot.filled.cycle-nebulous::before,.slot.filled.cycle-paradox::before,.slot.filled.cycle-singularity::before,.slot.filled.cycle-arsenal::before,.slot.filled.cycle-extravagent::before,.slot.filled.cycle-abyssal::before,.slot.filled.cycle-resplendent::before,.slot.filled.cycle-opulent::before,.slot.filled.cycle-transcendent::before,.slot.filled.cycle-eternal::before{animation-direction:alternate}
 .game-shell{position:relative;isolation:isolate}
 .game-shell::before{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;background-image:radial-gradient(3px 3px at 18px 22px,#ffffffd8 99%,transparent),radial-gradient(5px 5px at 112px 86px,#d8eaffd8 99%,transparent),radial-gradient(2px 2px at 65px 132px,#ffffffcf 99%,transparent),radial-gradient(4px 4px at 158px 44px,#ffffffc8 99%,transparent);background-size:160px 180px,230px 245px,195px 210px,285px 310px;background-position:0 0,40px 30px,110px 120px,80px 60px;animation:snowfall 26s linear infinite;opacity:calc(1 - var(--black-level) * .2)}
 .snow-disabled .game-shell::before,.snow-disabled .auth-screen::before{display:none}
@@ -182,20 +182,15 @@ h2{font-size:15px;margin:0}.muted{color:var(--muted)}.small{font-size:11px}
 .effect-nebulous .generator-particles span:nth-child(4n)::before{content:"·";color:#ffc7fa;text-shadow:0 0 8px #d45dff}
 .effect-singularity .generator-particles span{width:5px;height:5px;background:#fff1a3;box-shadow:0 0 12px 4px #ff7b00}
 .effect-singularity .generator-particles span:nth-child(3n)::before{content:"✧";color:#fff7c2;text-shadow:0 0 11px #ff9400}
-.effect-dragon .generator-particles span{width:4px;height:10px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#fff;box-shadow:0 0 8px 2px #fff,0 0 16px 5px #000;transform:translate(-50%,-50%) rotate(25deg)}
-.effect-dragon .generator-particles span:nth-child(odd)::before{content:"✦";color:#fff;text-shadow:0 0 6px #000,0 0 12px #000}
-.effect-dragon .generator-particles span:nth-child(4n)::before{content:"☯";color:#fff;font-size:12px;text-shadow:0 0 6px #000,0 0 10px #000}
-.effect-dragon .generator-visual::before{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;background:conic-gradient(#fff,#000,#fff,#000,#fff);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #000);animation:particle-orbit 2.2s linear infinite}
-.effect-dragon .generator-visual::after{content:"";position:absolute;inset:-10px;border-radius:50%;pointer-events:none;border:2px dashed #fff;box-shadow:0 0 10px #000,inset 0 0 8px #000;animation:particle-orbit 4.5s linear infinite reverse}
-.slot[data-generator-id="dragon"] .generator-mark,.slot[data-look="dragon"] .generator-mark{animation:dragon-mark 2.4s ease-in-out infinite alternate}
-@keyframes dragon-mark{from{color:#fff;filter:drop-shadow(0 0 4px #000)}to{color:#000;filter:drop-shadow(0 0 4px #fff)}}
-.slot[data-generator-id="dragon"] .tier,.slot[data-generator-id="dragon"] .gen-name,.slot[data-generator-id="dragon"] .gen-income,.slot[data-look="dragon"] .tier,.slot[data-look="dragon"] .gen-name,.slot[data-look="dragon"] .gen-income{color:#fff!important;-webkit-text-stroke:.5px #000;text-shadow:0 0 4px #000,0 0 7px #000}
+.effect-paradox .generator-particles span{width:3px;height:11px;border-radius:4px;background:#ffc36a;box-shadow:0 0 10px 3px #e53a22;transform:translate(-50%,-50%) rotate(35deg)}
+.effect-paradox .generator-particles span:nth-child(odd)::before{content:"✦";color:#ffe7c0;text-shadow:0 0 10px #d21d27}
 .effect-extravagent .generator-particles span{width:4px;height:6px;border-radius:90% 10% 90% 10%;background:#c9ff9a;box-shadow:0 0 9px 3px #39e75b}
 .effect-extravagent .generator-particles span:nth-child(odd)::before{content:"✦";color:#e4ffb2;text-shadow:0 0 9px #1aa842}
-.effect-astral .generator-visual::before,.effect-nebulous .generator-visual::before,.effect-singularity .generator-visual::before,.effect-extravagent .generator-visual::before{content:"";position:absolute;inset:-4px;border-radius:50%;pointer-events:none}
+.effect-astral .generator-visual::before,.effect-nebulous .generator-visual::before,.effect-paradox .generator-visual::before,.effect-singularity .generator-visual::before,.effect-extravagent .generator-visual::before{content:"";position:absolute;inset:-4px;border-radius:50%;pointer-events:none}
 .effect-astral .generator-visual::before{border:2px solid #9fc5ff;box-shadow:0 0 16px 4px #527dde;animation:particle-orbit 1.2s linear infinite}
 .effect-nebulous .generator-visual::before{inset:-4px;border:2px solid #7a75ff;box-shadow:0 0 16px 4px #3349db,inset 0 0 10px #8b4dff;animation:particle-orbit 3.2s linear infinite}
 .effect-nebulous .generator-visual::after{content:"";position:absolute;inset:-8px;border:1px dashed #c9a5ff;border-radius:50%;box-shadow:0 0 10px #714bff;animation:particle-orbit 5s linear infinite reverse}
+.effect-paradox .generator-visual::before{border:2px solid #ff7a27;box-shadow:0 0 15px 3px #a20d21;animation:obsidian-pulse .8s ease-in-out infinite alternate}
 .effect-singularity .generator-visual::before{inset:-5px;border:2px solid #ffcf52;box-shadow:0 0 17px 4px #ff6a00;animation:particle-orbit 2s linear infinite}
 .effect-extravagent .generator-visual::before{border:2px dashed #90ff78;box-shadow:0 0 15px 4px #20aa45;animation:particle-orbit 2.4s linear infinite}
 @keyframes tier-color-cycle{from{background-color:var(--cycle-from,var(--tier-color))}to{background-color:var(--cycle-to,var(--tier-accent))}}
@@ -208,12 +203,12 @@ h2{font-size:15px;margin:0}.muted{color:var(--muted)}.small{font-size:11px}
 .slot .gen-income{font-size:clamp(5px,calc(10px * var(--slot-scale,1)),10px);color:#dce4ee}
 .slot[data-generator-id="common"] .tier,.slot[data-generator-id="common"] .gen-name,.slot[data-generator-id="common"] .gen-income{color:hsl(calc(var(--h) - 6) calc(36% * var(--sat)) 95%)!important}
 .slot[data-generator-id="common"] .generator-mark{color:#caced0!important}
-.slot[data-generator-id="bloxy"] .tier,.slot[data-generator-id="bloxy"] .gen-name,.slot[data-generator-id="bloxy"] .gen-income{color:#d6dde3!important}
-.slot[data-generator-id="bloxy"] .generator-mark{color:#aab8c4!important}
+.slot[data-generator-id="ethereal"] .tier,.slot[data-generator-id="ethereal"] .gen-name,.slot[data-generator-id="ethereal"] .gen-income{color:#d6dde3!important}
+.slot[data-generator-id="ethereal"] .generator-mark{color:#aab8c4!important}
 .slot[data-look="common"] .tier,.slot[data-look="common"] .gen-name,.slot[data-look="common"] .gen-income{color:hsl(calc(var(--h) - 6) calc(36% * var(--sat)) 95%)!important}
 .slot[data-look="common"] .generator-mark{color:#caced0!important}
-.slot[data-look="bloxy"] .tier,.slot[data-look="bloxy"] .gen-name,.slot[data-look="bloxy"] .gen-income{color:#d6dde3!important}
-.slot[data-look="bloxy"] .generator-mark{color:#aab8c4!important}
+.slot[data-look="ethereal"] .tier,.slot[data-look="ethereal"] .gen-name,.slot[data-look="ethereal"] .gen-income{color:#d6dde3!important}
+.slot[data-look="ethereal"] .generator-mark{color:#aab8c4!important}
 .empty-mark{font-size:25px;color:hsl(calc(var(--h) - 5) calc(29% * var(--sat)) 26%)}
 .tip{margin:13px 2px 0;color:var(--muted);font-size:11px;text-align:center}
 .admin-panel-bottom{margin-top:16px}
@@ -403,36 +398,44 @@ body.mode-mobile .notice-area{padding:6px 10px 0}body.mode-mobile .top-hud{paddi
 .hof-row.mine{outline:2px solid #ffd54a;box-shadow:0 0 12px rgba(255,213,74,.35)}
 .hof-what{font-weight:700;font-size:13px}.hof-who{font-size:13px}.hof-when{font-size:11px;opacity:.7}
 .hof-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid rgba(255,255,255,.5)}
-/* Permanent global announcement stack: every notice stays until its own close button is pressed. */
-#globalNotificationStack{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:2147483647;display:flex;flex-direction:column;gap:12px;width:min(460px,calc(100vw - 28px));max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;pointer-events:none;padding:3px 6px 10px 3px}
-.global-notification{position:relative;display:flex;align-items:flex-start;gap:12px;width:100%;padding:17px 48px 17px 18px;border:2px solid var(--notice-accent,#e6c56e);border-radius:15px;background:linear-gradient(125deg,#292536,#11151f 72%);color:#fff;text-align:left;font:850 14px/1.5 system-ui,sans-serif;white-space:pre-line;overflow-wrap:anywhere;box-shadow:0 12px 34px #000e,0 0 0 1px #ffffff18 inset,0 0 24px color-mix(in srgb,var(--notice-accent,#e6c56e) 42%,transparent);pointer-events:auto;animation:notice-in .32s cubic-bezier(.2,1.25,.35,1);backdrop-filter:blur(12px)}
-.global-notification:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:0 5px 5px 0;background:var(--notice-accent,#e6c56e);box-shadow:0 0 14px var(--notice-accent,#e6c56e)}
-.global-notification:after{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--notice-accent,#e6c56e),transparent);opacity:.8}
-.global-notification.rebirth{--notice-accent:#c8b5ff;background:radial-gradient(circle at 100% 0,#7653d866,transparent 48%),linear-gradient(125deg,#25145f,#17162d 72%);font-size:15px;font-weight:950}
-.global-notification.hof{--notice-accent:#ffd54a;background:radial-gradient(circle at 100% 0,#ffd54a44,transparent 48%),linear-gradient(125deg,#4a3508,#201b13 72%);color:#fff7d5}
-.global-notification.generator{--notice-accent:var(--generator-accent,#8be9ff);background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--generator-accent,#8be9ff) 30%,transparent),transparent 52%),linear-gradient(125deg,var(--generator-dark,#102b40),#111827 78%);color:#fff}
-.global-notification.crate{--notice-accent:#a78bfa;background:radial-gradient(circle at 100% 0,#a78bfa55,transparent 48%),linear-gradient(125deg,#251644,#111827 72%);color:#f5efff}
-.global-notification.pirate{--notice-accent:#43e0b2;background:radial-gradient(circle at 100% 0,#16b98b55,transparent 48%),linear-gradient(125deg,#073e36,#111e28 72%);color:#eafff7}
-.global-notification.admin{--notice-accent:#ffd43b;background:radial-gradient(circle at 100% 0,#ff4c3d55,transparent 48%),linear-gradient(125deg,#6d100a,#24131a 72%);color:#fff}
-.global-notification .notice-message{flex:1;min-width:0;text-shadow:0 1px 2px #0008}
-.global-notification .notice-close{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:31px;height:31px;padding:0;border:1px solid #ffffff70;border-radius:9px;background:#0007;color:#fff;font:900 21px/1 system-ui,sans-serif;cursor:pointer;transition:background .15s,transform .15s,border-color .15s}
-.global-notification .notice-close:hover{background:#ffffff2b;border-color:#fff;transform:scale(1.07)}
-.global-notification .notice-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@keyframes notice-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:600px){#globalNotificationStack{right:8px;top:calc(8px + env(safe-area-inset-top,0px));width:calc(100vw - 16px);max-height:55vh}}
+#genFirstBanner{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2147483646;width:max-content;max-width:min(760px,calc(100vw - 24px));padding:10px 20px;border-radius:12px;text-align:center;font:800 17px/1.35 system-ui,sans-serif;color:#fff;text-shadow:0 0 4px #000,0 0 9px #000;border:2px solid var(--gf-accent,#fff);box-shadow:0 0 26px var(--gf-accent,#fff);animation:gf-in .5s ease-out}
+#genFirstBanner[hidden]{display:none}
+@keyframes gf-in{from{opacity:0;transform:translateX(-50%) translateY(-14px)}to{opacity:1;transform:translateX(-50%)}}
 .sf-confirm{max-width:min(420px,calc(100vw - 24px));padding:18px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text)}
 .sf-confirm::backdrop{background:rgba(0,0,0,.65)}
 .sf-confirm h3{margin:0 0 8px;font-size:20px}.sf-confirm p{margin:6px 0;font-size:15px}
 .sf-confirm-row{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
 .sf-confirm .sf-primary{background:var(--green,#2e8b57);color:#fff}.sf-confirm .sf-danger{background:#b3261e;color:#fff}
-.team-sec{margin:14px 0;padding:10px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.04)}
-.team-sec h3{margin:0 0 6px}
-.team-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 8px;margin:4px 0;border:1px solid rgba(255,255,255,.15);border-radius:8px;background:rgba(255,255,255,.04)}
-.team-row input,.team-row select{max-width:200px}
-.team-role{font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;background:#555;color:#fff}
-.team-role.owner{background:#b8860b}.team-role.coowner{background:#7b3fd1}.team-role.officer{background:#2b6bd6}
-.team-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:99999;padding:6px 14px;border-radius:20px;background:rgba(20,20,40,.92);color:#ffe066;font-weight:800;border:1px solid #ffe066;transition:opacity .5s}
-.team-toast-out{opacity:0}
+.alpha-aura{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit}
+.alpha-aura::before{content:"";position:absolute;inset:1px;border-radius:inherit;border:2px solid #ffe9a8;box-shadow:0 0 14px 3px #ffd54a,0 0 26px 6px var(--cr1,#fff),inset 0 0 14px #ffd54a99,inset 0 0 26px var(--cr2,#fff);animation:crown-pulse 1.8s ease-in-out infinite alternate}
+.alpha-aura::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;background:conic-gradient(from var(--crown-a),transparent 0 52%,#fff 74%,#ffd54a 88%,var(--cr1,#fff) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:crown-spin 1.6s linear infinite}
+.alpha-sheen{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;overflow:hidden}
+.alpha-sheen::before{content:"";position:absolute;top:-20%;bottom:-20%;width:34%;left:-45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:alpha-sheen 3.2s ease-in-out infinite}
+@keyframes alpha-sheen{0%,55%{left:-45%}100%{left:130%}}
+.alpha-badge{right:auto;left:2px;font-size:12px;color:#2a1c00;background:linear-gradient(135deg,#fff3b0,#ffd54a);border-color:#fff3b0}
+.low-performance .alpha-aura::before,.low-performance .alpha-aura::after,.low-performance .alpha-sheen::before,html.reduced-motion .alpha-aura::before,html.reduced-motion .alpha-aura::after,html.reduced-motion .alpha-sheen::before{animation:none!important}
+.cr-overlay{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;align-content:center;gap:14px;background:radial-gradient(circle at 50% 40%,rgba(30,20,60,.94),rgba(0,0,0,.97));color:#fff;font-family:inherit}
+.cr-title{font-size:22px;font-weight:800;letter-spacing:.5px;text-shadow:0 0 12px #fff8}
+.cr-viewport{position:relative;width:min(760px,94vw);height:150px;overflow:hidden;border:2px solid rgba(255,255,255,.35);border-radius:12px;background:rgba(0,0,0,.45)}
+.cr-viewport::before,.cr-viewport::after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}
+.cr-viewport::before{left:0;background:linear-gradient(90deg,rgba(0,0,0,.85),transparent)}.cr-viewport::after{right:0;background:linear-gradient(270deg,rgba(0,0,0,.85),transparent)}
+.cr-marker{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;z-index:3;background:#ffe066;box-shadow:0 0 14px 4px #ffe066}
+.cr-track{position:absolute;left:0;top:14px;display:flex;gap:8px;will-change:transform}
+.cr-item{flex:0 0 124px;height:120px;border-radius:10px;border:3px solid #fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:15px;padding:4px;text-shadow:0 0 6px #000,0 0 3px #000;box-sizing:border-box}
+.cr-result{display:grid;gap:8px;justify-items:center;text-align:center;animation:cr-pop .5s cubic-bezier(.2,1.4,.4,1)}
+.cr-result[hidden]{display:none}
+.cr-card{position:relative;width:200px;height:200px;border-radius:16px;border:4px solid var(--cr-a,#fff);display:grid;place-items:center;font-size:24px;font-weight:900;padding:10px;box-sizing:border-box;text-shadow:0 0 8px #000,0 0 4px #000;box-shadow:0 0 40px 8px var(--cr-a,#fff),inset 0 0 30px var(--cr-a,#fff);overflow:hidden}
+.cr-card::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.35),transparent 25%,rgba(255,255,255,.25),transparent 55%,rgba(255,255,255,.3),transparent 80%);animation:crown-spin 4s linear infinite;z-index:0}
+.cr-card span{position:relative;z-index:1}
+.cr-sub{font-size:15px;opacity:.9}
+.cr-btns{display:flex;gap:10px}
+.cr-confetti{position:fixed;left:50%;top:55%;width:10px;height:10px;border-radius:2px;pointer-events:none;z-index:100002;animation:cr-burst 1.6s ease-out forwards}
+@keyframes cr-pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes cr-burst{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+#crateFeed{position:fixed;left:10px;bottom:10px;z-index:99998;display:grid;gap:5px;max-width:min(360px,80vw);pointer-events:none}
+.crate-feed-item{padding:6px 10px;border-radius:8px;background:rgba(15,15,30,.9);color:#fff;font-size:13px;font-weight:700;border-left:5px solid var(--cf,#fff);animation:cr-pop .35s ease-out;transition:opacity .6s}
+.crate-feed-item.out{opacity:0}
+@media(prefers-reduced-motion:reduce){.cr-card::before{animation:none}.cr-confetti{display:none}}
 .dm-tut-bar{border-color:#6fc3ff;background:rgba(30,80,150,.38)}.dm-tut-bar strong{color:#aee6ff}
 .dm-dialog-body>.dm-tut-bar{position:sticky;top:0;z-index:5;margin:0 0 10px}
 @keyframes dm-tut-pulse{0%,100%{box-shadow:0 0 0 0 rgba(111,195,255,.85)}50%{box-shadow:0 0 0 7px rgba(111,195,255,0)}}
@@ -602,26 +605,14 @@ button:active:not(:disabled){transform:translateY(1px);box-shadow:none}
 .multibuy-buttons{display:flex;gap:6px}
 .multibuy-choice{min-width:52px;padding:6px 10px}
 .multibuy-choice[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--green) 28%,var(--panel2));box-shadow:inset 0 -2px 0 var(--gold)}
-
-#crateRevealOverlay{position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;padding:18px;background:#030712eF;backdrop-filter:blur(7px)}
-#crateRevealOverlay[hidden]{display:none!important}
-.crate-reveal-card{width:min(440px,94vw);padding:28px 20px;border:2px solid var(--crate-accent,#a78bfa);border-radius:18px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--crate-accent,#a78bfa) 25%,#111827),#080d18 70%);text-align:center;box-shadow:0 0 55px color-mix(in srgb,var(--crate-accent,#a78bfa) 50%,transparent)}
-.crate-reveal-box{font-size:76px;line-height:1.2;filter:drop-shadow(0 0 18px var(--crate-accent,#a78bfa));animation:crate-bounce .55s ease-in-out infinite alternate}
-.crate-reveal-title{font-size:13px;font-weight:900;letter-spacing:.16em;color:var(--crate-accent,#c4b5fd);text-transform:uppercase}
-.crate-reveal-status{min-height:28px;margin:12px 0;color:#fff;font-size:18px;font-weight:900}
-.crate-reveal-result{font-size:27px;font-weight:1000;margin:10px 0;color:var(--crate-accent,#fff);text-shadow:0 0 18px var(--crate-accent,#fff)}
-.crate-reveal-result .generator-visual{margin:8px auto;transform:scale(1.7)}
-.crate-reveal-card button{margin-top:12px;min-width:120px}
-@keyframes crate-bounce{from{transform:translateY(0) rotate(-5deg) scale(.94)}to{transform:translateY(-13px) rotate(5deg) scale(1.06)}}
-
 </style>
 <style id="snowFix">
 body::before{background-image:radial-gradient(2px 2px at 23px 34px,#fff 98%,transparent),radial-gradient(3px 3px at 118px 62px,#e4f1ff 98%,transparent),radial-gradient(2.5px 2.5px at 74px 114px,#fff 98%,transparent),radial-gradient(2px 2px at 158px 92px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 46px 128px,#fffd 98%,transparent),radial-gradient(3.5px 3.5px at 93px 56px,#e4f1ff 98%,transparent),linear-gradient(180deg,#050914 0%,#09101e 56%,var(--bg) 100%)!important;background-size:110px 145px,145px 190px,190px 250px,230px 290px,165px 210px,275px 330px,100% 100%!important;animation:snowDrift 18s linear infinite!important}
 @keyframes snowDrift{to{background-position:110px 580px,-145px 760px,190px 1000px,-230px 1160px,165px 840px,-275px 1320px,0 0}}
 .game-shell::before{animation-duration:12s!important}
 </style><style id="retroTheme">
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
-:root{--retro-font:"Inter",Arial,sans-serif}
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap");
+:root{--retro-font:"Pixelify Sans","VT323","Courier New",monospace}
 html,body,button,input,select,textarea{font-family:var(--retro-font)!important;letter-spacing:0!important;-webkit-font-smoothing:none;font-smooth:never}
 body{text-shadow:1px 1px 0 #000a}
 input,select,textarea{text-shadow:none}
@@ -885,8 +876,9 @@ body.dm-gold,body.dm-f-ice,body.dm-f-obsidian,body.dm-f-rainbow,body.dm-f-infern
 /* don't animate what the player cannot see */
 .game-shell.low-performance .generator-particles span,.game-shell.low-performance .generator-visual::before,.game-shell.low-performance .generator-visual::after{animation:none!important}
 
-/* ===== 1.6.2: modern, consistent Inter typography ===== */
-:root{--retro-font:"Inter",Arial,sans-serif}
+/* ===== 1.0.1: clearer "5" in the game font ===== */
+@font-face{font-family:"Clear5";font-weight:100 900;src:local("Verdana Bold"),local("Verdana-Bold"),local("Trebuchet MS Bold"),local("TrebuchetMS-Bold"),local("DejaVu Sans Bold"),local("DejaVuSans-Bold"),local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Noto Sans Bold"),local("NotoSans-Bold");unicode-range:U+0035}
+:root{--retro-font:"Clear5","Pixelify Sans","VT323","Courier New",monospace}
 
 /* ===== 1.0.1: UI themes also recolour the page background (a Diamond Shop background still wins if one is equipped) ===== */
 body.dm-ui-gb:not([class*="dm-snow-"]):not(.dm-aurora)::before{background-image:linear-gradient(180deg,#0f380f 0%,#17481a 55%,#306230 100%)!important;background-size:100% 100%!important;background-position:0 0!important;background-repeat:no-repeat!important;animation:none!important}
@@ -992,21 +984,8 @@ body.dm-star-comet .bonus-star.hyper-star:not(.diamond-star){animation:dm-cwob 2
 body.dm-star-snow .bonus-star.hyper-star:not(.diamond-star){animation:dm-hyperpulse 1.2s ease-in-out infinite,dm-hyperhue 2.4s linear infinite!important;background:conic-gradient(#ff3b30,#ff9f0a,#ffe600,#34c759,#00c7ff,#5856d6,#ff2d95,#ff3b30)!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border-color:#fff!important;box-shadow:0 0 24px 7px #ffffffaa,0 0 46px 12px #ff9bf055!important}
 body.dm-star-snow .bonus-star.hyper-star:not(.diamond-star)::after{color:#fff}
 html.reduced-motion body[class*="dm-star-"] .bonus-star.hyper-star:not(.diamond-star){animation:none!important}
-</style>
-<style id="modernTypography">
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
-:root{--retro-font:"Inter",Arial,sans-serif}
-html,body,button,input,select,textarea{font-family:"Inter",Arial,sans-serif!important;-webkit-font-smoothing:antialiased;letter-spacing:normal!important}
-body{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;text-shadow:none!important}
-button,h1,h2,h3,.panel-head,.slot,.shop-tab,.item-title{font-family:"Inter",Arial,sans-serif!important;font-weight:700}
-button,input,select,textarea{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
-/* Keep numbers crisp and aligned in all game counters and currency displays. */
-.stat strong,.diamond-pill,#diamondShopBalance,.money,.income,.price,.cost,.level,.rebirth,.xp,.chat-message,.hof-body,.leaderboard,.slot,.generator-card{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
-</style>
-</head>
+</style></head>
 <body>
-<div id="crateRevealOverlay" hidden aria-live="polite"><div class="crate-reveal-card"><div class="crate-reveal-title" id="crateRevealTier">CRATE OPENING</div><div class="crate-reveal-box" id="crateRevealBox">🎁</div><div class="crate-reveal-status" id="crateRevealStatus">Opening...</div><div class="crate-reveal-result" id="crateRevealResult"></div><button id="crateRevealClose" type="button" hidden>Continue</button></div></div>
-<div id="globalNotificationStack" role="region" aria-label="Global announcements" aria-live="polite" aria-relevant="additions"></div>
 <section class="auth-screen" id="authScreen">
   <div class="auth-card">
     <div class="auth-card-top">
@@ -1048,7 +1027,6 @@ button,input,select,textarea{font-variant-numeric:tabular-nums lining-nums;font-
       <button id="diamondHeaderBtn" type="button">💎 Diamond Shop</button>
       <button id="statsOpenBtn" type="button">Stats</button>
       <button id="hofOpenBtn" type="button">🏆 Hall of Fame</button>
-      <button id="teamOpenBtn" type="button">👥 Team</button>
               <button id="giftsOpenBtn" type="button">Gifts<span class="activity-badge" id="giftsAvailableBadge" aria-label="Pending gifts" hidden>!</span></button>
       <button id="logoutBtn" type="button">Log out</button>
     </div>
@@ -1060,11 +1038,6 @@ button,input,select,textarea{font-variant-numeric:tabular-nums lining-nums;font-
     <p class="dm-intro">Earn diamonds: math question 1 · Star 8% (Hyper Star 2) · Billy coin 30% · crate challenge 1+ · daily 2 (+5 every 7th day) · achievement 1 · every 10 levels 2 · rebirth milestones · admin events. Diamonds can't be gifted or traded.</p>
     <div id="diamondShopList" class="dm-grid"></div>
   </div>
-</dialog>
-<dialog id="teamDialog" class="stats-dialog hof-dialog">
-  <div class="panel-head"><h2>👥 Team</h2><button id="teamCloseBtn" type="button">Close</button></div>
-  <p class="muted small" id="teamStatus" role="status" aria-live="polite"></p>
-  <div id="teamBody" class="hof-body"></div>
 </dialog>
 <dialog id="hofDialog" class="stats-dialog hof-dialog">
   <div class="panel-head"><h2>🏆 Hall of Fame</h2><button id="hofCloseBtn" type="button">Close</button></div>
@@ -1120,7 +1093,7 @@ button,input,select,textarea{font-variant-numeric:tabular-nums lining-nums;font-
     <span id="mathQuestionStatus" class="math-question-status" role="status" aria-live="polite"></span>
   </form>
 </div>
-
+<div id="adminBroadcastBanner" role="alert" hidden><div class="bc-icon" aria-hidden="true">📢</div><div class="bc-body"><div class="bc-label">Global broadcast</div><div class="bc-text"></div></div><div class="bc-bar" aria-hidden="true"><i></i></div></div>
 <main>
   <div class="layout">
     <div class="main-left-column">
@@ -1148,7 +1121,7 @@ button,input,select,textarea{font-variant-numeric:tabular-nums lining-nums;font-
       </div>
     </section>
     <section class="panel">
-      <div class="panel-head"><h2 id="leaderboardHeading">Cash leaderboard</h2><span class="muted small" id="leaderboardDescription">Total cash earned (same as your Cash earned stat) · Top 25</span></div>
+      <div class="panel-head"><h2 id="leaderboardHeading">Cash leaderboard</h2><span class="muted small" id="leaderboardDescription">Total cash earned (same as your Cash earned stat) · Top 50</span></div>
       <div class="body">
         <div class="shop-tabs leaderboard-tabs" role="tablist" aria-label="Leaderboard type">
           <button class="shop-tab" type="button" role="tab" aria-selected="true" data-leaderboard="cashEarned">Cash</button>
@@ -1491,16 +1464,16 @@ const GENERATOR_TIERS = [
   { id:"epic",       name:"Epic",       color:"#805282", accent:"#b879bc" },
   { id:"legendary",  name:"Legendary",  color:"#a47a39", accent:"#d0ad66" },
   { id:"mythical",   name:"Mythical",   color:"#a94e65", accent:"#d9778e" },
-  { id:"bloxy",   name:"Ethereal",      color:"#66727d", accent:"#aab6c0", colorCycling:false },
-  { id:"magma",      name:"Ultimate",      color:"#e27a36", accent:"#ffc979", cycleFrom:"#a51e08", cycleTo:"#ff8a12", cycleDuration:1.2 },
+  { id:"ethereal",   name:"Ethereal",      color:"#66727d", accent:"#aab6c0", colorCycling:false },
+  { id:"ultimate",      name:"Ultimate",      color:"#e27a36", accent:"#ffc979", cycleFrom:"#a51e08", cycleTo:"#ff8a12", cycleDuration:1.2 },
   { id:"hyper",      name:"Hyper",      color:"#cf4058", accent:"#ff9a79" },
-  { id:"neon",       name:"Supreme",       color:"#243c70", accent:"#8db1ed", cycleFrom:"#07194f", cycleTo:"#397aff", cycleDuration:1.5 },
+  { id:"supreme",       name:"Supreme",       color:"#243c70", accent:"#8db1ed", cycleFrom:"#07194f", cycleTo:"#397aff", cycleDuration:1.5 },
   { id:"divine",     name:"Divine",     color:"#e984ba", accent:"#ffd0e8", effect:"dots" },
-  { id:"sky",      name:"Godly",        color:"#69cfff", accent:"#e5f8ff", effect:"sky", cycleFrom:"#163b8a", cycleTo:"#87ddff", cycleDuration:12 },
+  { id:"godly",      name:"Godly",        color:"#69cfff", accent:"#e5f8ff", effect:"sky", cycleFrom:"#163b8a", cycleTo:"#87ddff", cycleDuration:12 },
   { id:"quantum",    name:"Quantum",    color:"#7254c7", accent:"#d1a2ff", effect:"stars" },
-  { id:"crispin",     name:"Plasma",    color:"#ee3f43", accent:"#ff6b73", effect:"crispin" },
-  { id:"almighty",    name:"Radiant",  color:"#ffe04a", accent:"#fff9bf", effect:"crosses" },
-  { id:"hyena",      name:"Surge",      color:"#249fc9", accent:"#a9efff", effect:"lightning" },
+  { id:"plasma",     name:"Plasma",    color:"#ee3f43", accent:"#ff6b73", effect:"crispin" },
+  { id:"radiant",    name:"Radiant",  color:"#ffe04a", accent:"#fff9bf", effect:"crosses" },
+  { id:"surge",      name:"Surge",      color:"#249fc9", accent:"#a9efff", effect:"lightning" },
   { id:"chroma",     name:"Chroma",     color:"#b83b9d", accent:"#ff83dc", effect:"chroma", cycleDuration:2.2 },
   { id:"blossom",    name:"Blossom",    color:"#a94361", accent:"#ff9a4a", effect:"fog", cycleFrom:"#8f365a", cycleTo:"#ed8138", cycleDuration:3.2 },
   { id:"absolute",   name:"Absolute",   color:"#45bd32", accent:"#b4ff66", effect:"absolute", cycleDuration:1.05 },
@@ -1508,7 +1481,7 @@ const GENERATOR_TIERS = [
   { id:"celestial",  name:"Celestial",  color:"#ff861d", accent:"#ffe08a", effect:"celestial", cycleFrom:"#d84b12", cycleTo:"#ffbd36", cycleDuration:1.5 },
   { id:"aether",     name:"Aether",     color:"#18bfd1", accent:"#ff78d1", effect:"aether", cycleFrom:"#00b9d6", cycleTo:"#f35ec5", cycleDuration:1.7 },
   { id:"nebulous",   name:"Nebulous",   color:"#30266f", accent:"#bb8aff", effect:"nebulous", cycleFrom:"#18104f", cycleTo:"#186e98", cycleDuration:2.1 },
-  { id:"dragon",    name:"Paradox",    color:"#0b0b0c", accent:"#ffffff", effect:"dragon", cycleFrom:"#050506", cycleTo:"#e4e4e8", cycleDuration:2.4 },
+  { id:"paradox",    name:"Paradox",    color:"#f46a1d", accent:"#ff9a49", effect:"paradox", cycleFrom:"#f48220", cycleTo:"#510817", cycleDuration:2.1 },
   { id:"singularity",name:"Singularity",color:"#ffd13e", accent:"#fff0a0", effect:"singularity", cycleFrom:"#e9bd28", cycleTo:"#ff6500", cycleDuration:1.7 },
   { id:"arsenal",    name:"Arsenal",    color:"#d51c36", accent:"#ff6870", effect:"arsenal", cycleFrom:"#b4122b", cycleTo:"#f13243", cycleDuration:1.9 },
   { id:"extravagent",name:"Extravagent",color:"#39e548",accent:"#d5ff91",effect:"extravagent",cycleFrom:"#08441d",cycleTo:"#8aff63",cycleDuration:2.2 },
@@ -1533,7 +1506,7 @@ const PERMANENT_CASH_MULTIPLIER = 2;
 const NEW_ACCOUNT_BOOST_DURATION_MS = 15 * 60 * 1000;
 const PERSONAL_FEVER_NOTE_TARGET = 100000;
 const PERSONAL_FEVER_DURATION_MS = 2 * 60 * 1000;
-const GAME_VERSION = "1.7";
+const GAME_VERSION = "1.6";
 const GLOBAL_BOOST_MILESTONES = [
   { cost: 1e6, multiplier: 1.2 }, { cost: 1e7, multiplier: 1.4 },
   { cost: 1e8, multiplier: 1.6 }, { cost: 1e9, multiplier: 1.8 },
@@ -1556,14 +1529,6 @@ let globalStarUnsubscribe = null;
 let lastGlobalStarBroadcastId = "";
 const CHAT_HISTORY_START_AT = Date.now();
 const UPDATE_HISTORY = [
-  { version:"1.7", status:"Current", changes:[
-    "Removed the Head Start upgrade from the Diamond Shop.",
-    "Pirate Tokens no longer make Instant-use Diamond Shop items free.",
-    "Rebuilt every crate challenge with its own Rebirth, Star and additional objective requirements; previously completed objectives and claimed crates are preserved.",
-    "Added animated crate reveals and global crate-opening and Pirate Token announcements.",
-    "Restored the generator names Ethereal, Ultimate, Supreme, Godly, Plasma, Radiant, Surge and Paradox while preserving existing save IDs and designs.",
-    "Alpha Generators now copy the best owned generator's design and produce 1.5x its income and XP."
-  ]},
   {
     version: "0.8.9",
     status: "Previous",
@@ -1804,8 +1769,8 @@ const UPDATE_HISTORY = [
     version: "1.4",
     status: "Previous",
     changes: [
-      "New 🏆 Hall of Fame (button next to Stats): the history of the game. See who was the first to obtain each generator, the first to earn $10K up to $100Sx, the first to reach every rebirth milestone (1, 5, 10 ... 70), plus firsts for Level, Stars, Questions, Multiplier and Playtime, and who holds the current record on every leaderboard.",
-      "Every generator now has a first-to-obtain record, not only the top tiers (only the top tiers still get the on-screen announcement). The first big Hall of Fame milestones are announced to everyone too.",
+      "New 🏆 Hall of Fame (button next to Stats): the history of the game. See who was the first to buy every generator, the first to earn $10K up to $100Sx, the first to reach every rebirth milestone (1, 5, 10 ... 70), plus firsts for Level, Stars, Questions, Multiplier and Playtime, and who holds the current record on every leaderboard.",
+      "Every generator now has a first-to-buy record, not only the top tiers (only the top tiers still get the on-screen announcement). The first big Hall of Fame milestones are announced to everyone too.",
       "Your best generator's crown effect now shows on every copy you have placed, not just the first one. The 👑 counter still sits on the first copy.",
       "Admins: new Hall of Fame tool to set or clear a record holder (with an optional date), so history from before 1.4 can be corrected.",
     ]
@@ -1816,7 +1781,7 @@ const UPDATE_HISTORY = [
     changes: [
       "New Monthly cash leaderboard: it shows the cash everyone earned this month and resets on the 1st (UTC). The top earner of each month is added to the Hall of Fame under the month's name, for example November 2026.",
       "Hall of Fame: generators you have not discovered yet now show as ??? (the player who claimed the record is still shown).",
-      "Fixed the Hall of Fame and first-to-obtain announcements so they reach everyone reliably and no longer depend on device clocks. Getting a generator from a crate now counts toward its first-to-obtain Hall of Fame record.",
+      "Fixed the Hall of Fame and \"first to buy\" announcements not reaching everyone. They no longer depend on your device clock, and generators you get from crates or gifts can no longer take the \"first to buy\" record of a top generator.",
       "Admins: the Hall of Fame tool can now also set or clear the monthly top earners (with the amount), and can preview an announcement.",
       "Stronger chat moderation: words stuck to other words, stretched letters, split letters and look-alike characters are now caught, and certain word combinations are blocked even when each word is fine on its own.",
       "The Diamond Shop now shows a small Today's shop that changes once a day, with a countdown timer, instead of one very long list.",
@@ -1827,16 +1792,20 @@ const UPDATE_HISTORY = [
     version: "1.6",
     status: "Current",
     changes: [
-      "New 👥 Teams: create or join a team of 4 players, upgrade it up to 15 slots, earn Team Upgrade Coins from notes, Stars and Fevers, and buy team upgrades that help every member.",
-      "New extremely rare 🏴‍☠️ Pirate Token (1 in 1,000,000,000 per note): it unlocks a free gold Pirate Shop, makes eligible Diamond Shop items free until the shop refreshes, and gives a generator one tier above your best. Instant-use items still cost diamonds.",
+      "Crates now ALL need three things: enough rebirths, enough Stars and one extra objective (reach a level, earn generator cash, spend rebirth points or fill all slots). Anything you already claimed or completed stays done.",
+      "New crate opening animation: a spinning reel slows down and lands on your generator, with a celebration when you collect it.",
+      "Every crate opening is now broadcast to everyone online, and the top generators get a big banner. Opening a crate for the first time can also put you in the Hall of Fame (First to open each crate).",
+      "New extremely rare 🏴‍☠️ Pirate Token (1 in 1,000,000,000 per note): everyone online is told when someone finds one. It makes the Diamond Shop free until it refreshes (Instant use items are never free), opens a free gold Pirate Shop and gives a generator one tier above your best.",
+      "Generator names are back to their originals: Ethereal, Ultimate, Supreme, Godly, Plasma, Radiant, Surge and Paradox (with Paradox's original orange design).",
+      "Alpha generators now look like your best generator with an upgraded gold aura, and earn 1.5x what your best generator earns. Alpha generators can no longer be gifted.",
+      "The leaderboard now shows the top 50 players (to help catch alternate accounts) and loads much lighter on Firebase.",
       "The GTA 6 cosmetics are gone. New ⚡ Thunderstruck collection: thunder, lightning, storms and electricity.",
       "The Collector's Vault is gone: every item now has its own price, and the whole shop can no longer be bought in one go.",
       "Your Inventory now has a Bundles section, so you can equip a whole bundle you own in one click.",
       "Reset Game is now a real full reset. Your Alpha generators and cosmetic bundles are kept, everything else is wiped, and you are removed from all leaderboards. Bans also remove a player from every leaderboard.",
       "You can now change your username and password in Settings. Admins can also change a player's username or password.",
       "Global broadcasts and announcements now arrive almost instantly, and no longer depend on your device clock.",
-      "Hall of Fame generator records are now first-to-obtain: getting a generator from a crate counts, not just buying it.",
-      "Rebirth milestone broadcasts now have a clearer, redesigned banner with the player name and Rebirth number prominently displayed.",
+      "Hall of Fame announcements are more reliable.",
       "Buy All now asks you to confirm, showing which generator, how many, and the total cost.",
     ]
   }
@@ -2013,6 +1982,7 @@ async function enterGame(username, user, firstTime = false) {
   startGlobalBoostListener();
   startGlobalStarListener();
   startGenFirstListener();
+  startGlobalEventListener();
   state = freshState();
   const loadGeneration = ++playerSaveLoadGeneration;
   cloudSaveReady = false;
@@ -2178,6 +2148,8 @@ async function loadUserSave(generation = playerSaveLoadGeneration) {
     if (!data || typeof data !== "object") { saveLoadedOk = true; progressHigh = null; return; }
     const savedState = data.state && typeof data.state === "object" ? data.state : {};
     state = { ...freshState(), ...savedState };
+    const genGen = savedState.genIdsV3 === true ? 3 : savedState.genIdsV2 === true ? 1 : 0;
+    taskIdGen = genGen;
     state.lowPerformanceMode = savedState.lowPerformanceMode === true;
     state.snowEnabled = savedState.snowEnabled !== false;
     state.reducedMotion = savedState.reducedMotion === true;
@@ -2187,29 +2159,21 @@ async function loadUserSave(generation = playerSaveLoadGeneration) {
     const savedCrates = savedState.crateInventory && typeof savedState.crateInventory === "object"
       ? savedState.crateInventory
       : {};
-    state.crateInventory = {};
-    CRATE_TIERS.forEach(tier => {
-      const sourceIds = tier.id === "magma" ? ["ultimate"]
-        : tier.id === "neon" ? ["neon", "supreme"] : [tier.id];
-      const count = sourceIds.reduce((total, id) => {
-        const count = Number(savedCrates[id]);
-        return total + (Number.isSafeInteger(count) ? Math.max(0, count) : 0);
-      }, 0);
-      state.crateInventory[tier.id] = Math.floor(count
-        + (tier.id === "magma"
-          ? Math.max(Number(savedCrates.sky) || 0, Number(savedCrates.magma) || 0)
-          : 0));
-    });
+    {
+      const migratedCrates = migrateInventoryCounts(savedCrates, genGen);
+      state.crateInventory = {};
+      CRATE_TIERS.forEach(tier => { state.crateInventory[tier.id] = migratedCrates[tier.id] || 0; });
+    }
     state.completedTaskObjectives = Array.isArray(savedState.completedTaskObjectives)
       ? [...new Set(savedState.completedTaskObjectives
-        .map(id => migrateTaskObjectiveId(id, savedState.genIdsV2 === true))
+        .map(migrateTaskObjectiveId)
         .filter(id => Object.prototype.hasOwnProperty.call(TASK_OBJECTIVES, id)))]
       : [];
     state.announcedTaskCompletions = Array.isArray(savedState.announcedTaskCompletions)
-      ? [...new Set(savedState.announcedTaskCompletions.map(id => migrateTaskId(id, savedState.genIdsV2 === true)).filter(id => TASKS.some(task => task.id === id)))]
+      ? [...new Set(savedState.announcedTaskCompletions.map(migrateTaskId).filter(id => TASKS.some(task => task.id === id)))]
       : [];
     const savedTaskClaims = Array.isArray(savedState.claimedTaskRewards) ? savedState.claimedTaskRewards : [];
-    state.claimedTaskRewards = [...new Set(savedTaskClaims.map(id => migrateTaskId(id, savedState.genIdsV2 === true)).filter(id => TASKS.some(task => task.id === id)))];
+    state.claimedTaskRewards = [...new Set(savedTaskClaims.map(migrateTaskId).filter(id => TASKS.some(task => task.id === id)))];
     const highestLegacyClaimedTier = savedTaskClaims.reduce((highest, id) => {
       const crateId = LEGACY_TASK_CRATE_REWARDS[id];
       const tierIndex = CRATE_TIERS.findIndex(tier => tier.id === crateId);
@@ -2304,16 +2268,16 @@ async function loadUserSave(generation = playerSaveLoadGeneration) {
         state[key] = Number.isSafeInteger(savedUntil) && savedUntil > Date.now() ? savedUntil : 0;
       });
     const savedInventory = state.inventory && typeof state.inventory === "object" ? state.inventory : {};
-    const genMigrated = savedState.genIdsV2 === true;
-    state.inventory = migrateInventoryCounts(savedInventory, genMigrated);
+    state.inventory = migrateInventoryCounts(savedInventory, genGen);
     state.genIdsV2 = true;
+    state.genIdsV3 = true;
     state.inventory.alpha = Math.max(0, Math.floor(Number(savedInventory.alpha) || 0));
     state.alphaStarterGranted = savedState.alphaStarterGranted === true;
     state.alphaStarterRepaired = savedState.alphaStarterRepaired === true;
     const savedBestGeneratorIndex = Number(savedState.bestGeneratorIndex);
     const migratedBestGeneratorIndex = Number.isSafeInteger(savedBestGeneratorIndex)
       ? (savedBestGeneratorIndex >= GENERATORS.length
-        ? GENERATORS.find(generator => generator.id === "neon").index
+        ? GENERATORS.find(generator => generator.id === "supreme").index
         : savedBestGeneratorIndex)
       : -1;
     state.bestGeneratorIndex = Number.isSafeInteger(savedBestGeneratorIndex)
@@ -2324,7 +2288,7 @@ async function loadUserSave(generation = playerSaveLoadGeneration) {
     });
     const savedSlots = Array.isArray(savedState.slots) ? savedState.slots : [];
     const normalizedSlots = savedSlots.map(slot => {
-      const id = slot ? loadGeneratorId(slot.id, genMigrated) : null;
+      const id = slot ? loadGeneratorId(slot.id, genGen) : null;
       if (!id || !getGenerator(id)) return null;
       return { id };
     });
@@ -2347,7 +2311,7 @@ async function loadUserSave(generation = playerSaveLoadGeneration) {
       state.slots = Array(state.level + permanentBonusSlots()).fill(null);
       previousGenerators.forEach((slot, index) => { state.slots[index] = slot; });
     }
-    state.selected = loadGeneratorId(state.selected, genMigrated);
+    state.selected = loadGeneratorId(state.selected, genGen);
     if (!getGenerator(state.selected) || available(state.selected) <= 0) state.selected = null;
     const savedOfflineCashLastAt = Number(state.offlineCashLastAt);
     state.offlineCashLastAt = Number.isSafeInteger(savedOfflineCashLastAt) && savedOfflineCashLastAt > 0
@@ -2708,31 +2672,31 @@ const LEADERBOARD_METRICS = {
   cashEarned: {
     label: "Cash",
     heading: "Cash earned leaderboard",
-    description: "Total cash earned (same as your Cash earned stat) · Top 25",
+    description: "Total cash earned (same as your Cash earned stat) · Top 50",
     format: value => cash(Math.max(0, Number(value) || 0))
   },
   multiplier: {
     label: "Multiplier",
     heading: "Multiplier leaderboard",
-    description: "Highest generator multiplier · Top 25",
+    description: "Highest generator multiplier · Top 50",
     format: value => "×" + number(Math.max(1, Number(value) || 1))
   },
   inventoryValue: {
     label: "Inventory",
     heading: "Inventory value leaderboard",
-    description: "Total shop value of every generator you own · Top 25",
+    description: "Total shop value of every generator you own · Top 50",
     format: value => cash(Math.max(0, Number(value) || 0))
   },
   starsCollected: {
     label: "Stars",
     heading: "Stars collected leaderboard",
-    description: "Lifetime Stars collected · Top 25",
+    description: "Lifetime Stars collected · Top 50",
     format: value => number(Math.max(0, Number(value) || 0))
   },
   rebirth: {
     label: "Rebirths",
     heading: "Rebirth leaderboard",
-    description: "Highest rebirth count, then level · Top 25",
+    description: "Highest rebirth count, then level · Top 50",
     fields: ["rebirth", "level"],
     format: (value, data) => (Number(data.rebirth) > 0 ? romanNumeral(Number(data.rebirth)) : "0")
       + "-" + Math.max(1, Number(data.level) || 1)
@@ -2740,19 +2704,19 @@ const LEADERBOARD_METRICS = {
   playtimeSeconds: {
     label: "Playtime",
     heading: "Playtime leaderboard",
-    description: "Total time played · Top 25",
+    description: "Total time played · Top 50",
     format: value => formatPlaytime(Math.max(0, Number(value) || 0))
   },
   questionsAnswered: {
     label: "Questions",
     heading: "Questions answered leaderboard",
-    description: "Correct math questions · Top 25",
+    description: "Correct math questions · Top 50",
     format: value => number(Math.max(0, Number(value) || 0))
   },
   monthlyCash: {
     label: "Monthly cash",
     heading: "Monthly cash leaderboard",
-    description: "Cash earned this month, resets on the 1st (UTC). The top earner enters the Hall of Fame · Top 25",
+    description: "Cash earned this month, resets on the 1st (UTC). The top earner enters the Hall of Fame · Top 50",
     monthly: true,
     field: "cash",
     format: value => cash(Math.max(0, Number(value) || 0))
@@ -2875,27 +2839,66 @@ function selectLeaderboard(metricName) {
     return;
   }
   $("leaderboardStatus").textContent = "Loading leaderboard...";
-  let leaderboardQuery;
-  if (metric.monthly) {
-    leaderboardQuery = dbRef.collection("monthlyCash").doc(utcMonthKey()).collection("entries").orderBy("cash", "desc");
-  } else {
-    leaderboardQuery = dbRef.collection("leaderboard");
-    (metric.fields || [metricName]).forEach(field => {
-      leaderboardQuery = leaderboardQuery.orderBy(field, "desc");
-    });
-  }
-  leaderboardUnsubscribe = leaderboardQuery.limit(25)
-    .onSnapshot(
-      snapshot => renderLeaderboard(snapshot, metricName),
-      error => {
-        console.error("Leaderboard query failed for " + metricName + ":", error);
-        const code = error && error.code ? " (" + error.code + ")" : "";
-        const message = error && error.message ? " " + error.message : "";
-        $("leaderboardStatus").textContent = "Leaderboard unavailable" + code + "." + message;
-      }
-    );
+  lbStart(metricName);
 }
-
+// ===== Leaderboard loading (1.6): top 50, and only CHANGES are re-read =====
+// The first load reads the top 50 once. After that, every 2 minutes only players whose entry changed are read (merged into the list),
+// and the whole top 50 is reloaded every 10 minutes. This replaces a live listener that re-read every player on every update.
+const LEADERBOARD_LIMIT = 50, LEADERBOARD_POLL_MS = 120000, LEADERBOARD_FULL_MS = 600000;
+let lbCache = new Map(), lbMark = 0, lbFullAt = 0, lbTimer = null, lbToken = 0, lbBusy = false, lbMetric = "";
+const lbFields = (metric, metricName) => metric.monthly ? ["cash"] : (metric.fields || [metricName]);
+function lbCollection(metric) {
+  return metric.monthly ? dbRef.collection("monthlyCash").doc(utcMonthKey()).collection("entries") : dbRef.collection("leaderboard");
+}
+function lbRender(metricName) {
+  const metric = LEADERBOARD_METRICS[metricName], fields = lbFields(metric, metricName);
+  const rows = [...lbCache.values()].filter(row => fields.every(f => typeof row.data[f] === "number"))
+    .sort((a, b) => { for (const f of fields) { if (a.data[f] !== b.data[f]) return b.data[f] - a.data[f]; } return 0; })
+    .slice(0, LEADERBOARD_LIMIT);
+  renderLeaderboard({ docs: rows.map(row => ({ id: row.id, data: () => row.data })), empty: rows.length === 0, size: rows.length }, metricName);
+}
+async function lbFetch(metricName, full) {
+  if (!currentUser || !dbRef || lbBusy) return;
+  const metric = LEADERBOARD_METRICS[metricName], token = lbToken;
+  lbBusy = true;
+  try {
+    let query = lbCollection(metric);
+    const doFull = full || !lbMark;
+    if (doFull) { lbFields(metric, metricName).forEach(f => { query = query.orderBy(f, "desc"); }); query = query.limit(LEADERBOARD_LIMIT); }
+    else query = query.where("updatedAt", ">", firebase.firestore.Timestamp.fromMillis(lbMark)).limit(200);
+    const snapshot = await query.get();
+    if (token !== lbToken) return; // you switched board while this was loading
+    if (doFull) { lbCache = new Map(); lbFullAt = Date.now(); }
+    snapshot.docs.forEach(doc => {
+      const data = doc.data(), t = tsMs(data.updatedAt);
+      if (t > lbMark) lbMark = t; // follow the server's own clock, never this device's
+      lbCache.set(doc.id, { id: doc.id, data });
+    });
+    if (doFull) { // 1 extra read: start the "what changed" checks after the newest entry that exists right now
+      try {
+        const newest = await lbCollection(metric).orderBy("updatedAt", "desc").limit(1).get();
+        newest.docs.forEach(doc => { const t = tsMs(doc.data().updatedAt); if (t > lbMark) lbMark = t; });
+      } catch (e) { /* fine: the next check just reads a few extra entries */ }
+    }
+    lbRender(metricName);
+  } catch (error) {
+    console.error("Leaderboard query failed for " + metricName + ":", error);
+    const code = error && error.code ? " (" + error.code + ")" : "";
+    $("leaderboardStatus").textContent = "Leaderboard unavailable" + code + ".";
+  } finally { lbBusy = false; }
+}
+function lbStart(metricName) {
+  lbToken++; lbCache = new Map(); lbMark = 0; lbFullAt = 0; lbMetric = metricName;
+  void lbFetch(metricName, true);
+  lbTimer = setInterval(() => {
+    if (document.hidden || !currentUser) return;
+    void lbFetch(metricName, Date.now() - lbFullAt >= LEADERBOARD_FULL_MS);
+  }, LEADERBOARD_POLL_MS);
+  leaderboardUnsubscribe = () => { clearInterval(lbTimer); lbTimer = null; lbToken++; };
+}
+document.addEventListener("visibilitychange", () => { // coming back to the page: catch up straight away
+  if (!document.hidden && leaderboardUnsubscribe && lbMetric) void lbFetch(lbMetric, Date.now() - lbFullAt >= LEADERBOARD_FULL_MS);
+});
 const CHAT_BLURRED_MARKER = "████";
 // ===== Chat moderation (1.5) =====
 // 1) SEVERE words are blocked anywhere inside a word, so glued words ("shutthefuckup"), extra letters and stretched letters are caught.
@@ -3158,18 +3161,6 @@ function startCommunityListeners() {
   communityUnsubscribers.push(chatQuery.onSnapshot(renderChat, () => {
     $("chatStatus").textContent = "Chat unavailable. Check Firestore rules.";
   }));
-  let initialGameEvents = true;
-  const gameEventListener = dbRef.collection("globalGameEvents").orderBy("createdAt", "desc").limit(12).onSnapshot(snapshot => {
-    if (initialGameEvents) { initialGameEvents = false; return; }
-    snapshot.docChanges().forEach(change => {
-      if (change.type !== "added") return;
-      const event = change.doc.data();
-      if (!event || event.uid === currentUser.uid) return;
-      if (event.eventType === "crateOpen") showGameEventBroadcast("🎁 GLOBAL CRATE OPENING: " + (event.username || "A player") + " opened a " + (event.crateName || "") + " crate and got " + (event.generatorName || "a generator") + "!", true);
-      else if (event.eventType === "pirateToken") showGameEventBroadcast("🏴‍☠️  PIRATE TOKEN DISCOVERED  🏴‍☠️\n" + (event.username || "A player") + " found a Pirate Token! The pirate has arrived!", false);
-    });
-  }, error => console.warn("Global game event listener failed:", error));
-  communityUnsubscribers.push(gameEventListener);
   const pendingGiftCounts = { generatorGifts: 0, multiplierGifts: 0, cosmeticGifts: 0 };
   const giftQueries = ["generatorGifts", "multiplierGifts", "cosmeticGifts"].map(collection =>
     dbRef.collection(collection).where("recipientUid", "==", currentUser.uid).onSnapshot(snapshot => {
@@ -3213,7 +3204,7 @@ async function sendGlobalRebirthAnnouncement(rebirthCount) {
     await messageRef.set({
       uid: currentUser.uid,
       username,
-      text: "🌟 " + username + " reached Rebirth " + rebirthCount + "!",
+      text: username + " has reached rebirth " + rebirthCount + "!",
       isAnnouncement: true,
       ...(window.dmAnnFields ? window.dmAnnFields() : {}),
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -3336,44 +3327,23 @@ const CRATE_TIER_WEIGHTS = {
   basic: { basic: 50, common: 35, uncommon: 15 },
   common: { basic: 10, common: 40, uncommon: 35, rare: 15 }
 };
-const CRATE_TASK_CONFIG = [
-  [0, 5, { type:"level", target:5 }],
-  [0, 10, { type:"level", target:7 }],
-  [0, 20, { type:"lifetimeCash", target:1.2e3 }],
-  [0, 35, { type:"pointsSpent", target:1 }],
-  [0, 55, { type:"filledSlots" }],
-  [1, 85, { type:"lifetimeCash", target:1.2e6 }],
-  [3, 125, { type:"pointsSpent", target:3 }],
-  [5, 175, { type:"level", target:15 }],
-  [7, 235, { type:"lifetimeCash", target:1.2e9 }],
-  [10, 300, { type:"pointsSpent", target:6 }],
-  [13, 370, { type:"level", target:25 }],
-  [16, 445, { type:"lifetimeCash", target:1.2e12 }],
-  [19, 520, { type:"pointsSpent", target:15 }],
-  [22, 590, { type:"level", target:35 }],
-  [25, 650, { type:"lifetimeCash", target:1.2e15 }],
-  [30, 710, { type:"pointsSpent", target:24 }],
-  [35, 760, { type:"lifetimeCash", target:1.2e17 }],
-  [38, 810, { type:"level", target:40 }],
-  [40, 900, { type:"filledSlots" }],
-  [43, 1000, { type:"lifetimeCash", target:1.2e20 }],
-  [52, 2000, { type:"lifetimeCash", target:1.2e21 }],
-  [56, 5000, { type:"lifetimeCash", target:1.2e22 }],
-  [59, 10000, { type:"lifetimeCash", target:1.2e23 }],
-  [62, 15000, { type:"lifetimeCash", target:1.2e24 }],
-  [66, 25000, { type:"lifetimeCash", target:1.2e25 }],
-  [69, 35000, { type:"lifetimeCash", target:1.2e26 }],
-  [72, 50000, { type:"lifetimeCash", target:1.2e27 }],
-  [76, 65000, { type:"lifetimeCash", target:1.2e28 }],
-  [79, 80000, { type:"lifetimeCash", target:1e30 }],
-  [82, 100000, { type:"filledSlots" }],
-  [86, 200000, { type:"lifetimeCash", target:1.2e31 }],
-  [89, 350000, { type:"lifetimeCash", target:1.2e32 }],
-  [92, 500000, { type:"lifetimeCash", target:1.2e33 }]
+// [rebirths needed, stars needed, extra objective] for every crate, in generator order
+const CRATE_REQUIREMENTS = [
+  [0, 5, { type: "level", target: 5 }], [0, 10, { type: "level", target: 7 }], [0, 20, { type: "lifetimeCash", target: 1.2e3 }],
+  [0, 35, { type: "pointsSpent", target: 1 }], [0, 55, { type: "filledSlots" }], [1, 85, { type: "lifetimeCash", target: 1.2e6 }],
+  [3, 125, { type: "pointsSpent", target: 3 }], [5, 175, { type: "level", target: 15 }], [7, 235, { type: "lifetimeCash", target: 1.2e9 }],
+  [10, 300, { type: "pointsSpent", target: 6 }], [13, 370, { type: "level", target: 25 }], [16, 445, { type: "lifetimeCash", target: 1.2e12 }],
+  [19, 520, { type: "pointsSpent", target: 15 }], [22, 590, { type: "level", target: 35 }], [25, 650, { type: "lifetimeCash", target: 1.2e15 }],
+  [30, 710, { type: "pointsSpent", target: 24 }], [35, 760, { type: "lifetimeCash", target: 1.2e17 }], [38, 810, { type: "level", target: 40 }],
+  [40, 900, { type: "filledSlots" }], [43, 1000, { type: "lifetimeCash", target: 1.2e20 }], [52, 2000, { type: "lifetimeCash", target: 1.2e21 }],
+  [56, 5000, { type: "lifetimeCash", target: 1.2e22 }], [59, 10000, { type: "lifetimeCash", target: 1.2e23 }], [62, 15000, { type: "lifetimeCash", target: 1.2e24 }],
+  [66, 25000, { type: "lifetimeCash", target: 1.2e25 }], [69, 35000, { type: "lifetimeCash", target: 1.2e26 }], [72, 50000, { type: "lifetimeCash", target: 1.2e27 }],
+  [76, 65000, { type: "lifetimeCash", target: 1.2e28 }], [79, 80000, { type: "lifetimeCash", target: 1e30 }], [82, 100000, { type: "filledSlots" }],
+  [86, 200000, { type: "lifetimeCash", target: 1.2e31 }], [89, 350000, { type: "lifetimeCash", target: 1.2e32 }], [92, 500000, { type: "lifetimeCash", target: 1.2e33 }]
 ];
 const TASKS = GENERATORS.map((generator, index) => {
   const taskId = "generator-crate-" + generator.id;
-  const [requiredRebirths, requiredStars, challenge] = CRATE_TASK_CONFIG[index];
+  const [requiredRebirths, requiredStars, challenge] = CRATE_REQUIREMENTS[index];
   return {
     id: taskId,
     title: generator.name + " crate challenge",
@@ -3383,16 +3353,20 @@ const TASKS = GENERATORS.map((generator, index) => {
     requiredStars,
     challenge,
     prerequisiteTask: index > 0 ? "generator-crate-" + GENERATORS[index - 1].id : null,
-    objectives: [taskId + "-rebirths", taskId + "-stars", taskId + "-challenge"]
+    objectives: [
+      taskId + "-rebirths",
+      ...(requiredStars > 0 ? [taskId + "-stars"] : []),
+      ...(challenge ? [taskId + "-challenge"] : [])
+    ]
   };
 });
-function migrateTaskId(id, idsV2 = true) {
-  if (typeof id !== "string" || idsV2) return id;
-  return id.replace(/^generator-crate-(?:ultimate|sky|magma)(?=-|$)/, "generator-crate-magma")
-    .replace(/^generator-crate-(?:supreme|neon)(?=-|$)/, "generator-crate-neon");
+let taskIdGen = 3; // which id generation the save being loaded uses
+function migrateTaskId(id) {
+  if (typeof id !== "string") return id;
+  return id.replace(/^generator-crate-([A-Za-z0-9]+)(?=-|$)/, (whole, tier) => "generator-crate-" + loadGeneratorId(tier, taskIdGen));
 }
-function migrateTaskObjectiveId(id, idsV2 = true) {
-  return typeof id === "string" ? migrateTaskId(id, idsV2) : id;
+function migrateTaskObjectiveId(id) {
+  return typeof id === "string" ? migrateTaskId(id) : id;
 }
 const TASK_OBJECTIVES = {};
 TASKS.forEach(task => {
@@ -3402,20 +3376,26 @@ TASKS.forEach(task => {
   if (task.requiredStars > 0) TASK_OBJECTIVES[task.id + "-stars"] = "Collect " + task.requiredStars + " Stars";
   if (!task.challenge) return;
   switch (task.challenge.type) {
+    case "placements":
+      TASK_OBJECTIVES[task.id + "-challenge"] = "Place " + task.challenge.target + " generators total";
+      break;
     case "level":
       TASK_OBJECTIVES[task.id + "-challenge"] = "Reach level " + task.challenge.target;
       break;
     case "lifetimeCash":
-      TASK_OBJECTIVES[task.id + "-challenge"] = "Earn " + cash(task.challenge.target) + " generator cash";
+      TASK_OBJECTIVES[task.id + "-challenge"] = "Earn " + cash(task.challenge.target) + " total generator cash";
       break;
     case "filledSlots":
-      TASK_OBJECTIVES[task.id + "-challenge"] = "Fill all slots";
+      TASK_OBJECTIVES[task.id + "-challenge"] = "Fill every unlocked generator slot";
+      break;
+    case "bonusStars":
+      TASK_OBJECTIVES[task.id + "-challenge"] = "Trigger " + task.challenge.target + " two-Star bonuses";
       break;
     case "pointsSpent":
-      TASK_OBJECTIVES[task.id + "-challenge"] = "Spend " + task.challenge.target + " rebirth point" + (task.challenge.target === 1 ? "" : "s");
+      TASK_OBJECTIVES[task.id + "-challenge"] = "Spend " + task.challenge.target + " rebirth points on upgrades";
       break;
     default:
-      throw new Error("Unknown crate task challenge type: " + task.challenge.type);
+      throw new Error("Unknown task challenge type: " + task.challenge.type);
   }
 });
 const LEGACY_TASK_CRATE_REWARDS = {
@@ -3523,8 +3503,8 @@ function xpRequiredForLevel(level) {
 const PASSIVE_CASH_MAX_ELAPSED_MS = 8 * 60 * 60 * 1000;
 
 const freshState = () => ({
-  teamId: "", teamPendingCoins: 0, teamNoteProgress: 0,
   genIdsV2: true,
+  genIdsV3: true,
   money: 10,
   lifetime: 0,
   generatorCashEarned: 0,
@@ -3680,7 +3660,7 @@ function generatorSpeedMultiplier() {
     * temporaryGeneratorSpeedMultiplier() * starDoubleSpeedMultiplier()
     * questionGeneratorSpeedMultiplier() * globalContributionSpeedMultiplier()
     * personalFeverSpeedMultiplier() * newAccountGeneratorSpeedMultiplier()
-    * weekendGeneratorSpeedMultiplier() * teamSpeedMultiplier();
+    * weekendGeneratorSpeedMultiplier();
 }
 function stonksCashPerSecond() {
   if (state.upgrades.stonks !== 1 || state.generatorsDisabledUntil > Date.now()) return 0;
@@ -3704,27 +3684,29 @@ function bestOwnedGenerator() {
   GENERATORS[0]);
 }
 function bestOwnedGeneratorIncome() { return bestOwnedGenerator().income; }
-// Old generator ids -> current ids (ids now match the generator names).
+// Generator ids match the generator names. Saves from older versions are converted when they load:
+//   generation 0 = original ids (ethereal, godly, plasma ... and the very old magma/neon/sky)
+//   generation 1 = the short-lived ids from 1.3.5 to 1.5 (bloxy, magma, neon, sky, crispin, almighty, hyena, dragon)
+//   generation 3 = these final ids
 const GENERATOR_ID_RENAMES = {
-  ethereal: "bloxy", godly: "sky", plasma: "crispin", radiant: "almighty", surge: "hyena", paradox: "dragon",
-  extravagent2: "abyssal", extravagent3: "resplendent", extravagent4: "opulent",
-  extravagentPrime: "transcendent", extravagentCrown: "eternal", ultimate: "magma", supreme: "neon"
+  bloxy: "ethereal", magma: "ultimate", neon: "supreme", crispin: "plasma", almighty: "radiant", hyena: "surge", dragon: "paradox",
+  extravagent2: "abyssal", extravagent3: "resplendent", extravagent4: "opulent", extravagentPrime: "transcendent", extravagentCrown: "eternal"
 };
-function currentGeneratorId(id) { return GENERATOR_ID_RENAMES[id] || id; }
-// Saves made before ids were renamed (no genIdsV2 flag) used "sky" for the old tier that became Magma.
-function loadGeneratorId(id, migrated) { return !migrated && id === "sky" ? "magma" : currentGeneratorId(id); }
-// Rebuild inventory counts using current ids, merging every old/new name of a generator without ever adding counts together twice.
-function migrateInventoryCounts(saved, migrated) {
+// "sky" is the one id that changed meaning: in original saves it was the very old tier that became Ultimate, in 1.3.5-1.5 it was Godly.
+function currentGeneratorId(id) { return id === "sky" ? "godly" : GENERATOR_ID_RENAMES[id] || id; }
+function loadGeneratorId(id, gen) { return id === "sky" && gen === 0 ? "ultimate" : currentGeneratorId(id); }
+// Rebuild counts (inventory or crates) with the final ids, merging every old/new name of a generator without ever adding duplicates together.
+function migrateInventoryCounts(saved, gen) {
   saved = saved && typeof saved === "object" ? saved : {};
-  const num = k => Math.max(0, Number(saved[k]) || 0);
+  const num = k => { const n = Number(saved[k]); return Number.isFinite(n) ? Math.max(0, n) : 0; };
   const out = {};
   for (const g of GENERATORS) {
-    if (g.id === "magma") out.magma = Math.floor(num("ultimate") + Math.max(migrated ? 0 : num("sky"), num("magma")));
-    else if (g.id === "neon") out.neon = Math.floor(num("neon") + num("supreme"));
+    if (g.id === "ultimate") out.ultimate = Math.floor(gen === 3 ? num("ultimate") : num("ultimate") + (gen === 0 ? Math.max(num("sky"), num("magma")) : num("magma")));
+    else if (g.id === "supreme") out.supreme = Math.floor(gen === 3 ? num("supreme") : num("supreme") + num("neon"));
+    else if (g.id === "godly") out.godly = Math.floor(gen === 0 || gen === 3 ? num("godly") : Math.max(num("godly"), num("sky")));
     else {
-      const own = g.id === "sky" && !migrated ? 0 : num(g.id);
       const olds = Object.keys(GENERATOR_ID_RENAMES).filter(k => GENERATOR_ID_RENAMES[k] === g.id);
-      out[g.id] = Math.floor(Math.max(own, ...olds.map(num)));
+      out[g.id] = Math.floor(Math.max(num(g.id), ...olds.map(num)));
     }
   }
   return out;
@@ -3732,10 +3714,9 @@ function migrateInventoryCounts(saved, migrated) {
 function getGenerator(id) {
   id = currentGeneratorId(id);
   if (id === "alpha") {
-    // Alpha mirrors the best generator's current design, but produces 1.5x its income and XP.
+    // The Alpha has the design of your best generator, plus an upgraded gold aura, and earns 1.5x what your best does.
     const best = bestOwnedGenerator();
-    const look = best;
-    return { ...look, id: "alpha", name: "Alpha Generator", cost: 0, income: best.income * 1.5, xpPerSecond: best.xpPerSecond * 1.5,
+    return { ...best, id: "alpha", name: "Alpha Generator", cost: 0, income: best.income * 1.5, xpPerSecond: best.xpPerSecond * 1.5,
       index: best.index, lookIndex: best.index, lookId: best.id, nextId: "" };
   }
   return GENERATORS.find(g => g.id === id);
@@ -3777,12 +3758,12 @@ function baseIncome() { return state.slots.reduce((sum, slot) => sum + (slot ? g
 function noteDuplicationExpectedMultiplier() { return 1 + state.upgrades.noteDuplication * 0.05; }
 function totalIncome() {
   return baseIncome() * effectiveMultiplier() * generatorSpeedMultiplier()
-    * PERMANENT_CASH_MULTIPLIER * teamCashMultiplier() * noteDuplicationExpectedMultiplier() / tickIntervalSeconds()
+    * PERMANENT_CASH_MULTIPLIER * noteDuplicationExpectedMultiplier() / tickIntervalSeconds()
     + stonksCashPerSecond();
 }
 function multiplierDropChance(generator) {
   const baseChance = Math.min(1, 0.0005 * (generator.index + 1) * Math.pow(0.95, effectiveMultiplier() - 1));
-  return 1 - Math.pow(1 - baseChance, 1 + state.upgrades.multiChance * 0.25 + claimedAchievementCount("cash") * 0.01 + teamMultiChanceBonus());
+  return 1 - Math.pow(1 - baseChance, 1 + state.upgrades.multiChance * 0.25 + claimedAchievementCount("cash") * 0.01);
 }
 
 function notify(message, error = false, taskComplete = false) {
@@ -3806,7 +3787,6 @@ function notify(message, error = false, taskComplete = false) {
   }, 6500);
 }
 function activatePersonalFever() {
-  teamFeverStarted();
   const now = Date.now();
   const hyperFever = state.hyperFeverNext || Math.random() < 0.1;
   state.hyperFeverNext = false;
@@ -3857,7 +3837,6 @@ function spawnStar(position = null, isBonus = false, forceHyper = false, forceDi
     if (!$("tasksTabPanel").hidden) renderTasks();
     state.genSpeedBoostUntil = Math.max(state.genSpeedBoostUntil, Date.now() + PERSONAL_FEVER_DURATION_MS);
     const isHyperStar = star.classList.contains("hyper-star");
-  teamStarCollected(isHyperStar);
     let resultMessage;
     if (star.classList.contains("diamond-star")) {
       const gems = 3 + Math.floor(Math.random() * 3);
@@ -4137,6 +4116,7 @@ async function logoutUser() {
   stopGlobalBoostListener();
   stopGlobalStarListener();
   stopGenFirstListener();
+  stopGlobalEventListener();
   stopAdminGrantListener();
   adminGrantsActiveFor = null;
   handledAdminGrants.clear();
@@ -4186,7 +4166,7 @@ function makeShopRow(generator, mode, mystery = false) {
   const title = document.createElement("div");
   title.className = "item-title";
   title.textContent = mystery ? "???" : generator.name;
-  title.style.color = mystery ? "#62676c" : generator.id === "crispin" ? "#ee3f43" : generator.accent || generator.color;
+  title.style.color = mystery ? "#62676c" : generator.id === "plasma" ? "#ee3f43" : generator.accent || generator.color;
 
   const numbers = document.createElement("div");
   numbers.className = "item-numbers";
@@ -4198,7 +4178,7 @@ function makeShopRow(generator, mode, mystery = false) {
     const earn = document.createElement("span");
     earn.className = "generator-earn";
     earn.textContent = cash(generator.income * effectiveMultiplier() * generatorSpeedMultiplier()
-      * PERMANENT_CASH_MULTIPLIER * teamCashMultiplier() * noteDuplicationExpectedMultiplier() / tickIntervalSeconds()) + "/sec";
+      * PERMANENT_CASH_MULTIPLIER * noteDuplicationExpectedMultiplier() / tickIntervalSeconds()) + "/sec";
     const xpEarn = document.createElement("span");
     xpEarn.className = "generator-xp";
     xpEarn.textContent = number(generator.xpPerSecond) + " XP/sec";
@@ -4482,63 +4462,39 @@ function startAdminGrantListener() {
 }
 
 // ===== Global announcement: first player to BUY each top-tier generator =====
-const GLOBAL_FIRST_MIN_INDEX = GENERATORS.find(g => g.id === "almighty").index; // generators from this one up are announced
+const GLOBAL_FIRST_MIN_INDEX = GENERATORS.find(g => g.id === "radiant").index; // generators from this one up are announced
 let genFirstUnsub = null, rebirthBroadcastUnsub = null;
 const genFirstClaimed = new Set(), genFirstTried = new Set(), genFirstQueue = [], genFirstData = new Map();
 let genFirstBusy = false;
 function genFirstLabel(g) { return /generator$/i.test(g.name) ? g.name : g.name + " Generator"; }
-function addGlobalNotification(message, type = "general", theme = null) {
-  if (!message) return;
-  let stack = $("globalNotificationStack");
-  if (!stack) {
-    stack = document.createElement("div");
-    stack.id = "globalNotificationStack";
-    stack.setAttribute("role", "region");
-    stack.setAttribute("aria-label", "Global announcements");
-    stack.setAttribute("aria-live", "polite");
-    stack.setAttribute("aria-relevant", "additions");
-    document.body.appendChild(stack);
-  }
-  const notice = document.createElement("div");
-  notice.className = "global-notification " + (type || "general");
-  if (theme && typeof theme === "object") {
-    if (theme.accent) notice.style.setProperty("--generator-accent", theme.accent);
-    if (theme.dark) notice.style.setProperty("--generator-dark", theme.dark);
-  }
-  const content = document.createElement("div");
-  content.className = "notice-message";
-  content.textContent = message;
-  const close = document.createElement("button");
-  close.className = "notice-close";
-  close.type = "button";
-  close.textContent = "×";
-  close.setAttribute("aria-label", "Dismiss this global announcement");
-  close.addEventListener("click", () => notice.remove());
-  notice.append(content, close);
-  stack.appendChild(notice);
-}
 function nextGenFirst() {
-  // Drain every queued global announcement into its own persistent card.
-  // Nothing auto-dismisses; each card is removed only by its own × button.
-  while (genFirstQueue.length) {
-    const item = genFirstQueue.shift();
-    try {
-      if (item.type === "rebirth") {
-        addGlobalNotification("🌟  REBIRTH MILESTONE  🌟\n" + item.username + "\nREACHED REBIRTH " + item.rebirth, "rebirth");
-      } else if (item.text) {
-        addGlobalNotification(item.text, /HALL OF FAME/i.test(item.text) ? "hof" : "general");
-      } else if (item.g) {
-        const g = item.g;
-        const tier = GENERATOR_TIERS.find(t => t.id === g.id) || {};
-        const accent = tier.accent || g.accent || g.color || "#8be9ff";
-        const dark = tier.color || g.color || "#102b40";
-        addGlobalNotification("✦ FIRST TO OBTAIN ✦\n" + item.username + " was the first player to obtain the " + genFirstLabel(g) + "!", "generator", { accent, dark });
-      }
-    } catch (e) { console.error("Could not show a global announcement:", e); }
+  if (document.hidden) { genFirstBusy = false; return; } // show it as soon as the tab is visible again
+  const item = genFirstQueue.shift();
+  if (!item) { genFirstBusy = false; return; }
+  genFirstBusy = true;
+  try {
+    let el = $("genFirstBanner");
+    if (!el) { el = document.createElement("div"); el.id = "genFirstBanner"; el.hidden = true; document.body.appendChild(el); }
+    if (item.text) {
+      el.style.background = item.bg || "linear-gradient(90deg,#b8860b,#ffd54a,#b8860b)";
+      el.style.color = item.color || "#241800";
+      el.style.setProperty("--gf-accent", item.accent || "#fff3b0");
+      el.textContent = item.text;
+    } else {
+      const g = item.g;
+      el.style.color = "";
+      el.style.background = "linear-gradient(90deg," + (g.cycleFrom || g.color) + "," + g.color + "," + (g.cycleTo || g.accent || g.color) + ")";
+      el.style.setProperty("--gf-accent", g.accent || g.color);
+      el.textContent = "GLOBAL: " + item.username + " has bought the first " + genFirstLabel(g) + "!";
+    }
+    el.hidden = false;
+    setTimeout(() => { el.hidden = true; setTimeout(nextGenFirst, 500); }, 10000);
+  } catch (e) {
+    console.error("Could not show the global banner:", e);
+    genFirstBusy = false; // never leave the queue stuck
   }
-  genFirstBusy = false;
 }
-
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !genFirstBusy) nextGenFirst(); });
 function stopGenFirstListener() {
   if (genFirstUnsub) genFirstUnsub();
   if (rebirthBroadcastUnsub) rebirthBroadcastUnsub();
@@ -4553,13 +4509,13 @@ function startGenFirstListener() {
   genFirstUnsub = dbRef.collection("generatorFirsts").onSnapshot(snapshot => {
     const first = initial; initial = false;
     snapshot.docChanges().forEach(change => {
-      if (change.type === "removed") { genFirstData.delete(change.doc.id); genFirstClaimed.delete(change.doc.id); genFirstTried.delete(change.doc.id); return; }
-      const holder = change.doc.data();
-      genFirstData.set(change.doc.id, { username: holder.username, uid: holder.uid, ts: tsMs(holder.createdAt) });
+      if (change.type === "removed") { genFirstData.delete(docGen); genFirstClaimed.delete(docGen); genFirstTried.delete(docGen); return; }
+      const holder = change.doc.data(), docGen = currentGeneratorId(change.doc.id);
+      genFirstData.set(docGen, { username: holder.username, uid: holder.uid, ts: tsMs(holder.createdAt) });
       if (change.type !== "added") return;
-      genFirstClaimed.add(change.doc.id);
+      genFirstClaimed.add(docGen);
       if (first) return; // everything in the first snapshot already existed when this player joined
-      const g = GENERATORS.find(x => x.id === change.doc.id);
+      const g = GENERATORS.find(x => x.id === docGen);
       // No timestamp check on purpose: a wrong device clock used to hide announcements.
       if (!g || typeof holder.username !== "string" || g.index < GLOBAL_FIRST_MIN_INDEX || holder.manual || holder.backfill) return;
       genFirstQueue.push({ g, username: holder.username });
@@ -4568,7 +4524,7 @@ function startGenFirstListener() {
     if ($("hofDialog") && $("hofDialog").open) renderHallOfFame();
   }, error => console.error("Generator firsts listener failed:", error));
 
-  // Rebirth 31+ announcements use the same global banner queue as first-to-obtain notices.
+  // Rebirth 31+ announcements use the same global banner queue as first-to-buy notices.
   let initialRebirthBroadcasts = true;
   rebirthBroadcastUnsub = dbRef.collection("rebirthBroadcasts").onSnapshot(snapshot => {
     const initial = initialRebirthBroadcasts;
@@ -4578,7 +4534,9 @@ function startGenFirstListener() {
       if (change.type !== "added") return;
       const d = change.doc.data();
       if (typeof d.username !== "string" || !Number.isInteger(d.rebirth) || d.rebirth < 31) return;
-      genFirstQueue.push({ type: "rebirth", username: d.username, rebirth: d.rebirth });
+      genFirstQueue.push({
+        text: "🌟 GLOBAL: " + d.username + " has reached Rebirth " + d.rebirth + "!"
+      });
       if (!genFirstBusy) nextGenFirst();
     });
   }, error => console.error("Rebirth broadcast listener failed:", error));
@@ -4596,7 +4554,7 @@ function maybeClaimGeneratorFirst(g, backfill = false) {
       if (error && error.code === "permission-denied") {
         try {
           const snap = await ref.get();
-          if (!snap.exists) { console.error("The first-to-obtain claim for " + g.id + " was blocked by the Firestore rules:", error); if (isModViewer()) notify("First-to-obtain claim blocked: publish the latest Firestore rules.", true); }
+          if (!snap.exists) { console.error("The first-to-buy claim for " + g.id + " was blocked by the Firestore rules:", error); if (isModViewer()) notify("First-to-buy claim blocked: publish the latest Firestore rules.", true); }
         } catch (e) { /* ignore */ }
       } else genFirstTried.delete(g.id); // network trouble: try again later
     });
@@ -4647,11 +4605,11 @@ function startHallOfFameListener() {
       const d = change.doc.data();
       hofData.set(change.doc.id, { username: d.username, uid: d.uid, ts: tsMs(d.createdAt), manual: !!d.manual, amount: Number(d.amount) || 0, month: d.month || "" });
       const rec = HOF_BY_ID[change.doc.id], ts = tsMs(d.createdAt);
-      if (change.type === "added" && hofLoaded && /^month-/.test(change.doc.id) && !d.manual) {
+      if (change.type === "added" && hofLoaded && /^month-/.test(change.doc.id) && !d.manual && genFirstQueue.length < 4) {
         genFirstQueue.push({ text: "🏆 HALL OF FAME: " + d.username + " earned the most cash in " + monthLabel(d.month || change.doc.id.slice(6)) + " (" + cash(Number(d.amount) || 0) + ")!" });
         if (!genFirstBusy) nextGenFirst();
       }
-      if (change.type === "added" && hofLoaded && rec && rec.big && !d.backfill && !d.manual) {
+      if (change.type === "added" && hofLoaded && rec && rec.big && !d.backfill && !d.manual && genFirstQueue.length < 4) {
         genFirstQueue.push({ text: "🏆 HALL OF FAME: " + d.username + " is the " + rec.label.replace(/^First/, "first") + "!" });
         if (!genFirstBusy) nextGenFirst();
       }
@@ -4674,8 +4632,8 @@ function checkHallOfFame() {
       dbRef.collection("hallOfFame").doc(r.id).set(doc).catch(error => { if (!error || error.code !== "permission-denied") hofTried.delete(r.id); });
     });
     const best = getBestGeneratorIndex();
-    // Quietly backfill lower generators already owned when the Hall of Fame was introduced.
-    // New acquisitions, including crate openings, can claim the first-to-obtain record normally.
+    // Quiet history claims only for the lower generators. Top generators can only be claimed by really BUYING them,
+    // so a crate or a gift can no longer take the "first to buy" record (and its announcement) away from the real buyer.
     GENERATORS.forEach(g => { if (g.id !== "alpha" && g.index <= best && g.index < GLOBAL_FIRST_MIN_INDEX) maybeClaimGeneratorFirst(g, true); });
   } catch (e) { /* ignore */ }
 }
@@ -4738,10 +4696,14 @@ function renderHallOfFame() {
   const total = gens.length + HOF_RECORDS.length;
   $("hofSummary").textContent = claimed + " of " + total + " records claimed" + (mineCount ? " · you hold " + mineCount : "");
   const bestSeen = getBestGeneratorIndex(), seeAll = isModViewer();
-  body.append(hofSection("🏭 First to obtain each generator", gens.map(g => {
+  body.append(hofSection("🏭 First to buy each generator", gens.map(g => {
     const seen = seeAll || g.index <= bestSeen; // generators you have not discovered yet stay a mystery
     return hofRow(seen ? genFirstLabel(g) : "???", genFirstData.get(g.id), seen ? g.color : "#555");
   }), "Generators you have not discovered yet show as ???"));
+  body.append(hofSection("📦 First to open each crate", gens.map(g => {
+    const seen = seeAll || g.index <= bestSeen; // crates you have not reached yet stay a mystery
+    return hofRow(seen ? g.name + " crate" : "???", hofData.get("crate-" + g.id), seen ? g.color : "#555");
+  }), "Crates you have not reached yet show as ???"));
   const monthIds = [...hofData.keys()].filter(k => /^month-/.test(k)).sort().reverse();
   body.append(hofSection("📅 Top earner of the month", monthIds.map(id => monthRow(id, hofData.get(id))),
     "The player who earns the most cash in a month is added here on the 1st (UTC). See the Monthly cash leaderboard."));
@@ -4785,7 +4747,7 @@ $("hofCloseBtn").addEventListener("click", () => $("hofDialog").close());
 (function setupAdminHallOfFame() {
   const sel = $("adminHofRecord");
   if (!sel) return;
-  const og1 = document.createElement("optgroup"); og1.label = "First to obtain a generator";
+  const og1 = document.createElement("optgroup"); og1.label = "First to buy a generator";
   GENERATORS.filter(g => g.id !== "alpha").forEach(g => { const o = document.createElement("option"); o.value = "gen:" + g.id; o.textContent = genFirstLabel(g); og1.append(o); });
   sel.append(og1);
   const og2 = document.createElement("optgroup"); og2.label = "Milestones";
@@ -4794,6 +4756,9 @@ $("hofCloseBtn").addEventListener("click", () => $("hofDialog").close());
   const og3 = document.createElement("optgroup"); og3.label = "Top earner of the month";
   for (let i = 1; i <= 12; i++) { const key = prevMonthKey(utcMonthKey(), i), o = document.createElement("option"); o.value = "month:" + key; o.textContent = monthLabel(key) + " top earner"; og3.append(o); }
   sel.append(og3);
+  const og4 = document.createElement("optgroup"); og4.label = "First to open a crate";
+  GENERATORS.forEach(g => { const o = document.createElement("option"); o.value = "hof:crate-" + g.id; o.textContent = g.name + " crate"; og4.append(o); });
+  sel.append(og4);
   const target = () => {
     const [kind, id] = sel.value.split(":");
     if (kind === "month") return { coll: "hallOfFame", id: "month-" + id, field: "recordId", month: id };
@@ -4804,6 +4769,7 @@ $("hofCloseBtn").addEventListener("click", () => $("hofDialog").close());
     const name = currentUsername || "Someone";
     if (kind === "gen") { const g = GENERATORS.find(x => x.id === id); if (g) genFirstQueue.push({ g, username: name }); }
     else if (kind === "month") genFirstQueue.push({ text: "🏆 HALL OF FAME: " + name + " earned the most cash in " + monthLabel(id) + "!" });
+    else if (/^crate-/.test(id)) { const g = GENERATORS.find(x => "crate-" + x.id === id); genFirstQueue.push({ text: "📦 HALL OF FAME: " + name + " was the first to open the " + (g ? g.name : id) + " crate!" }); }
     else { const r = HOF_BY_ID[id]; if (r) genFirstQueue.push({ text: "🏆 HALL OF FAME: " + name + " is the " + r.label.replace(/^First/, "first") + "!" }); }
     if (!genFirstBusy) nextGenFirst();
     $("adminHofStatus").textContent = "Showing a preview on your screen only. Admin accounts cannot claim records themselves.";
@@ -5097,11 +5063,13 @@ function taskObjectiveReached(id) {
   if (!task) return false;
   if (id === task.id + "-rebirths") return state.rebirths >= task.requiredRebirths;
   if (id === task.id + "-stars") return state.taskStarsCollected >= task.requiredStars;
-  if (!id.endsWith("-challenge") || !task.challenge) return false;
+  if (!task.challenge) return false;
   switch (task.challenge.type) {
+    case "placements": return state.taskGenerationsPlaced >= task.challenge.target;
     case "level": return state.level >= task.challenge.target;
     case "lifetimeCash": return state.generatorCashEarned >= task.challenge.target;
     case "filledSlots": return state.slots.length > 0 && placedTotal() === state.slots.length;
+    case "bonusStars": return state.taskBonusStarEvents >= task.challenge.target;
     case "pointsSpent": return state.taskRebirthPointsSpent >= task.challenge.target;
     default: return false;
   }
@@ -5151,8 +5119,10 @@ function taskObjectiveProgress(id) {
   if (id === task.id + "-stars") {
     return Math.min(task.requiredStars, state.taskStarsCollected) + " / " + task.requiredStars + " Stars";
   }
-  if (!id.endsWith("-challenge") || !task.challenge) return "";
+  if (!task.challenge) return "";
   switch (task.challenge.type) {
+    case "placements":
+      return state.taskGenerationsPlaced + " / " + task.challenge.target + " placements";
     case "level":
       return "Level " + state.level + " / " + task.challenge.target;
     case "lifetimeCash":
@@ -5160,6 +5130,9 @@ function taskObjectiveProgress(id) {
         + " / " + cash(task.challenge.target);
     case "filledSlots":
       return placedTotal() + " / " + state.slots.length + " slots filled";
+    case "bonusStars":
+      return Math.min(task.challenge.target, state.taskBonusStarEvents)
+        + " / " + task.challenge.target + " two-Star bonuses";
     case "pointsSpent":
       return Math.min(task.challenge.target, state.taskRebirthPointsSpent)
         + " / " + task.challenge.target + " points spent";
@@ -5269,65 +5242,170 @@ function grantTutorialBasicCrate() {
   save();
   notify("Tutorial complete! You received a Basic crate.");
 }
-function showGameEventBroadcast(message, isCrate = false) {
-  const type = /PIRATE TOKEN/i.test(message) ? "pirate" : (isCrate ? "crate" : (/HALL OF FAME/i.test(message) ? "hof" : "general"));
-  addGlobalNotification(message, type);
+// ===== Global events (1.6): crate openings and Pirate Tokens, shown to everyone online =====
+let globalEventUnsub = null, globalEventTimer = null, globalEventLastSent = 0;
+const globalEventOut = [];
+function postGlobalEvent(data) {
+  if (!currentUser || !dbRef || !currentUsername) return;
+  if (globalEventOut.length >= 12) globalEventOut.shift(); // never build up a huge backlog
+  globalEventOut.push(data);
+  if (!globalEventTimer) globalEventTimer = setTimeout(flushGlobalEvents, Math.max(0, 2000 - (Date.now() - globalEventLastSent)));
+}
+async function flushGlobalEvents() {
+  globalEventTimer = null;
+  const data = globalEventOut.shift();
+  if (!data || !currentUser) return;
+  globalEventLastSent = Date.now();
+  try {
+    await dbRef.collection("globalEvents").add(Object.assign({}, data, { uid: currentUser.uid, username: currentUsername,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(), expireAt: firebase.firestore.Timestamp.fromMillis(Date.now() + 86400000) }));
+  } catch (e) { /* a missed broadcast must never affect the game */ }
+  if (globalEventOut.length) globalEventTimer = setTimeout(flushGlobalEvents, 2000);
+}
+window.sfGlobalEvent = postGlobalEvent;
+function stopGlobalEventListener() { if (globalEventUnsub) globalEventUnsub(); globalEventUnsub = null; globalEventOut.length = 0; }
+function startGlobalEventListener() {
+  stopGlobalEventListener();
+  if (!currentUser || !dbRef) return;
+  let initial = true;
+  globalEventUnsub = dbRef.collection("globalEvents").orderBy("createdAt", "desc").limit(5).onSnapshot(snapshot => {
+    const first = initial; initial = false;
+    snapshot.docChanges().forEach(change => {
+      if (change.type !== "added" || first) return; // the first snapshot is only history
+      const d = change.doc.data();
+      if (typeof d.username === "string") showGlobalEvent(d);
+    });
+  }, error => console.error("Global events listener failed:", error));
+}
+function addCrateFeed(username, crate, g) {
+  let feed = $("crateFeed");
+  if (!feed) { feed = document.createElement("div"); feed.id = "crateFeed"; document.body.appendChild(feed); }
+  const item = document.createElement("div");
+  item.className = "crate-feed-item"; item.style.setProperty("--cf", g.accent || g.color);
+  item.textContent = "📦 " + username + " opened a " + crate.name + " crate and got " + g.name + "!";
+  feed.append(item);
+  while (feed.children.length > 4) feed.firstElementChild.remove();
+  setTimeout(() => item.classList.add("out"), 6500); setTimeout(() => item.remove(), 7200);
+}
+function showGlobalEvent(d) {
+  if (d.kind === "pirate") {
+    genFirstQueue.push({ text: "🏴‍☠️ GLOBAL: " + d.username + " found a PIRATE TOKEN!", bg: "linear-gradient(90deg,#7a5200,#ffd54a,#7a5200)", color: "#2a1c00", accent: "#fff3b0" });
+    if (!genFirstBusy) nextGenFirst();
+    return;
+  }
+  if (d.kind !== "crate") return;
+  const crate = CRATE_TIERS.find(t => t.id === currentGeneratorId(d.crateId)), g = GENERATORS.find(x => x.id === currentGeneratorId(d.generatorId));
+  if (!crate || !g) return;
+  if (!currentUser || d.uid !== currentUser.uid) addCrateFeed(d.username, crate, g); // you already saw your own reveal
+  if (g.index >= GLOBAL_FIRST_MIN_INDEX && genFirstQueue.length < 4) { // top generators also get the big banner
+    genFirstQueue.push({ text: "GLOBAL: " + d.username + " opened a " + crate.name + " crate and got " + g.name + "!",
+      bg: "linear-gradient(90deg," + (g.cycleFrom || g.color) + "," + g.color + "," + (g.cycleTo || g.accent || g.color) + ")", color: "#fff", accent: g.accent || g.color });
+    if (!genFirstBusy) nextGenFirst();
+  }
+}
+
+// ===== Crate opening animation (1.6): a spinning reel that slows down and lands on your prize =====
+let crateRevealChain = Promise.resolve();
+function showCrateReveal(crateTier, generator, crateTierIndex) {
+  return new Promise(resolve => {
+    const reduce = state.lowPerformanceMode || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const W = 124, GAP = 8, STOP = 52, COUNT = 62;
+    const overlay = document.createElement("div"); overlay.className = "cr-overlay"; overlay.setAttribute("role", "dialog"); overlay.setAttribute("aria-label", "Crate opening");
+    const title = document.createElement("div"); title.className = "cr-title"; title.textContent = "Opening " + crateTier.name + " crate...";
+    const viewport = document.createElement("div"); viewport.className = "cr-viewport";
+    const marker = document.createElement("div"); marker.className = "cr-marker";
+    const track = document.createElement("div"); track.className = "cr-track";
+    const pool = GENERATORS.filter(g => g.index >= Math.max(0, crateTierIndex - 6) && g.index <= Math.min(GENERATORS.length - 1, crateTierIndex + 3));
+    for (let i = 0; i < COUNT; i++) {
+      const g = i === STOP ? generator : pool[Math.floor(Math.random() * pool.length)];
+      const item = document.createElement("div"); item.className = "cr-item"; item.textContent = g.name;
+      item.style.background = "linear-gradient(145deg," + g.color + ",#000a)"; item.style.borderColor = g.accent || g.color;
+      track.append(item);
+    }
+    viewport.append(track, marker);
+    const result = document.createElement("div"); result.className = "cr-result"; result.hidden = true;
+    const card = document.createElement("div"); card.className = "cr-card"; card.style.setProperty("--cr-a", generator.accent || generator.color);
+    card.style.background = "linear-gradient(145deg," + generator.color + ",#000b)";
+    const nameSpan = document.createElement("span"); nameSpan.textContent = generator.name; card.append(nameSpan);
+    const sub = document.createElement("div"); sub.className = "cr-sub"; sub.textContent = "You got a " + generator.name + " generator! (tier " + (generator.index + 1) + " of " + GENERATORS.length + ")";
+    const btns = document.createElement("div"); btns.className = "cr-btns";
+    const collect = document.createElement("button"); collect.type = "button"; collect.textContent = "Collect";
+    btns.append(collect); result.append(card, sub, btns);
+    const skip = document.createElement("button"); skip.type = "button"; skip.textContent = "Skip";
+    overlay.append(title, viewport, skip, result);
+    document.body.append(overlay);
+    let done = false, timer = null;
+    const close = () => { document.removeEventListener("keydown", onKey); clearTimeout(timer); overlay.remove(); resolve(); };
+    const finish = () => {
+      if (done) return; done = true; clearTimeout(timer);
+      title.textContent = crateTier.name + " crate opened!"; viewport.hidden = true; skip.hidden = true; result.hidden = false; collect.focus();
+      if (!reduce) for (let i = 0; i < 36; i++) {
+        const c = document.createElement("i"); c.className = "cr-confetti"; const a = Math.random() * Math.PI * 2, r = 120 + Math.random() * 260;
+        c.style.setProperty("--dx", Math.cos(a) * r + "px"); c.style.setProperty("--dy", Math.sin(a) * r - 60 + "px"); c.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+        c.style.background = i % 3 === 0 ? "#fff" : i % 3 === 1 ? (generator.accent || generator.color) : generator.color; document.body.append(c); setTimeout(() => c.remove(), 1700);
+      }
+    };
+    const onKey = e => { if (e.key === "Enter" || e.key === " " || e.key === "Escape") { e.preventDefault(); done ? close() : finish(); } };
+    document.addEventListener("keydown", onKey);
+    collect.addEventListener("click", close);
+    skip.addEventListener("click", finish);
+    if (reduce) { finish(); return; }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (done) return;
+      const target = STOP * (W + GAP) + W / 2 - viewport.clientWidth / 2 + (Math.random() - 0.5) * W * 0.5;
+      track.style.transition = "transform 5.6s cubic-bezier(.08,.62,.12,1)"; track.style.transform = "translateX(" + (-target) + "px)";
+      timer = setTimeout(finish, 5900);
+    }));
+  });
+}
+function claimCrateFirst(crateId) { // Hall of Fame: first player to open each crate
+  try {
+    const id = "crate-" + crateId;
+    if (!currentUser || !dbRef || !currentUsername || isPrivilegedUser() || hofData.has(id) || hofTried.has(id)) return;
+    hofTried.add(id);
+    dbRef.collection("hallOfFame").doc(id).set({ recordId: id, uid: currentUser.uid, username: currentUsername, createdAt: firebase.firestore.FieldValue.serverTimestamp() })
+      .catch(error => { if (!error || error.code !== "permission-denied") hofTried.delete(id); });
+  } catch (e) { /* ignore */ }
 }
 function openGeneratorCrate(crateId) {
   const crateTierIndex = CRATE_TIERS.findIndex(tier => tier.id === crateId);
-  if (crateTierIndex < 0 || (state.crateInventory[crateId] || 0) <= 0 || openGeneratorCrate.busy) return;
+  if (crateTierIndex < 0 || (state.crateInventory[crateId] || 0) <= 0) return;
   const minimumIndex = Math.max(0, crateTierIndex - 2);
-  const maximumIndex = crateTierIndex <= 1 ? Math.min(GENERATORS.length - 1, crateTierIndex + 2) : crateTierIndex;
-  const weights = { ...(CRATE_TIER_WEIGHTS[crateId] || {}) };
+  const maximumIndex = crateTierIndex <= 1
+    ? Math.min(GENERATORS.length - 1, crateTierIndex + 2)
+    : crateTierIndex;
+  const weights = CRATE_TIER_WEIGHTS[crateId] || {};
   if (!CRATE_TIER_WEIGHTS[crateId]) {
     const ownTierWeight = crateTierIndex >= GENERATOR_TIERS.findIndex(tier => tier.id === "divine") ? 20 : 30;
-    for (let index = minimumIndex; index < crateTierIndex; index++) weights[GENERATORS[index].id] = ownTierWeight === 20 ? 40 : 35;
+    for (let index = minimumIndex; index < crateTierIndex; index++) {
+      weights[GENERATORS[index].id] = ownTierWeight === 20 ? 40 : 35;
+    }
     weights[GENERATORS[crateTierIndex].id] = ownTierWeight;
   }
-  const possibleGenerators = GENERATORS.filter(generator => generator.index >= minimumIndex && generator.index <= maximumIndex)
-    .map(generator => ({ generator, weight: weights[generator.id] === undefined ? 1 : Math.max(0, Number(weights[generator.id]) || 0) }))
-    .filter(item => item.weight > 0);
+  const possibleGenerators = GENERATORS.filter(generator =>
+    generator.index >= minimumIndex && generator.index <= maximumIndex
+  ).map(generator => ({
+    generator,
+    weight: weights[generator.id] === undefined ? 1 : Math.max(0, Number(weights[generator.id]) || 0)
+  })).filter(item => item.weight > 0);
   const totalWeight = possibleGenerators.reduce((total, item) => total + item.weight, 0);
-  if (totalWeight <= 0) { notify("This crate has no valid generator odds configured.", true); return; }
+  if (totalWeight <= 0) {
+    notify("This crate has no valid generator odds configured.", true);
+    return;
+  }
   let roll = Math.random() * totalWeight;
   const selected = possibleGenerators.find(item => (roll -= item.weight) < 0) || possibleGenerators[possibleGenerators.length - 1];
-  const generator = selected.generator, crate = CRATE_TIERS[crateTierIndex];
+  const generator = selected.generator;
   state.crateInventory[crateId]--;
   state.inventory[generator.id] = owned(generator.id) + 1;
-  // A crate is a valid way to obtain a generator, so it can claim its first-to-obtain record.
-  maybeClaimGeneratorFirst(generator);
-  if (typeof state.bestGeneratorIndex === "number" && generator.index > state.bestGeneratorIndex) state.bestGeneratorIndex = generator.index;
-  openGeneratorCrate.busy = true;
-  render(); save();
-  const overlay = $("crateRevealOverlay"), card = overlay && overlay.querySelector(".crate-reveal-card");
-  const tier = $("crateRevealTier"), box = $("crateRevealBox"), status = $("crateRevealStatus"), result = $("crateRevealResult"), close = $("crateRevealClose");
-  if (!overlay || !card) {
-    openGeneratorCrate.busy = false;
-    notify(crate.name + " crate opened: " + generator.name + " added to inventory!");
-  } else {
-    card.style.setProperty("--crate-accent", crate.accent || crate.color);
-    tier.textContent = crate.name.toUpperCase() + " CRATE";
-    box.textContent = "🎁"; status.textContent = "Opening crate..."; result.textContent = ""; close.hidden = true; overlay.hidden = false;
-    const phases = ["🔓 Unlocking...", "✨ Revealing your generator...", "🎲 Rolling...", "Almost there..."];
-    let phase = 0;
-    const tick = () => {
-      if (phase < phases.length) { status.textContent = phases[phase++]; box.textContent = phase % 2 ? "🎁" : "📦"; setTimeout(tick, 520); return; }
-      box.textContent = "💥"; status.textContent = "YOU GOT"; result.textContent = generator.name;
-      result.style.color = generator.accent || generator.color;
-      const mark = document.createElement("div"); mark.className = "generator-visual"; mark.textContent = generator.mark || "✦";
-      result.append(mark); close.hidden = false;
-      openGeneratorCrate.busy = false;
-    };
-    setTimeout(tick, 400);
-    close.onclick = () => { overlay.hidden = true; close.hidden = true; renderTasks(); };
-  }
-  if (dbRef && currentUser) dbRef.collection("globalGameEvents").add({
-    eventType:"crateOpen", uid:currentUser.uid, username:currentUsername||"Player",
-    crateName:crate.name, generatorName:generator.name, createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  }).catch(error=>console.warn("Crate opening announcement failed:",error));
-  notify(crate.name + " crate opened: " + generator.name + " added to inventory!");
+  render();
+  save();
+  notify(CRATE_TIERS[crateTierIndex].name + " crate opened: " + generator.name + " added to inventory!");
+  const crateTier = CRATE_TIERS[crateTierIndex];
+  crateRevealChain = crateRevealChain.then(() => showCrateReveal(crateTier, generator, crateTierIndex)).catch(() => {});
+  postGlobalEvent({ kind: "crate", crateId, generatorId: generator.id }); // everyone online sees every crate opening
+  claimCrateFirst(crateId);
 }
-
 function placedTotal() { return state.slots.filter(Boolean).length; }
 function makeSlotButton(index, slot) {
   const button = document.createElement("button");
@@ -5370,7 +5448,7 @@ function makeSlotButton(index, slot) {
     button.classList.add("cycle-" + (g.lookId || g.id));
   }
   const lookIndex = g.lookIndex ?? g.index, lookId = g.lookId || g.id;
-  const hasParticleEffects = lookIndex >= 11 && lookId !== "magma" && lookId !== "neon";
+  const hasParticleEffects = lookIndex >= 11 && lookId !== "ultimate" && lookId !== "supreme";
   if (hasParticleEffects && !state.lowPerformanceMode) button.classList.add("effect-" + (g.effect || "dots"));
   const tier = document.createElement("span");
   tier.className = "tier";
@@ -5382,7 +5460,7 @@ function makeSlotButton(index, slot) {
     const particles = document.createElement("span");
     particles.className = "generator-particles";
     particles.setAttribute("aria-hidden", "true");
-    for (let particleIndex = 0; particleIndex < 8; particleIndex++) {
+    for (let particleIndex = 0; particleIndex < (g.id === "alpha" ? 14 : 8); particleIndex++) {
       const particle = document.createElement("span");
       particle.style.animationDuration = (1.2 + Math.random() * 2.4).toFixed(2) + "s";
       particle.style.animationDelay = (-Math.random() * 3.5).toFixed(2) + "s";
@@ -5404,8 +5482,8 @@ function makeSlotButton(index, slot) {
   return button;
 }
 // ===== Crown layer: your best placed generator (and the two below it) get a theme that fades with rank =====
-const CROWN_FAMILY = { magma: "flame", hyper: "flame", crispin: "flame", divine: "flash", quantum: "chase", almighty: "flash", hyena: "flash",
-  chroma: "chase", absolute: "chase", astral: "chase", celestial: "flash", aether: "chase", nebulous: "chase", dragon: "chase",
+const CROWN_FAMILY = { ultimate: "flame", hyper: "flame", plasma: "flame", divine: "flash", quantum: "chase", radiant: "flash", surge: "flash",
+  chroma: "chase", absolute: "chase", astral: "chase", celestial: "flash", aether: "chase", nebulous: "chase", paradox: "chase",
   singularity: "flash", arsenal: "flash", extravagent: "chase", resplendent: "chase", transcendent: "flash", eternal: "chase" };
 function crownInfo() {
   let bestIdx = -1;
@@ -5420,15 +5498,27 @@ function crownInfo() {
   });
   return { bestIdx, tiers };
 }
+function applyAlphaAura(button, g) {
+  const sig = "alpha:" + g.lookId;
+  if ((button.dataset.crown || "") === sig) return;
+  button.dataset.crown = sig;
+  button.querySelectorAll(":scope > .crown-layer, :scope > .crown-badge, :scope > .alpha-aura, :scope > .alpha-sheen").forEach(e => e.remove());
+  const aura = document.createElement("i"); aura.className = "alpha-aura"; aura.setAttribute("aria-hidden", "true");
+  aura.style.setProperty("--cr1", g.accent || g.color); aura.style.setProperty("--cr2", g.color);
+  const sheen = document.createElement("i"); sheen.className = "alpha-sheen"; sheen.setAttribute("aria-hidden", "true");
+  const badge = document.createElement("b"); badge.className = "crown-badge alpha-badge"; badge.textContent = "\u03B1";
+  button.prepend(aura); button.append(sheen, badge);
+}
 function applyCrown(button, index, slot, info) {
   const g = slot ? getGenerator(slot.id) : null;
+  if (g && g.id === "alpha") { applyAlphaAura(button, g); return; }
   const t = g && g.id !== "alpha" ? info.tiers[g.id] : null;
   const level = t ? t.level : 0;
   const isFirstCopy = !!t && t.first === index;
   const sig = level ? level + ":" + t.count + (isFirstCopy ? "f" : "") : "";
   if ((button.dataset.crown || "") === sig) return;
   button.dataset.crown = sig;
-  button.querySelectorAll(":scope > .crown-layer, :scope > .crown-badge").forEach(e => e.remove());
+  button.querySelectorAll(":scope > .crown-layer, :scope > .crown-badge, :scope > .alpha-aura, :scope > .alpha-sheen").forEach(e => e.remove());
   if (!level) return;
   const layer = document.createElement("i");
   layer.className = "crown-layer l" + level + " fam-" + (CROWN_FAMILY[g.id] || "pulse");
@@ -5501,7 +5591,7 @@ function renderSlots() {
     if (slot) {
       const g = getGenerator(slot.id);
       const earnings = cash(g.income * effectiveMultiplier() * generatorSpeedMultiplier()
-        * PERMANENT_CASH_MULTIPLIER * teamCashMultiplier() * noteDuplicationExpectedMultiplier() / tickIntervalSeconds());
+        * PERMANENT_CASH_MULTIPLIER * noteDuplicationExpectedMultiplier() / tickIntervalSeconds());
       const incomeEl = button.querySelector(".gen-income");
       if (incomeEl.textContent !== earnings + "/s") {
         incomeEl.textContent = earnings + "/s";
@@ -5517,7 +5607,7 @@ function renderSlotEarnings() {
     const generator = getGenerator(button.dataset.generatorId);
     if (!generator) return;
     const earnings = cash(generator.income * effectiveMultiplier() * generatorSpeedMultiplier()
-      * PERMANENT_CASH_MULTIPLIER * teamCashMultiplier() * noteDuplicationExpectedMultiplier() / tickIntervalSeconds());
+      * PERMANENT_CASH_MULTIPLIER * noteDuplicationExpectedMultiplier() / tickIntervalSeconds());
     const incomeEl = button.querySelector(".gen-income");
     const text = earnings + "/s";
     if (incomeEl.textContent !== text) {
@@ -5585,7 +5675,7 @@ function updateShopBuyButtons() {
     const earnings = row.querySelector(".generator-earn");
     if (earnings) {
       earnings.textContent = cash(generator.income * effectiveMultiplier() * generatorSpeedMultiplier()
-        * PERMANENT_CASH_MULTIPLIER * teamCashMultiplier() * noteDuplicationExpectedMultiplier() / tickIntervalSeconds()) + "/sec";
+        * PERMANENT_CASH_MULTIPLIER * noteDuplicationExpectedMultiplier() / tickIntervalSeconds()) + "/sec";
     }
     const xp = row.querySelector(".generator-xp");
     if (xp) xp.textContent = number(generator.xpPerSecond) + " XP/sec";
@@ -5916,7 +6006,7 @@ function clickSlot(index) {
     const g = getGenerator(slot.id);
     const refund = Math.floor(generatorSellBase(g) * 0.7);
     showModal(g.name, "This generator earns " + cash(g.income * effectiveMultiplier() * generatorSpeedMultiplier()
-      * PERMANENT_CASH_MULTIPLIER * teamCashMultiplier() * noteDuplicationExpectedMultiplier() / tickIntervalSeconds())
+      * PERMANENT_CASH_MULTIPLIER * noteDuplicationExpectedMultiplier() / tickIntervalSeconds())
       + " per second. You can return it to inventory or sell it now for " + cash(refund) + ".", [
       ["Return to inventory", () => {
         state.slots[index] = null;
@@ -6278,7 +6368,7 @@ async function findGiftRecipient(username) {
 }
 function isGiftableGenerator(id) {
   id = currentGeneratorId(id);
-  return id === "alpha" || id === "magma" || GENERATORS.some(generator => generator.id === id);
+  return id === "alpha" || GENERATORS.some(generator => generator.id === id);
 }
 async function sendGeneratorGift(event) {
   event.preventDefault();
@@ -6293,6 +6383,10 @@ async function sendGeneratorGift(event) {
   }
   if (!/^[A-Za-z0-9_]{2,20}$/.test(recipientUsername)) {
     status.textContent = "Enter a valid username (2–20 letters, numbers, or underscores).";
+    return;
+  }
+  if (generatorId === "alpha") {
+    status.textContent = "Alpha generators can no longer be gifted.";
     return;
   }
   if (!isGiftableGenerator(generatorId)) {
@@ -6887,18 +6981,9 @@ GENERATORS.forEach(generator => {
   $("adminMeGenerator").appendChild(option.cloneNode(true));
   $("adminAllGenerator").appendChild(option.cloneNode(true));
 }
-function refreshGiftAlphaOption() {
-  const select = $("giftGenerator");
-  const existing = Array.from(select.options).find(option => option.value === "alpha");
-  const hasAlpha = (Number(owned("alpha")) || 0) > 0;
-  if (hasAlpha && !existing) {
-    const option = document.createElement("option");
-    option.value = "alpha";
-    option.textContent = "Alpha Generator";
-    select.appendChild(option);
-  } else if (!hasAlpha && existing) {
-    existing.remove();
-  }
+function refreshGiftAlphaOption() { // Alpha generators can no longer be gifted to other players
+  const existing = Array.from($("giftGenerator").options).find(option => option.value === "alpha");
+  if (existing) existing.remove();
 }
 $("adminStarBtn").addEventListener("click", () => {
   if (!$("adminPanel").hidden) spawnStar();
@@ -7107,29 +7192,41 @@ function startGlobalWipeListener() {
 }
 const _origStartStar = startGlobalStarListener;
 startGlobalStarListener = function () { _origStartStar(); startGlobalWipeListener(); };
-// ---- Admin global broadcasts: persistent, dismissible notification cards ----
+// ---- Admin broadcast banner ----
 (function(){
-  let unsub=null;
+  let banner=document.getElementById("adminBroadcastBanner");
+  if(!banner){banner=document.createElement("div");banner.id="adminBroadcastBanner";banner.setAttribute("role","alert");banner.hidden=true;document.body.appendChild(banner);}
+  let unsub=null,hideTimer=null;
+  const q=sel=>banner.querySelector(sel);
+  const hide=()=>{clearTimeout(hideTimer);banner.classList.remove("bc-in","bc-out");banner.hidden=true;const t=q(".bc-text");if(t)t.textContent="";};
+  function show(text,ms){
+    clearTimeout(hideTimer);
+    const t=q(".bc-text"),bar=q(".bc-bar i");
+    if(!t){banner.textContent="📢 "+text;}else{t.textContent=text;}
+    banner.hidden=false;banner.classList.remove("bc-in","bc-out");void banner.offsetWidth;banner.classList.add("bc-in");
+    if(bar){bar.style.animation="none";void bar.offsetWidth;bar.style.animation="bc-drain "+Math.max(500,ms)+"ms linear forwards";}
+    hideTimer=setTimeout(()=>{banner.classList.remove("bc-in");banner.classList.add("bc-out");hideTimer=setTimeout(hide,400);},Math.max(300,ms-400));
+  }
   function start(){
-    if(unsub)unsub();unsub=null;
+    if(unsub)unsub();unsub=null;hide();
     if(!currentUser||!dbRef)return;
     let firstSnap=true,lastId="";
     unsub=dbRef.collection("adminBroadcasts").doc("current").onSnapshot(s=>{
       const initial=firstSnap; firstSnap=false;
-      if(!s.exists)return;
+      if(!s.exists)return hide();
       const d=s.data();
-      if(!d.active||typeof d.text!=="string")return;
-      if(d.broadcastId&&d.broadcastId===lastId)return;
-      const ts=d.createdAt&&d.createdAt.toMillis?d.createdAt.toMillis():Date.now();
+      if(!d.active||typeof d.text!=="string")return hide();
+      if(d.broadcastId&&d.broadcastId===lastId)return; // same message, nothing new
+      const ts=d.createdAt&&d.createdAt.toMillis?d.createdAt.toMillis():Date.now(); // our own write has no server time yet
       lastId=d.broadcastId||"";
-      if(initial&&Date.now()-ts>20000)return;
-      addGlobalNotification("📢 GLOBAL BROADCAST\n"+d.text,"admin");
+      if(initial&&Date.now()-ts>20000)return hide(); // an old message from before we joined
+      show(d.text,10000); // a NEW message always shows in full, whatever this device's clock says
     },e=>console.error("Broadcast listener failed:",e));
   }
   const prevStart=startGlobalStarListener;
   startGlobalStarListener=function(){prevStart();start();};
   const prevStop=stopGlobalStarListener;
-  stopGlobalStarListener=function(){prevStop();if(unsub)unsub();unsub=null;};
+  stopGlobalStarListener=function(){prevStop();if(unsub)unsub();unsub=null;hide();};
   async function send(active){
     const st=document.getElementById("adminBroadcastStatus");
     const input=document.getElementById("adminBroadcastText");
@@ -7141,11 +7238,11 @@ startGlobalStarListener = function () { _origStartStar(); startGlobalWipeListene
         broadcastId:currentUser.uid+"-"+Date.now(),text:active?text:"cleared",active:active,
         senderUid:currentUser.uid,senderUsername:currentUsername||"Admin",
         createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-      st.textContent=active?"Broadcast sent: it stays visible until each player dismisses it.":"Broadcast cleared for future delivery.";
+      st.textContent=active?"Broadcast sent: it shows for 8 seconds and stays in global chat.":"Broadcast cleared.";
       if(active){
         input.value="";
         try{await dbRef.collection("chatMessages").add({uid:currentUser.uid,username:currentUsername||"Admin",text:text.slice(0,200),isBroadcast:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()});}
-        catch(e2){st.textContent="Broadcast sent, but the chat copy was blocked. Publish the updated rules.";}
+        catch(e2){st.textContent="Banner sent, but the chat copy was blocked. Publish the updated rules.";}
       }
     }catch(e){st.textContent=e.code==="permission-denied"?"Rules blocked it. Publish the updated rules.":(e.message||"Failed.");}
   }
@@ -7232,6 +7329,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
   const SEASON1_ENDS=new Date(2027,0,1).getTime();
   const PERKS=[
     {id:"finder",type:"perk",name:"Diamond Finder",max:5,cost:l=>6*Math.pow(2,l),desc:"+3% diamond chance per level on Stars and Billy coins."},
+    {id:"headstart",type:"perk",name:"Head Start",max:3,cost:l=>25*Math.pow(2,l),desc:"After each rebirth, start with +5% of the next rebirth cost per level."},
     {id:"qbonus",type:"perk",name:"Question Bonus",max:3,cost:l=>8*Math.pow(2,l),desc:"Correct math answers extend the ×2 speed by 30s per level."},
     {id:"fever",type:"perk",name:"Fever Extender",max:3,cost:l=>12*Math.pow(2,l),desc:"Each Star adds 10s of Fever per level."},
     {id:"lucky",type:"perk",name:"Lucky Stars",max:3,cost:l=>15*Math.pow(2,l),desc:"Stars appear 10% sooner per level."},
@@ -7514,7 +7612,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
   function after(pub){ applyCos(); lastShown=-1; refresh(); renderInv(); try{window.dmTutCheck&&window.dmTutCheck();}catch(e){} try{save();}catch(e){} if(pub){try{publishLeaderboardEntry(true);}catch(e){}} }
   function equipCos(it,on){ if(on&&it.group)COS.forEach(o=>{if(o.group===it.group&&o.id!==it.id)equipped()[o.id]=false;}); equipped()[it.id]=!!on; }
   function buy(it){
-    const l=it.type==="perk"?lvl(it.id):0, c=it.type==="use"?useCost(it):(pirateFree()?0:(typeof it.cost==="function"?it.cost(l):it.cost));
+    const l=it.type==="perk"?lvl(it.id):0, c=(pirateFree()&&it.type!=="use")?0:(it.type==="use"?useCost(it):(typeof it.cost==="function"?it.cost(l):it.cost));
     if(D()<c||(it.type==="perk"&&l>=it.max)||(it.type==="cos"&&owned()[it.id]))return;
     if(it.type==="use"&&it.can&&!it.can()){toast(it.cant||"Not available right now.",2600);return;}
     state.diamonds=D()-c;
@@ -7714,7 +7812,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
       const bar=document.createElement("div");bar.className="dm-btnrow";[].concat(btns).forEach(b=>bar.append(b));
       row.append(t,d); if(extra)row.append(extra); row.append(bar); host.append(row);
     };
-    const buyBtn=(c,fn,off,allowPirateFree=true)=>{const free=allowPirateFree&&pirateFree(); return makeButton(free?"FREE 🏴‍☠️":"Buy · 💎 "+c,fn,off||(!free&&D()<c),"dm-btn dm-buy"+(free?" dm-free":""));};
+    const buyBtn=(c,fn,off,noFree)=>{const free=pirateFree()&&!noFree; return makeButton(free?"FREE 🏴‍☠️":"Buy · 💎 "+c,fn,off||(!free&&D()<c),"dm-btn dm-buy"+(free?" dm-free":""));};
     const pvBtn=fn=>makeButton("👁 Preview",fn,false,"dm-btn dm-pv");
     // ===== Limiteds: add new limited-time bundles to LIMITEDS (see its comment) =====
     {const live=LIMITEDS.filter(L=>{const b=BUNDLES.find(x=>x.id===L.bundle);return b&&(!L.ends||Date.now()<L.ends||owned()[b.id]);});
@@ -7756,7 +7854,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     // ===== Pirate Shop (only while a Pirate Token is active) =====
     if(pirateFree()){
       head("🏴‍☠️ Pirate Shop"); host.lastElementChild.classList.add("dm-pirate");
-      {const note=document.createElement("p");note.className="dm-desc";note.textContent="You found a Pirate Token! Most Diamond Shop items are FREE until the shop refreshes. Instant-use items still cost diamonds, and these gold items are only here.";host.append(note);}
+      {const note=document.createElement("p");note.className="dm-desc";note.textContent="You found a Pirate Token! Everything in the shop is FREE until it refreshes (except Instant use items), and these gold items are only here.";host.append(note);}
       COS.filter(o=>o.ltd==="pirate").forEach(it=>{cosCard(it);host.lastElementChild.classList.add("dm-gold-card");});
     }
     // ===== Today's shop =====
@@ -7772,7 +7870,7 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     PERKS.forEach(it=>{const l=lvl(it.id);
       card(it.name+" ("+l+"/"+it.max+")",it.desc,l>=it.max?makeButton("Maxed",()=>{},true,"dm-btn"):buyBtn(it.cost(l),()=>buy(it)));});
     head("Instant use");
-    USES.forEach(it=>{const n=Number((state.dmUseBuys||{})[it.id])||0; card(it.name,it.desc+" The price rises 1.5× every time you buy it"+(n?" (bought "+n+"×).":"."),buyBtn(useCost(it),()=>buy(it),false,false));});
+    USES.forEach(it=>{const n=Number((state.dmUseBuys||{})[it.id])||0; card(it.name,it.desc+" The price rises 1.5× every time you buy it"+(n?" (bought "+n+"×).":"."),buyBtn(useCost(it),()=>buy(it),false,true));});
     {const vault=BUNDLES.filter(b=>!b.ltd&&b.all);
      if(vault.length){head("Always available");vault.forEach(bundleCard);}}
     if(scroller)scroller.scrollTop=keepTop;
@@ -7986,14 +8084,11 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
     state.inventory[gift.id]=(Number(state.inventory[gift.id])||0)+1;
     if(typeof state.bestGeneratorIndex==="number"&&gift.index>state.bestGeneratorIndex)state.bestGeneratorIndex=gift.index;
     lastShown=-1; after(true); refresh();
-    notify("🏴‍☠️ PIRATE TOKEN! Most Diamond Shop items are free until refresh (instant-use items still cost diamonds), and you got a "+gift.name+" generator.");
-    if (dbRef && currentUser) dbRef.collection("globalGameEvents").add({
-      eventType:"pirateToken", uid:currentUser.uid, username:currentUsername||"Player",
-      generatorName:gift.name, createdAt:firebase.firestore.FieldValue.serverTimestamp()
-    }).catch(error=>console.warn("Pirate Token announcement failed:",error));
+    notify("🏴‍☠️ PIRATE TOKEN! The Diamond Shop is free until it refreshes (not Instant use items), and you got a "+gift.name+" generator.");
+    if(window.sfGlobalEvent)window.sfGlobalEvent({kind:"pirate"}); // tell everyone online
     askConfirm({title:"🏴‍☠️ PIRATE TOKEN FOUND!",confirmText:"Arr!",cancelText:"Close",lines:[
       "You found one of the rarest items in the game (1 in 1,000,000,000 notes).",
-      "• A free gold Pirate Shop, and most Diamond Shop items are free until refresh (instant-use items still cost diamonds).",
+      "• A free gold Pirate Shop, and the Diamond Shop is free until it refreshes (not Instant use items).",
       "• A "+gift.name+" generator (one tier above your best).",
       "• A pirate badge emoji and the gold Pirate Gold name colour."]});
   }
@@ -8061,10 +8156,10 @@ $("adminResetGlobalBoostBtn").addEventListener("click", async () => {
   // Daily claim
   const _daily=claimDaily;
   claimDaily=async function(){const b=dailyInfo&&dailyInfo.lastPeriod;await _daily.apply(this,arguments);if(dailyInfo&&dailyInfo.lastPeriod!==b){const day=Number(dailyInfo.streak)||1;award(2+(day%7===0?5:0)+(day>=30?10:0),"Daily day "+day);}};
-  // Rebirth milestones
+  // Rebirth milestones + Head Start
   const MILE={1:5,5:10,10:15,25:25,50:40,75:60,91:100};
   const _reb=rebirth;
-  rebirth=function(){const b=state.rebirths;_reb.apply(this,arguments);if(state.rebirths>b){if(MILE[state.rebirths])award(MILE[state.rebirths],"Rebirth "+state.rebirths);}};
+  rebirth=function(){const b=state.rebirths;_reb.apply(this,arguments);if(state.rebirths>b){if(MILE[state.rebirths])award(MILE[state.rebirths],"Rebirth "+state.rebirths);if(lvl("headstart")){const g=rebirthCost()*0.05*lvl("headstart");state.money+=g;state.lifetime=Math.min(1e300,(Number(state.lifetime)||0)+g);}}};
   // Level milestones, cosmetics, balance refresh
   let lastLevel=null;
   setInterval(()=>{
@@ -8150,375 +8245,6 @@ $("claimOfflineCashBtn").addEventListener("click", () => { void claimOfflineCash
 $("rebirthBtn").addEventListener("click", rebirth);
 $("globalBoostBtn").addEventListener("click", contributeToGlobalBoost);
 $("resetUpgradesBtn").addEventListener("click", resetUpgrades);
-// ===== Teams (1.6) =====
-var teamFxState = null; // {coinMult, cashMult, multiBonus, speedMult} while you are in a team
-// <<teams-pure>>
-const TEAM_ROLES = { owner: 4, coowner: 3, officer: 2, member: 1 };
-const TEAM_ROLE_NAMES = { owner: "Owner", coowner: "Co-owner", officer: "Officer", member: "Member" };
-const TEAM_BASE_CAPACITY = 4, TEAM_MAX_LEVEL = 6;
-const TEAM_LEVELS = [null,
-  { cash: 1e6, coins: 25, cap: 1, mult: 2 },
-  { cash: 1e9, coins: 100, cap: 1, mult: 3 },
-  { cash: 1e12, coins: 250, cap: 1, mult: 5 },
-  { cash: 1e15, coins: 750, cap: 2, mult: 7 },
-  { cash: 1e18, coins: 2500, cap: 3, mult: 15 },
-  { cash: 1e21, coins: 5000, cap: 3, mult: 25 }];
-const TEAM_UPGRADES = {
-  cash: { name: "More Cash", cost: 1, text: "×1.10 cash for every member (stacks)" },
-  multi: { name: "Better Multiplier Chances", cost: 10, text: "+100% multiplier chances for every member" },
-  speed: { name: "Faster Notes", cost: 5, text: "+50% note speed for every member" }
-};
-const TEAM_MAX_UPGRADE_BUYS = 40;
-const teamRank = role => TEAM_ROLES[role] || 0;
-const teamCanManage = (actor, target) => teamRank(actor) > teamRank(target); // only members BELOW your rank
-function teamCanSetRole(actor, target, newRole) {
-  return !!TEAM_ROLES[newRole] && newRole !== "owner" && teamCanManage(actor, target)
-    && teamRank(newRole) < teamRank(actor)                 // never promote to your own rank or higher
-    && (newRole !== "coowner" || actor === "owner");       // only the Owner appoints Co-owners
-}
-const teamCanInvite = role => teamRank(role) >= TEAM_ROLES.officer;
-const teamCanBuy = role => teamRank(role) >= TEAM_ROLES.coowner; // Owners and Co-owners buy upgrades
-function teamCapacity(level) { let c = TEAM_BASE_CAPACITY; for (let i = 1; i <= Math.min(level, TEAM_MAX_LEVEL); i++) c += TEAM_LEVELS[i].cap; return c; }
-const teamCoinMultiplier = level => level > 0 ? TEAM_LEVELS[Math.min(level, TEAM_MAX_LEVEL)].mult : 1;
-const teamUpgradeCost = (kind, bought) => TEAM_UPGRADES[kind].cost * Math.pow(2, bought); // doubles every purchase
-function teamEffects(team) {
-  const u = (team && team.upgrades) || {};
-  return { coinMult: teamCoinMultiplier(Number(team && team.level) || 0), cashMult: Math.pow(1.1, Number(u.cash) || 0),
-    multiBonus: (Number(u.multi) || 0) * 1, speedMult: 1 + 0.5 * (Number(u.speed) || 0) };
-}
-// <</teams-pure>>
-function teamCashMultiplier() { return teamFxState ? teamFxState.cashMult : 1; }
-function teamSpeedMultiplier() { return teamFxState ? teamFxState.speedMult : 1; }
-function teamMultiChanceBonus() { return teamFxState ? teamFxState.multiBonus : 0; }
-
-let teamDoc = null, teamMe = null, teamMembers = [], teamBound = "", teamUnsubs = [], teamMembersUnsub = null, teamFlushTimer = null;
-const tEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const teamRefOf = (id = state.teamId) => dbRef.collection("teams").doc(id);
-const memberRefOf = (uid, id = state.teamId) => teamRefOf(id).collection("members").doc(uid);
-const teamServerTime = () => firebase.firestore.FieldValue.serverTimestamp();
-function teamToast(text) {
-  const t = tEl("div", "team-toast", text); document.body.append(t);
-  setTimeout(() => t.classList.add("team-toast-out"), 2200); setTimeout(() => t.remove(), 2800);
-}
-
-// ----- coins -----
-function teamAddCoins(base, label) {
-  if (!teamFxState || !(base > 0)) return;
-  const coins = base * teamFxState.coinMult;
-  state.teamPendingCoins = (Number(state.teamPendingCoins) || 0) + coins;
-  if (label) teamToast("🪙 +" + coins.toLocaleString("en-CA") + " team coin" + (coins === 1 ? "" : "s") + " · " + label);
-  if (!teamFlushTimer) teamFlushTimer = setTimeout(teamFlush, 20000);
-}
-function teamNotesEarned(notes) { // 25,000 notes = 1 coin
-  if (!teamFxState || !(notes > 0)) return;
-  state.teamNoteProgress = (Number(state.teamNoteProgress) || 0) + notes;
-  const n = Math.floor(state.teamNoteProgress / 25000);
-  if (n > 0) { state.teamNoteProgress -= n * 25000; teamAddCoins(n, "25,000 notes"); }
-}
-function teamStarCollected(hyper) { // Star 1, Hyper Star 5; a 10% "coin bonus" makes it 5 / 25
-  if (!teamFxState) return;
-  const bonus = Math.random() < 0.1;
-  teamAddCoins(hyper ? (bonus ? 25 : 5) : (bonus ? 5 : 1), (hyper ? "Hyper Star" : "Star") + (bonus ? " with coin bonus!" : ""));
-}
-function teamFeverStarted() { teamAddCoins(3, "Fever started"); }
-async function teamFlush() {
-  teamFlushTimer = null;
-  const coins = Math.floor(Number(state.teamPendingCoins) || 0);
-  if (!teamFxState || coins < 1 || !dbRef || !currentUser || !state.teamId) return;
-  state.teamPendingCoins -= coins;
-  try {
-    const inc = firebase.firestore.FieldValue.increment(coins), batch = dbRef.batch();
-    batch.update(teamRefOf(), { bankCoins: inc });
-    batch.update(memberRefOf(currentUser.uid), { coinsGiven: firebase.firestore.FieldValue.increment(coins) });
-    await batch.commit();
-  } catch (e) { state.teamPendingCoins += coins; }
-}
-window.addEventListener("pagehide", () => { void teamFlush(); });
-
-// ----- listeners -----
-function stopTeamListeners() {
-  teamUnsubs.forEach(u => u()); teamUnsubs = [];
-  if (teamMembersUnsub) teamMembersUnsub(); teamMembersUnsub = null;
-  teamBound = ""; teamFxState = null; teamDoc = null; teamMe = null; teamMembers = [];
-}
-function teamLost(message) {
-  state.teamId = ""; state.teamPendingCoins = 0; state.teamNoteProgress = 0;
-  stopTeamListeners(); notify(message); try { save(); } catch (e) { /* ignore */ }
-  renderTeam();
-}
-function syncTeam() {
-  const key = currentUser && cloudSaveReady && dbRef && state.teamId ? currentUser.uid + ":" + state.teamId : "";
-  if (key === teamBound) return;
-  stopTeamListeners(); teamBound = key;
-  if (!key) { renderTeam(); return; }
-  const id = state.teamId;
-  teamUnsubs.push(teamRefOf(id).onSnapshot(snap => {
-    if (!snap.exists) { teamLost("Your team no longer exists."); return; }
-    teamDoc = Object.assign({ id }, snap.data()); teamFxState = teamEffects(teamDoc); renderTeam();
-  }, e => console.error("Team listener failed:", e)));
-  teamUnsubs.push(memberRefOf(currentUser.uid, id).onSnapshot(snap => {
-    if (!snap.exists) { teamLost("You are no longer in your team."); return; }
-    teamMe = snap.data(); renderTeam();
-  }, e => console.error("Team member listener failed:", e)));
-  if ($("teamDialog").open) startMembersListener();
-}
-function startMembersListener() {
-  if (teamMembersUnsub || !teamBound) return;
-  teamMembersUnsub = teamRefOf().collection("members").onSnapshot(snap => {
-    teamMembers = snap.docs.map(d => Object.assign({ uid: d.id }, d.data()));
-    renderTeam();
-  }, e => console.error("Team members listener failed:", e));
-}
-setInterval(syncTeam, 2000);
-
-// ----- actions -----
-const teamLinkPlayer = async name => {
-  const found = await dbRef.collection("leaderboard").where("username", "==", name).limit(1).get();
-  if (found.empty) throw new Error("No player called " + name + " was found.");
-  return { uid: found.docs[0].id, username: found.docs[0].data().username || name };
-};
-let teamBusy = false;
-async function teamDo(label, fn) {
-  if (teamBusy) return; teamBusy = true; setTeamStatus(label + "...");
-  try { await fn(); setTeamStatus(""); } catch (e) { setTeamStatus((e && e.message) || "That did not work."); }
-  finally { teamBusy = false; renderTeam(); }
-}
-function setTeamStatus(text) { const s = $("teamStatus"); if (s) s.textContent = text; }
-function teamMemberDoc(role) { return { uid: currentUser.uid, username: currentUsername, role, bank: true, joinedAt: teamServerTime(), cashGiven: 0, coinsGiven: 0 }; }
-async function teamCreate(name, privacy, minRebirth, minLevel) {
-  name = name.trim();
-  if (!/^[A-Za-z0-9 _-]{3,20}$/.test(name)) throw new Error("Team names are 3-20 letters, numbers, spaces, - or _.");
-  if (state.teamId) throw new Error("You are already in a team.");
-  const id = dbRef.collection("teams").doc().id, nameRef = dbRef.collection("teamNames").doc(name.toLowerCase());
-  await dbRef.runTransaction(async tx => {
-    if ((await tx.get(nameRef)).exists) throw new Error("That team name is taken.");
-    tx.set(nameRef, { teamId: id, name });
-    tx.set(teamRefOf(id), { name, nameLower: name.toLowerCase(), ownerUid: currentUser.uid, ownerName: currentUsername, privacy, minRebirth: Math.max(0, minRebirth | 0),
-      minLevel: Math.max(0, minLevel | 0), level: 0, capacity: TEAM_BASE_CAPACITY, memberCount: 1, bankCash: 0, bankCoins: 0, upgrades: { cash: 0, multi: 0, speed: 0 }, createdAt: teamServerTime() });
-    tx.set(memberRefOf(currentUser.uid, id), teamMemberDoc("owner"));
-  });
-  state.teamId = id; state.teamPendingCoins = 0; state.teamNoteProgress = 0; await saveUserState(true, true);
-  notify("Team " + name + " created!");
-}
-async function teamJoin(id, inviteId) {
-  if (state.teamId) throw new Error("Leave your current team first.");
-  await dbRef.runTransaction(async tx => {
-    const snap = await tx.get(teamRefOf(id)); if (!snap.exists) throw new Error("That team no longer exists.");
-    const t = snap.data(), invite = inviteId ? await tx.get(dbRef.collection("teamInvites").doc(inviteId)) : null;
-    if (t.privacy !== "open" && !(invite && invite.exists)) throw new Error("That team is invite only.");
-    if (!invite || !invite.exists) {
-      if ((Number(state.rebirths) || 0) < (t.minRebirth || 0)) throw new Error("You need " + t.minRebirth + " rebirths to join this team.");
-      if ((Number(state.level) || 1) < (t.minLevel || 0)) throw new Error("You need level " + t.minLevel + " to join this team.");
-    }
-    if ((t.memberCount || 0) >= (t.capacity || TEAM_BASE_CAPACITY)) throw new Error("That team is full.");
-    if ((await tx.get(memberRefOf(currentUser.uid, id))).exists) throw new Error("You are already in that team.");
-    tx.set(memberRefOf(currentUser.uid, id), teamMemberDoc("member"));
-    tx.update(teamRefOf(id), { memberCount: (t.memberCount || 0) + 1 });
-    if (invite && invite.exists) tx.delete(dbRef.collection("teamInvites").doc(inviteId));
-  });
-  state.teamId = id; state.teamPendingCoins = 0; state.teamNoteProgress = 0; await saveUserState(true, true);
-  notify("You joined the team!");
-}
-async function teamLeave() {
-  const id = state.teamId, me = teamMe && teamMe.role;
-  await dbRef.runTransaction(async tx => {
-    const snap = await tx.get(teamRefOf(id)); if (!snap.exists) return;
-    const t = snap.data();
-    if (me === "owner" && (t.memberCount || 1) > 1) throw new Error("Transfer ownership to someone else before you leave.");
-    tx.delete(memberRefOf(currentUser.uid, id));
-    if (me === "owner") { tx.delete(teamRefOf(id)); tx.delete(dbRef.collection("teamNames").doc(String(t.nameLower))); }
-    else tx.update(teamRefOf(id), { memberCount: Math.max(0, (t.memberCount || 1) - 1) });
-  });
-  state.teamId = ""; state.teamPendingCoins = 0; state.teamNoteProgress = 0; stopTeamListeners(); await saveUserState(true, true);
-  notify("You left the team.");
-}
-async function teamKick(m) {
-  if (!teamCanManage(teamMe.role, m.role)) throw new Error("You cannot remove that member.");
-  await dbRef.runTransaction(async tx => {
-    const snap = await tx.get(teamRefOf()); if (!snap.exists) return;
-    tx.delete(memberRefOf(m.uid)); tx.update(teamRefOf(), { memberCount: Math.max(1, (snap.data().memberCount || 1) - 1) });
-  });
-}
-async function teamSetRole(m, role) {
-  if (!teamCanSetRole(teamMe.role, m.role, role)) throw new Error("You cannot give that role.");
-  await memberRefOf(m.uid).update({ role });
-}
-async function teamToggleBank(m) {
-  if (!teamCanManage(teamMe.role, m.role)) throw new Error("You cannot change that member's bank access.");
-  await memberRefOf(m.uid).update({ bank: m.bank === false });
-}
-async function teamTransfer(m) {
-  if (teamMe.role !== "owner") throw new Error("Only the Owner can transfer ownership.");
-  const batch = dbRef.batch();
-  batch.update(memberRefOf(m.uid), { role: "owner" }); batch.update(memberRefOf(currentUser.uid), { role: "coowner" });
-  batch.update(teamRefOf(), { ownerUid: m.uid, ownerName: m.username });
-  await batch.commit();
-}
-async function teamInvite(name) {
-  if (!teamCanInvite(teamMe.role)) throw new Error("Officers and above can invite players.");
-  if ((teamDoc.memberCount || 0) >= (teamDoc.capacity || 0)) throw new Error("Your team is full.");
-  const target = await teamLinkPlayer(name.trim());
-  await dbRef.collection("teamInvites").doc(state.teamId + "_" + target.uid).set({ teamId: state.teamId, teamName: teamDoc.name, toUid: target.uid,
-    toUsername: target.username, fromUsername: currentUsername, createdAt: teamServerTime() });
-  notify("Invited " + target.username + ".");
-}
-async function teamDeposit(amount) {
-  amount = Math.floor(amount);
-  if (!(amount > 0)) throw new Error("Type an amount to deposit.");
-  if (teamMe.bank === false) throw new Error("You do not have bank access.");
-  if (amount > state.money) throw new Error("You do not have that much cash.");
-  await dbRef.runTransaction(async tx => {
-    const snap = await tx.get(teamRefOf()); tx.update(teamRefOf(), { bankCash: (snap.data().bankCash || 0) + amount });
-    tx.update(memberRefOf(currentUser.uid), { cashGiven: (Number(teamMe.cashGiven) || 0) + amount });
-  });
-  state.money -= amount; try { save(); } catch (e) { /* ignore */ } // nobody can withdraw it again, only spend it on upgrades
-  notify("Deposited " + cash(amount) + " into the team bank.");
-}
-async function teamBuyLevel() {
-  if (!teamCanBuy(teamMe.role)) throw new Error("Only Owners and Co-owners can buy team upgrades.");
-  await dbRef.runTransaction(async tx => {
-    const snap = await tx.get(teamRefOf()), t = snap.data(), next = (t.level || 0) + 1;
-    if (next > TEAM_MAX_LEVEL) throw new Error("Your team is already at the maximum level.");
-    const cost = TEAM_LEVELS[next];
-    if ((t.bankCash || 0) < cost.cash) throw new Error("The bank needs " + cash(cost.cash) + ".");
-    if ((t.bankCoins || 0) < cost.coins) throw new Error("The bank needs " + cost.coins + " coins.");
-    tx.update(teamRefOf(), { level: next, capacity: teamCapacity(next), bankCash: t.bankCash - cost.cash, bankCoins: t.bankCoins - cost.coins });
-  });
-  notify("Team level up!");
-}
-async function teamBuyUpgrade(kind) {
-  if (!teamCanBuy(teamMe.role)) throw new Error("Only Owners and Co-owners can buy team upgrades.");
-  await dbRef.runTransaction(async tx => {
-    const snap = await tx.get(teamRefOf()), t = snap.data(), bought = Number((t.upgrades || {})[kind]) || 0;
-    if (bought >= TEAM_MAX_UPGRADE_BUYS) throw new Error("That upgrade is maxed out.");
-    const cost = teamUpgradeCost(kind, bought);
-    if ((t.bankCoins || 0) < cost) throw new Error("The bank needs " + cost.toLocaleString("en-CA") + " coins.");
-    tx.update(teamRefOf(), { bankCoins: t.bankCoins - cost, upgrades: Object.assign({ cash: 0, multi: 0, speed: 0 }, t.upgrades, { [kind]: bought + 1 }) });
-  });
-  notify(TEAM_UPGRADES[kind].name + " bought for the whole team!");
-}
-async function teamSaveSettings(privacy, minRebirth, minLevel) {
-  if (teamMe.role !== "owner") throw new Error("Only the Owner can change team settings.");
-  await teamRefOf().update({ privacy, minRebirth: Math.max(0, minRebirth | 0), minLevel: Math.max(0, minLevel | 0) });
-}
-async function teamLeaveForReset() { // a full reset also removes you from your team
-  if (!state.teamId) return true;
-  try {
-    if (!teamMe) { const m = await memberRefOf(currentUser.uid).get(); teamMe = m.exists ? m.data() : null; }
-    if (!teamMe) { state.teamId = ""; return true; }
-    await teamLeave(); return true;
-  } catch (e) { alert((e && e.message) || "Could not leave your team."); return false; }
-}
-window.sfTeams = { leaveForReset: teamLeaveForReset, addCoins: teamAddCoins, flush: teamFlush, info: () => ({ team: teamDoc, me: teamMe, fx: teamFxState }) };
-
-// ----- screen -----
-let teamSearchResults = null, teamInvites = [];
-function renderTeam() {
-  const dlg = $("teamDialog"), body = $("teamBody"); if (!dlg || !dlg.open || !body) return;
-  body.replaceChildren();
-  if (!currentUser) { body.append(tEl("p", "muted", "Sign in to use Teams.")); return; }
-  if (!state.teamId) return renderTeamBrowse(body);
-  if (!teamDoc || !teamMe) { body.append(tEl("p", "muted", "Loading your team...")); return; }
-  const t = teamDoc, role = teamMe.role, fx = teamEffects(t), next = TEAM_LEVELS[(t.level || 0) + 1];
-  const head = tEl("div", "team-sec"); head.append(tEl("h3", "", t.name + " · Level " + (t.level || 0)),
-    tEl("p", "muted small", (t.memberCount || 0) + " / " + t.capacity + " members · " + (t.privacy === "open" ? "Open to anyone" : "Invite only")
-      + " · you are " + TEAM_ROLE_NAMES[role] + " · team coins ×" + fx.coinMult));
-  body.append(head);
-  const bank = tEl("div", "team-sec"); bank.append(tEl("h3", "", "🏦 Team bank"),
-    tEl("p", "", "Cash: " + cash(t.bankCash || 0) + "   ·   Coins: " + Math.floor(t.bankCoins || 0).toLocaleString("en-CA")
-      + (state.teamPendingCoins >= 1 ? "   (+" + Math.floor(state.teamPendingCoins) + " on the way)" : "")),
-    tEl("p", "muted small", "Members can deposit cash but nobody can withdraw it: the bank only pays for team upgrades. Coins come from your notes, Stars and Fevers."));
-  if (teamMe.bank !== false) {
-    const row = tEl("div", "team-row"), input = tEl("input"); input.type = "number"; input.min = "0"; input.placeholder = "Cash to deposit"; input.setAttribute("aria-label", "Cash to deposit");
-    row.append(input, makeButton("Deposit", () => teamDo("Depositing", () => teamDeposit(Number(input.value))), false, ""),
-      makeButton("Deposit all", () => teamDo("Depositing", () => teamDeposit(state.money)), false, "")); bank.append(row);
-  } else bank.append(tEl("p", "muted small", "A leader turned off your bank access."));
-  body.append(bank);
-  const up = tEl("div", "team-sec"); up.append(tEl("h3", "", "⬆️ Upgrades"),
-    tEl("p", "muted small", teamCanBuy(role) ? "You can buy upgrades. Every member benefits equally." : "Only Owners and Co-owners can buy upgrades. Every member benefits equally."));
-  const lvl = tEl("div", "team-row"); lvl.append(tEl("span", "", next ? "Team level " + ((t.level || 0) + 1) + ": " + cash(next.cash) + " + " + next.coins + " coins → +" + next.cap + " slot" + (next.cap === 1 ? "" : "s") + ", coins ×" + next.mult : "Team level is maxed (15 slots, coins ×25)"));
-  if (next) lvl.append(makeButton("Buy level", () => teamDo("Upgrading", teamBuyLevel), !teamCanBuy(role), "")); up.append(lvl);
-  Object.keys(TEAM_UPGRADES).forEach(kind => {
-    const u = TEAM_UPGRADES[kind], bought = Number((t.upgrades || {})[kind]) || 0, row = tEl("div", "team-row");
-    row.append(tEl("span", "", u.name + " (" + bought + " bought): " + u.text + " · next " + teamUpgradeCost(kind, bought).toLocaleString("en-CA") + " coins"),
-      makeButton("Buy", () => teamDo("Buying", () => teamBuyUpgrade(kind)), !teamCanBuy(role), "")); up.append(row);
-  });
-  body.append(up);
-  const mem = tEl("div", "team-sec"); mem.append(tEl("h3", "", "👥 Members"));
-  startMembersListener();
-  teamMembers.slice().sort((a, b) => teamRank(b.role) - teamRank(a.role) || String(a.username).localeCompare(String(b.username))).forEach(m => {
-    const row = tEl("div", "team-row"); row.append(tEl("strong", "", m.username + (m.uid === currentUser.uid ? " (you)" : "")), tEl("span", "team-role " + m.role, TEAM_ROLE_NAMES[m.role]),
-      tEl("span", "muted small", "gave " + cash(m.cashGiven || 0) + " · " + Math.floor(m.coinsGiven || 0) + " coins" + (m.bank === false ? " · no bank" : "")));
-    if (m.uid !== currentUser.uid) {
-      if (teamCanSetRole(role, m.role, "coowner") && m.role !== "coowner") row.append(makeButton("Make Co-owner", () => teamDo("Updating", () => teamSetRole(m, "coowner")), false, ""));
-      if (teamCanSetRole(role, m.role, "officer") && m.role !== "officer") row.append(makeButton(m.role === "member" ? "Promote to Officer" : "Demote to Officer", () => teamDo("Updating", () => teamSetRole(m, "officer")), false, ""));
-      if (teamCanSetRole(role, m.role, "member") && m.role !== "member") row.append(makeButton("Demote to Member", () => teamDo("Updating", () => teamSetRole(m, "member")), false, ""));
-      if (teamCanManage(role, m.role)) {
-        row.append(makeButton(m.bank === false ? "Give bank access" : "Remove bank access", () => teamDo("Updating", () => teamToggleBank(m)), false, ""));
-        row.append(makeButton("Remove", async () => { if (await askConfirm({ title: "Remove " + m.username + "?", confirmText: "Remove", danger: true, lines: ["They will leave the team."] })) teamDo("Removing", () => teamKick(m)); }, false, ""));
-      }
-      if (role === "owner") row.append(makeButton("Make Owner", async () => { if (await askConfirm({ title: "Transfer ownership?", confirmText: "Transfer", danger: true, lines: ["You will become a Co-owner and " + m.username + " the Owner."] })) teamDo("Transferring", () => teamTransfer(m)); }, false, ""));
-    }
-    mem.append(row);
-  });
-  if (teamCanInvite(role)) {
-    const row = tEl("div", "team-row"), input = tEl("input"); input.type = "text"; input.maxLength = 20; input.placeholder = "Invite a player (username)"; input.setAttribute("aria-label", "Invite a player");
-    row.append(input, makeButton("Invite", () => teamDo("Inviting", () => teamInvite(input.value)), false, "")); mem.append(row);
-  }
-  body.append(mem);
-  if (role === "owner") {
-    const set = tEl("div", "team-sec"); set.append(tEl("h3", "", "⚙️ Team settings"));
-    const row = tEl("div", "team-row"), sel = tEl("select"); [["open", "Open to anyone"], ["invite", "Invite only"]].forEach(([v, l]) => { const o = tEl("option", "", l); o.value = v; if (v === t.privacy) o.selected = true; sel.append(o); });
-    const rb = tEl("input"); rb.type = "number"; rb.min = "0"; rb.value = t.minRebirth || 0; rb.setAttribute("aria-label", "Minimum rebirths");
-    const lv = tEl("input"); lv.type = "number"; lv.min = "0"; lv.value = t.minLevel || 0; lv.setAttribute("aria-label", "Minimum level");
-    row.append(sel, tEl("span", "muted small", "min rebirths"), rb, tEl("span", "muted small", "min level"), lv,
-      makeButton("Save", () => teamDo("Saving", () => teamSaveSettings(sel.value, Number(rb.value), Number(lv.value))), false, "")); set.append(row); body.append(set);
-  }
-  const leave = tEl("div", "team-sec"); leave.append(makeButton(role === "owner" && (t.memberCount || 1) <= 1 ? "Disband team" : "Leave team", async () => {
-    if (await askConfirm({ title: "Leave " + t.name + "?", confirmText: "Leave", danger: true, lines: [role === "owner" ? "You are the only member, so the team will be deleted." : "Coins and cash you gave stay in the bank."] })) teamDo("Leaving", teamLeave);
-  }, false, "")); body.append(leave);
-}
-function renderTeamBrowse(body) {
-  const create = tEl("div", "team-sec"); create.append(tEl("h3", "", "Create a team"), tEl("p", "muted small", "Teams start with 4 slots and can grow to 15."));
-  const row = tEl("div", "team-row"), name = tEl("input"); name.type = "text"; name.maxLength = 20; name.placeholder = "Team name"; name.setAttribute("aria-label", "Team name");
-  const sel = tEl("select"); [["open", "Open to anyone"], ["invite", "Invite only"]].forEach(([v, l]) => { const o = tEl("option", "", l); o.value = v; sel.append(o); });
-  const rb = tEl("input"); rb.type = "number"; rb.min = "0"; rb.value = "0"; rb.setAttribute("aria-label", "Minimum rebirths to join");
-  row.append(name, sel, tEl("span", "muted small", "min rebirths"), rb, makeButton("Create", () => teamDo("Creating", () => teamCreate(name.value, sel.value, Number(rb.value), 0)), false, "")); create.append(row); body.append(create);
-  if (teamInvites.length) {
-    const inv = tEl("div", "team-sec"); inv.append(tEl("h3", "", "✉️ Invitations"));
-    teamInvites.forEach(i => { const r = tEl("div", "team-row"); r.append(tEl("span", "", i.teamName + " invited you (from " + i.fromUsername + ")"),
-      makeButton("Join", () => teamDo("Joining", () => teamJoin(i.teamId, i.id)), false, ""),
-      makeButton("Decline", () => teamDo("Declining", async () => { await dbRef.collection("teamInvites").doc(i.id).delete(); await loadTeamBrowse(); }), false, "")); inv.append(r); });
-    body.append(inv);
-  }
-  const find = tEl("div", "team-sec"); find.append(tEl("h3", "", "Find a team"));
-  const frow = tEl("div", "team-row"), q = tEl("input"); q.type = "text"; q.placeholder = "Search by name (or leave empty)"; q.setAttribute("aria-label", "Search teams");
-  frow.append(q, makeButton("Search", () => loadTeamBrowse(q.value.trim().toLowerCase()), false, "")); find.append(frow);
-  (teamSearchResults || []).forEach(t => {
-    const r = tEl("div", "team-row"); r.append(tEl("strong", "", t.name), tEl("span", "muted small", (t.memberCount || 0) + "/" + t.capacity + " · level " + (t.level || 0) + " · "
-      + (t.privacy === "open" ? "open" + (t.minRebirth ? " · needs " + t.minRebirth + " rebirths" : "") : "invite only") + " · owner " + t.ownerName));
-    r.append(makeButton("Join", () => teamDo("Joining", () => teamJoin(t.id)), t.privacy !== "open" || (t.memberCount || 0) >= t.capacity, "")); find.append(r);
-  });
-  if (teamSearchResults && !teamSearchResults.length) find.append(tEl("p", "muted small", "No teams found."));
-  body.append(find);
-}
-async function loadTeamBrowse(q = "") {
-  if (!currentUser || !dbRef) return;
-  try {
-    let query = dbRef.collection("teams");
-    query = q ? query.where("nameLower", ">=", q).where("nameLower", "<", q + "\uf8ff").limit(20) : query.orderBy("memberCount", "desc").limit(20);
-    teamSearchResults = (await query.get()).docs.map(d => Object.assign({ id: d.id }, d.data()));
-    teamInvites = (await dbRef.collection("teamInvites").where("toUid", "==", currentUser.uid).get()).docs.map(d => Object.assign({ id: d.id }, d.data()));
-  } catch (e) { setTeamStatus((e && e.message) || "Could not load teams."); }
-  renderTeam();
-}
-$("teamOpenBtn").addEventListener("click", () => {
-  $("teamDialog").showModal(); setTeamStatus("");
-  if (state.teamId) { startMembersListener(); renderTeam(); } else { teamSearchResults = null; renderTeam(); void loadTeamBrowse(); }
-});
-$("teamCloseBtn").addEventListener("click", () => $("teamDialog").close());
-$("teamDialog").addEventListener("close", () => { if (teamMembersUnsub) { teamMembersUnsub(); teamMembersUnsub = null; } });
-
 // ===== Account management (1.6) =====
 const USERNAME_RE = /^[A-Za-z0-9_]{2,20}$/;
 function accountError(e) {
@@ -8622,7 +8348,6 @@ $("resetBtn").addEventListener("click", async () => {
     ]
   });
   if (!confirmed) return;
-  if (window.sfTeams && window.sfTeams.leaveForReset && !(await window.sfTeams.leaveForReset())) return;
   // Keep Alpha generators and cosmetics that belong to a bundle. Everything else resets.
   const bundleIds = new Set(typeof window.dmBundleItemIds === "function" ? window.dmBundleItemIds() : []);
   const previousOwnedCosmetics = state.dmOwned && typeof state.dmOwned === "object" ? state.dmOwned : {};
@@ -8669,7 +8394,7 @@ function gameTick() {
   const activeGenerators = state.generatorsDisabledUntil > Date.now()
     ? []
     : state.slots.filter(Boolean).map(slot => getGenerator(slot.id));
-  const payoutMultiplier = effectiveMultiplier() * generatorSpeedMultiplier() * PERMANENT_CASH_MULTIPLIER * teamCashMultiplier();
+  const payoutMultiplier = effectiveMultiplier() * generatorSpeedMultiplier() * PERMANENT_CASH_MULTIPLIER;
   const duplicateChance = state.upgrades.noteDuplication * 0.05;
   let generatedCash = 0;
   let generatedNotes = 0;
@@ -8680,7 +8405,6 @@ function gameTick() {
   });
   state.money += generatedCash;
   if (window.sfPirateRoll) window.sfPirateRoll(generatedNotes); // 1 in 1,000,000,000 per note
-  teamNotesEarned(generatedNotes);
   const statCash = generatedCash / globalBoostMultiplier(); // global boost does not count toward stats or rankings
   state.lifetime += statCash;
   state.generatorCashEarned += statCash;
