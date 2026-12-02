@@ -111,7 +111,10 @@ h2{font-size:15px;margin:0}.muted{color:var(--muted)}.small{font-size:11px}
 .settings-tab:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
 .settings-tab-panel[hidden]{display:none}
 .setting-row{display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid var(--line);border-radius:9px}
-.setting-row input{width:18px;height:18px;flex:none;margin:2px 0 0;padding:0;border:0;border-radius:4px;background:transparent;accent-color:var(--green)}
+.setting-row input[type=checkbox]{width:18px;height:18px;flex:none;margin:2px 0 0;padding:0;border:0;border-radius:4px;background:transparent;accent-color:var(--green)}
+.setting-row input:not([type=checkbox]):not([type=range]){width:100%;max-width:340px;height:auto;min-height:38px;margin:0;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font:inherit;accent-color:var(--green)}
+.setting-row input[type=range]{width:100%;max-width:240px;height:28px;margin:0;padding:0;border:0;background:transparent;accent-color:var(--green);cursor:pointer}
+#accountRow span,#soundRow span,#autoBuyOptionsRow span{gap:8px;flex:1;min-width:0}
 .setting-row span{display:grid;gap:2px}
 .setting-row small{color:var(--muted)}
 .setting-row select{width:auto;max-width:48%;flex:none;padding:7px}
@@ -461,6 +464,9 @@ button,.slot,.shop-tab,.multibuy-choice{touch-action:manipulation}
 .mn-dot{position:absolute;top:3px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 2px var(--panel)}
 @media(max-width:700px){body:not(.mode-desktop) .mobile-nav{display:flex}body:not(.mode-desktop){padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}body:not(.mode-desktop) #crateFeed{bottom:78px}body:not(.mode-desktop) button,body:not(.mode-desktop) .shop-tab,body:not(.mode-desktop) .multibuy-choice{min-height:44px}body:not(.mode-desktop) .multibuy-choice{min-width:44px}body:not(.mode-desktop) input:not([type=checkbox]):not([type=range]),body:not(.mode-desktop) select{min-height:44px;font-size:16px}body:not(.mode-desktop) .next-goal{padding:6px 8px;margin:6px 0}}
 body.mode-mobile .mobile-nav{display:flex}body.mode-mobile{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}body.mode-mobile #crateFeed{bottom:78px}body.mode-mobile button,body.mode-mobile .shop-tab,body.mode-mobile .multibuy-choice{min-height:44px}body.mode-mobile .multibuy-choice{min-width:44px}body.mode-mobile input:not([type=checkbox]):not([type=range]),body.mode-mobile select{min-height:44px;font-size:16px}body.mode-mobile .next-goal{padding:6px 8px;margin:6px 0}
+.chal-row{display:grid;gap:4px;padding:8px 10px;margin:6px 0;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.04)}
+.chal-row.ready{border-color:var(--green);box-shadow:0 0 8px var(--green)}.chal-row.claimed{opacity:.6}
+.chal-label{font-weight:700}.chal-bonus{width:100%;margin-top:6px}
 .dm-tut-bar{border-color:#6fc3ff;background:rgba(30,80,150,.38)}.dm-tut-bar strong{color:#aee6ff}
 .dm-dialog-body>.dm-tut-bar{position:sticky;top:0;z-index:5;margin:0 0 10px}
 @keyframes dm-tut-pulse{0%,100%{box-shadow:0 0 0 0 rgba(111,195,255,.85)}50%{box-shadow:0 0 0 7px rgba(111,195,255,0)}}
@@ -1204,6 +1210,7 @@ html.reduced-motion body[class*="dm-star-"] .bonus-star.hyper-star:not(.diamond-
             <div class="shop-tab-box-title">Activities</div>
             <div class="shop-tabs" role="tablist" aria-label="Daily, quests, and achievements">
               <button class="shop-tab" id="dailyTabBtn" type="button" role="tab" aria-label="Daily reward" aria-selected="false" aria-controls="dailyTabPanel">Daily<span class="rebirth-badge" id="dailyAvailableBadge" aria-hidden="true" hidden>!</span></button>
+              <button class="shop-tab" id="challengesTabBtn" type="button" role="tab" aria-label="Challenges" aria-selected="false" aria-controls="challengesTabPanel">Challenges<span class="activity-badge" id="challengesBadge" aria-hidden="true" hidden>!</span></button>
               <button class="shop-tab" id="tasksTabBtn" type="button" role="tab" aria-label="Quests" aria-selected="false" aria-controls="tasksTabPanel">Quests<span class="activity-badge" id="tasksAvailableBadge" aria-label="Claimable quest" hidden>!</span></button>
               <button class="shop-tab" id="achievementsTabBtn" type="button" role="tab" aria-selected="false" aria-controls="achievementsTabPanel">Achievements<span class="activity-badge" id="achievementsAvailableBadge" aria-label="Claimable achievement" hidden>!</span></button>
             </div>
@@ -1261,6 +1268,18 @@ html.reduced-motion body[class*="dm-star-"] .bonus-star.hyper-star:not(.diamond-
             <div id="dailyTimer" class="daily-timer-button" aria-label="Time until the next daily reward" hidden>00:00:00</div>
           </div>
           <div hidden aria-hidden="true"><div id="dailyWheel"></div><button id="dailyWheelBtn" type="button" disabled></button><div id="dailyWheelResult" hidden></div><div id="dailyWheelStatus"></div><div id="dailyWheelTimer" hidden></div></div>
+        </div>
+<div id="challengesTabPanel" role="tabpanel" aria-labelledby="challengesTabBtn" hidden>
+          <div class="rebirth-panel">
+            <strong>Daily challenges</strong>
+            <p class="muted small" id="chalDayTimer"></p>
+            <div id="chalDayList"></div>
+          </div>
+          <div class="rebirth-panel">
+            <strong>Weekly challenges</strong>
+            <p class="muted small" id="chalWeekTimer"></p>
+            <div id="chalWeekList"></div>
+          </div>
         </div>
 <div id="tasksTabPanel" role="tabpanel" aria-labelledby="tasksTabBtn" hidden>
           <p class="muted small">Complete objectives to claim generator crates. Each crate awards one generator. Basic and Common crates can roll up to two tiers above their tier; other crates can roll up to two tiers below. Eligible tiers currently have equal odds.</p>
@@ -1338,6 +1357,13 @@ html.reduced-motion body[class*="dm-star-"] .bonus-star.hyper-star:not(.diamond-
               <input id="autoPlaceToggle" type="checkbox">
               <span><strong>Auto-place best generators</strong><small>Requires the rebirth upgrade. Place up to 5 generators per second; turn this off any time.</small></span>
             </label>
+            <label class="setting-row" for="autoBuyToggle" hidden>
+              <input id="autoBuyToggle" type="checkbox">
+              <span><strong>Auto-buy best generator</strong><small>Requires the rebirth upgrade. Buys one generator at a time, only while the game is open, and never when it would take your cash below the amount you choose to keep.</small></span>
+            </label>
+            <div class="setting-row" id="autoBuyOptionsRow" hidden><span><strong>Auto-buy: keep cash</strong>
+              <select id="autoBuyReserve" aria-label="Cash for auto-buy to keep"><option value="0">Spend freely (keep 0%)</option><option value="1">Keep 10% of my cash</option><option value="2">Keep 25% of my cash</option><option value="3">Keep 50% of my cash</option></select>
+              <label class="sound-line"><input id="autoBuySaveRebirth" type="checkbox" checked> Save cash for my next rebirth</label></span></div>
             <label class="setting-row" for="hideLeaderboardIndicatorToggle">
               <input id="hideLeaderboardIndicatorToggle" type="checkbox">
               <span><strong>Hide my leaderboard indicator</strong><small>Keep your scores on leaderboards, but hide your rank badge in chat.</small></span>
@@ -1543,7 +1569,7 @@ const PERMANENT_CASH_MULTIPLIER = 2;
 const NEW_ACCOUNT_BOOST_DURATION_MS = 15 * 60 * 1000;
 const PERSONAL_FEVER_NOTE_TARGET = 100000;
 const PERSONAL_FEVER_DURATION_MS = 2 * 60 * 1000;
-const GAME_VERSION = "1.7";
+const GAME_VERSION = "1.8";
 const GLOBAL_BOOST_MILESTONES = [
   { cost: 1e6, multiplier: 1.2 }, { cost: 1e7, multiplier: 1.4 },
   { cost: 1e8, multiplier: 1.6 }, { cost: 1e9, multiplier: 1.8 },
@@ -1848,12 +1874,23 @@ const UPDATE_HISTORY = [
   },
   {
     version: "1.7",
-    status: "Current",
+    status: "Previous",
     changes: [
       "New 🎯 Next goal panel: it shows your next crate and how close you are to each of its three requirements, so you always know what to do next.",
       "New sound: Star, Fever, level up, rebirth, buying, claiming, crate openings and announcements all have sounds. Turn them off or change the volume in Settings.",
       "The Welcome back screen is better: it shows how long you were away, how your offline cash was made, what is waiting for you, and you can claim it doubled for 💎.",
       "Phones: a new bottom navigation bar, bigger tap targets, no accidental zooming, and an Install app option in Settings.",
+    ]
+  },
+  {
+    version: "1.8",
+    status: "Current",
+    changes: [
+      "New rebirth upgrade: Auto-buy Generators. It buys your best affordable generator for you (every 3, 2 or 1 seconds depending on rank). In Settings you choose how much cash to keep, and it can save cash for your next rebirth.",
+      "New Challenges tab: 3 daily and 3 weekly challenges that give diamonds, plus a bonus for finishing all three. Daily challenges reset at 10:00 AM Alberta time, weekly ones on Monday.",
+      "All sounds were rebuilt to be richer and more fun: bells, plucks, deep booms and rising whooshes, with a crate reel that ticks and builds up. Bigger generators get bigger win sounds.",
+      "Fixed the Settings volume slider and the strange account / password text boxes.",
+      "Every global message (announcements, crate openings, broadcasts) now disappears after 8 seconds, and they can no longer pile up.",
     ]
   }
 ];
@@ -1985,9 +2022,10 @@ function applyDisplaySettings() {
   $("autoPlaceToggle").checked = state.autoPlaceEnabled === true;
   $("autoPlaceToggle").closest(".setting-row").hidden = state.upgrades.autoPlace < 1;
   $("autoPlaceToggle").disabled = state.upgrades.autoPlace < 1;
+  refreshAutoBuySettings();
   $("hideLeaderboardIndicatorToggle").checked = hideLeaderboardIndicator;
   $("chatBadgeMetricSelect").value = chatBadgeMetric;
-  configureAutoPlaceTimer();
+  configureAutoPlaceTimer(); configureAutoBuyTimer();
 }
 
 async function updateAdminUI() {
@@ -2280,6 +2318,9 @@ async function loadUserSave(generation = playerSaveLoadGeneration) {
       : 0;
     state.upgrades = normalizeUpgrades(savedState.upgrades);
     state.autoPlaceEnabled = state.autoPlaceEnabled && state.upgrades.autoPlace > 0;
+    state.autoBuyEnabled = state.autoBuyEnabled === true && state.upgrades.autoBuy > 0;
+    state.autoBuyReserve = [0, 1, 2, 3].includes(state.autoBuyReserve) ? state.autoBuyReserve : 0;
+    state.autoBuySaveRebirth = state.autoBuySaveRebirth !== false;
     state.questionsAnswered = Number.isSafeInteger(savedState.questionsAnswered)
       ? Math.max(0, savedState.questionsAnswered)
       : 0;
@@ -3591,7 +3632,7 @@ const freshState = () => ({
   level: 1,
   rebirths: 0,
   rebirthPoints: 0,
-  upgrades: { dropSpeed: 0, multiChance: 0, genSlots: 0, genCost: 0, noteDuplication: 0, stonks: 0, autoPlace: 0 },
+  upgrades: { dropSpeed: 0, multiChance: 0, genSlots: 0, genCost: 0, noteDuplication: 0, stonks: 0, autoPlace: 0, autoBuy: 0 },
   levelReachedAt: Date.now(),
   xp: 0,
   multiplier: 1,
@@ -3601,6 +3642,8 @@ const freshState = () => ({
   snowEnabled: true,
   reducedMotion: false,
   autoPlaceEnabled: true,
+  autoBuyEnabled: false, autoBuyReserve: 0, autoBuySaveRebirth: true,
+  chal: null,
   slots: [null],
   selected: null
 });
@@ -3618,6 +3661,7 @@ const UPGRADE_DEFINITIONS = [
   { id: "genCost", title: "Gen Cost", max: 5, description: "Makes every generator 2% cheaper per rank, up to 10% off." },
   { id: "noteDuplication", title: "Note Duplication Chance", max: 10, description: "Each generator has an extra 5% chance per rank to double its note payout for one second." },
   { id: "stonks", title: "Stonks", max: 1, description: "Earn passive cash while online based on your rebirth and multiplier. Offline cash is tripled while this upgrade is owned. Costs 10 rebirth points." },
+  { id: "autoBuy", title: "Auto-buy Generators", max: 3, description: "Automatically buys your best affordable generator, one at a time (rank 1: every 3 seconds, rank 2: every 2, rank 3: every second). It only works while the game is open. Costs 5, 8 and 12 rebirth points. Choose how much cash it keeps in Settings." },
   { id: "autoPlace", title: "Auto-place Generators", max: 5, description: "Automatically place your best available generators into empty slots. Each rank adds one placement per second, up to 5 per second. Costs 1 rebirth point per rank." },
 ];
 
@@ -3671,9 +3715,14 @@ function normalizeUpgrades(upgrades) {
     noteDuplication: Number.isSafeInteger(saved.noteDuplication) ? Math.max(0, Math.min(10, saved.noteDuplication)) : 0,
     stonks: saved.stonks === 1 || saved.stonks === true ? 1 : 0,
     autoPlace: Number.isSafeInteger(saved.autoPlace) ? Math.max(0, Math.min(5, saved.autoPlace)) : 0,
+    autoBuy: Number.isSafeInteger(saved.autoBuy) ? Math.max(0, Math.min(3, saved.autoBuy)) : 0,
   };
 }
-function upgradeRebirthPointCost(id) { return id === "stonks" ? 10 : 1; }
+function upgradeRebirthPointCost(id, rank = 0) {
+  if (id === "stonks") return 10;
+  if (id === "autoBuy") return [5, 8, 12][rank] || 12; // ranks 1, 2 and 3
+  return 1;
+}
 function permanentBonusSlots() { return state.rebirths + state.upgrades.genSlots * 2; }
 function tickIntervalSeconds() { return 1 - state.upgrades.dropSpeed * 0.1; }
 function tickIntervalMilliseconds() { return tickIntervalSeconds() * 1000; }
@@ -3833,7 +3882,7 @@ function notify(message, error = false, taskComplete = false) {
   }, 6500);
 }
 function activatePersonalFever() {
-  sfx("fever");
+  sfx("fever"); challengeEvent("fever");
   const now = Date.now();
   const hyperFever = state.hyperFeverNext || Math.random() < 0.1;
   state.hyperFeverNext = false;
@@ -3885,6 +3934,7 @@ function spawnStar(position = null, isBonus = false, forceHyper = false, forceDi
     state.genSpeedBoostUntil = Math.max(state.genSpeedBoostUntil, Date.now() + PERSONAL_FEVER_DURATION_MS);
     const isHyperStar = star.classList.contains("hyper-star");
     sfx(isHyperStar ? "hyper" : star.classList.contains("diamond-star") ? "diamond" : "star");
+    challengeEvent("star"); if (isHyperStar) challengeEvent("hyper");
     let resultMessage;
     if (star.classList.contains("diamond-star")) {
       const gems = 3 + Math.floor(Math.random() * 3);
@@ -4190,7 +4240,7 @@ async function logoutUser() {
   cachedLeaderboardSuppressed = {};
   leaderboardPrivacyLoaded = false;
   state = freshState();
-  configureAutoPlaceTimer();
+  configureAutoPlaceTimer(); configureAutoBuyTimer();
   applyDisplaySettings();
   configureGameTickTimer();
   updateAuthUI();
@@ -4360,6 +4410,7 @@ function renderStats() {
   $("upgradePoints").textContent = state.rebirthPoints;
   $("autoPlaceToggle").closest(".setting-row").hidden = state.upgrades.autoPlace < 1;
   $("autoPlaceToggle").disabled = state.upgrades.autoPlace < 1;
+  refreshAutoBuySettings();
   $("autoPlaceToggle").checked = state.autoPlaceEnabled === true;
   $("gameVersion").textContent = GAME_VERSION;
 }
@@ -4386,6 +4437,10 @@ function renderUpgrades() {
       current.textContent = "Current generator discount: " + (level * 2) + "%";
     } else if (upgrade.id === "stonks") {
       current.textContent = level ? cash(stonksCashPerSecond()) + "/sec while online" : "No offline stonks unless this upgrade is owned.";
+    } else if (upgrade.id === "autoBuy") {
+      current.textContent = level
+        ? (state.autoBuyEnabled ? "Active" : "Unlocked · turned off in Settings") + " · one purchase every " + (4 - level) + " second" + (4 - level === 1 ? "" : "s")
+        : "Locked until purchased.";
     } else if (upgrade.id === "autoPlace") {
       current.textContent = level
         ? (state.autoPlaceEnabled ? "Active" : "Unlocked · disabled in Settings") + " · " + level + " generator" + (level === 1 ? "" : "s") + "/sec"
@@ -4513,11 +4568,15 @@ function startAdminGrantListener() {
 const GLOBAL_FIRST_MIN_INDEX = GENERATORS.find(g => g.id === "radiant").index; // generators from this one up are announced
 let genFirstUnsub = null, rebirthBroadcastUnsub = null;
 const genFirstClaimed = new Set(), genFirstTried = new Set(), genFirstQueue = [], genFirstData = new Map();
+// Global messages can never pile up: at most 4 wait in line, and a message that waited more than 15 seconds is dropped instead of shown late.
+const genFirstPush = genFirstQueue.push.bind(genFirstQueue);
+genFirstQueue.push = item => { if (item && typeof item === "object") item.at = Date.now(); while (genFirstQueue.length >= 4) genFirstQueue.shift(); return genFirstPush(item); };
 let genFirstBusy = false;
 function genFirstLabel(g) { return /generator$/i.test(g.name) ? g.name : g.name + " Generator"; }
 function nextGenFirst() {
   if (document.hidden) { genFirstBusy = false; return; } // show it as soon as the tab is visible again
-  const item = genFirstQueue.shift();
+  let item;
+  do { item = genFirstQueue.shift(); } while (item && Date.now() - (item.at || 0) > 15000);
   if (!item) { genFirstBusy = false; return; }
   genFirstBusy = true;
   try {
@@ -4537,7 +4596,7 @@ function nextGenFirst() {
     }
     el.hidden = false;
     sfx("announce");
-    setTimeout(() => { el.hidden = true; setTimeout(nextGenFirst, 500); }, 10000);
+    setTimeout(() => { el.hidden = true; setTimeout(nextGenFirst, 500); }, 8000); // every global banner is gone after 8 seconds
   } catch (e) {
     console.error("Could not show the global banner:", e);
     genFirstBusy = false; // never leave the queue stuck
@@ -5327,6 +5386,7 @@ function startGlobalEventListener() {
     });
   }, error => console.error("Global events listener failed:", error));
 }
+const globalEventTimes = [];
 function addCrateFeed(username, crate, g) {
   let feed = $("crateFeed");
   if (!feed) { feed = document.createElement("div"); feed.id = "crateFeed"; document.body.appendChild(feed); }
@@ -5334,8 +5394,8 @@ function addCrateFeed(username, crate, g) {
   item.className = "crate-feed-item"; item.style.setProperty("--cf", g.accent || g.color);
   item.textContent = "📦 " + username + " opened a " + crate.name + " crate and got " + g.name + "!";
   feed.append(item);
-  while (feed.children.length > 4) feed.firstElementChild.remove();
-  setTimeout(() => item.classList.add("out"), 6500); setTimeout(() => item.remove(), 7200);
+  while (feed.children.length > 3) feed.firstElementChild.remove();
+  setTimeout(() => item.classList.add("out"), 7000); setTimeout(() => item.remove(), 7700); // gone within 8 seconds
 }
 function showGlobalEvent(d) {
   if (d.kind === "pirate") {
@@ -5344,6 +5404,10 @@ function showGlobalEvent(d) {
     return;
   }
   if (d.kind !== "crate") return;
+  const nowMs = Date.now(); // at most 8 crate messages in any 10 seconds, so a flood can never lag the game
+  while (globalEventTimes.length && nowMs - globalEventTimes[0] > 10000) globalEventTimes.shift();
+  if (globalEventTimes.length >= 8) return;
+  globalEventTimes.push(nowMs);
   const crate = CRATE_TIERS.find(t => t.id === currentGeneratorId(d.crateId)), g = GENERATORS.find(x => x.id === currentGeneratorId(d.generatorId));
   if (!crate || !g) return;
   if (!currentUser || d.uid !== currentUser.uid) addCrateFeed(d.username, crate, g); // you already saw your own reveal
@@ -5459,6 +5523,7 @@ function openGeneratorCrate(crateId) {
   crateRevealChain = crateRevealChain.then(() => showCrateReveal(crateTier, generator, crateTierIndex)).catch(() => {});
   postGlobalEvent({ kind: "crate", crateId, generatorId: generator.id }); // everyone online sees every crate opening
   claimCrateFirst(crateId);
+  challengeEvent("crate");
 }
 function placedTotal() { return state.slots.filter(Boolean).length; }
 function makeSlotButton(index, slot) {
@@ -5861,7 +5926,7 @@ async function buyMax(id) {
   }
   buy(id, quantity);
 }
-function buy(id, quantity = 1) {
+function buy(id, quantity = 1, quiet = false) {
   const g = getGenerator(id);
   if (!g || id === "alpha" || !Number.isSafeInteger(quantity) || quantity < 1 || !canBuy(g, quantity)) return;
   const tutorialWasIncomplete = state.tutorialStarted && !state.tutorialComplete;
@@ -5873,9 +5938,12 @@ function buy(id, quantity = 1) {
   const tutorialReward = tutorialWasIncomplete && state.tutorialComplete
     ? " Tutorial complete! You received a Basic crate."
     : "";
-  sfx("buy");
-  notify("Bought " + quantity + " " + g.name + (quantity === 1 ? "" : " generators")
-    + ". Click an empty slot to place it." + tutorialReward);
+  challengeEvent("buy", quantity);
+  if (!quiet) {
+    sfx("buy");
+    notify("Bought " + quantity + " " + g.name + (quantity === 1 ? "" : " generators")
+      + ". Click an empty slot to place it." + tutorialReward);
+  }
   render();
   save();
 }
@@ -5991,7 +6059,11 @@ function purchaseUpgrade(id) {
   state.upgrades[id]++;
   if (id === "autoPlace") {
     $("autoPlaceToggle").disabled = false;
-    configureAutoPlaceTimer();
+    configureAutoPlaceTimer(); configureAutoBuyTimer();
+  }
+  if (id === "autoBuy") {
+    configureAutoBuyTimer();
+    refreshAutoBuySettings();
   }
   if (id === "genSlots") {
     state.slots.push(null, null);
@@ -6018,9 +6090,11 @@ function resetUpgrades() {
     + " rebirth points, and pay " + cash(cost) + " (20% of your current cash)?")) return;
   state.money -= cost;
   state.rebirthPoints += rebirthPointsToRefund;
-  state.upgrades = { dropSpeed: 0, multiChance: 0, genSlots: 0, genCost: 0, noteDuplication: 0, stonks: 0, autoPlace: 0 };
+  state.upgrades = { dropSpeed: 0, multiChance: 0, genSlots: 0, genCost: 0, noteDuplication: 0, stonks: 0, autoPlace: 0, autoBuy: 0 };
   state.autoPlaceEnabled = false;
-  configureAutoPlaceTimer();
+  state.autoBuyEnabled = false;
+  configureAutoBuyTimer();
+  configureAutoPlaceTimer(); configureAutoBuyTimer();
   state.slots = state.slots.slice(0, Math.max(1, state.level + state.rebirths));
   configureGameTickTimer();
   render();
@@ -6049,7 +6123,7 @@ function rebirth() {
   save();
   if (window.dmRbCheck) window.dmRbCheck();
   publishLeaderboardEntry();
-  sfx("rebirth");
+  sfx("rebirth"); challengeEvent("rebirth");
   notify("Rebirth complete! " + returnedGenerators + " placed generator"
     + (returnedGenerators === 1 ? " was" : "s were") + " returned to your inventory. You are now " + rebirthLevelLabel()
     + (taskReady ? ". Task complete! Check Quests." : "."), false, taskReady);
@@ -6187,12 +6261,12 @@ document.querySelectorAll("[data-leaderboard]").forEach(button => {
   button.addEventListener("click", () => selectLeaderboard(button.dataset.leaderboard));
 });
 function selectShopTab(tab) {
-  ["shop", "inventory", "tasks", "rebirth", "upgrades", "achievements", "daily"].forEach(name => {
+  ["shop", "inventory", "tasks", "rebirth", "upgrades", "achievements", "daily", "challenges"].forEach(name => {
     const selected = name === tab;
     $(name + "TabBtn").setAttribute("aria-selected", String(selected));
     $(name + "TabPanel").hidden = !selected;
   });
-  const activityTab = tab === "tasks" || tab === "achievements" || tab === "daily";
+  const activityTab = tab === "tasks" || tab === "achievements" || tab === "daily" || tab === "challenges";
   const mainBox = document.querySelector(".main-tab-content");
   const activityBox = document.querySelector(".activity-tab-content");
   if (mainBox && activityBox) {
@@ -6205,6 +6279,7 @@ function selectShopTab(tab) {
   if (tab === "shop") advanceTutorial("shop");
   if (tab === "inventory" && window.dmRenderInventory) window.dmRenderInventory();
   if (tab === "daily") renderDaily();
+  if (tab === "challenges") renderChallenges();
 }
 function selectSettingsTab(tabName, moveFocus = false) {
   ["main"].forEach(name => {
@@ -6235,10 +6310,11 @@ $("rebirthTabBtn").addEventListener("click", () => selectShopTab("rebirth"));
 $("upgradesTabBtn").addEventListener("click", () => selectShopTab("upgrades"));
 $("achievementsTabBtn").addEventListener("click", () => selectShopTab("achievements"));
 $("dailyTabBtn").addEventListener("click", () => selectShopTab("daily"));
+$("challengesTabBtn").addEventListener("click", () => selectShopTab("challenges"));
 $("dailyWheelBtn").addEventListener("click", spinDailyWheel);
 $("autoPlaceToggle").addEventListener("change", () => {
   state.autoPlaceEnabled = $("autoPlaceToggle").checked && state.upgrades.autoPlace > 0;
-  configureAutoPlaceTimer();
+  configureAutoPlaceTimer(); configureAutoBuyTimer();
   renderUpgrades();
   save();
 });
@@ -7277,7 +7353,7 @@ startGlobalStarListener = function () { _origStartStar(); startGlobalWipeListene
       const ts=d.createdAt&&d.createdAt.toMillis?d.createdAt.toMillis():Date.now(); // our own write has no server time yet
       lastId=d.broadcastId||"";
       if(initial&&Date.now()-ts>20000)return hide(); // an old message from before we joined
-      show(d.text,10000); // a NEW message always shows in full, whatever this device's clock says
+      show(d.text,8000); // a NEW message always shows, for 8 seconds, whatever this device's clock says
     },e=>console.error("Broadcast listener failed:",e));
   }
   const prevStart=startGlobalStarListener;
@@ -8304,61 +8380,272 @@ $("doubleOfflineCashBtn").addEventListener("click", () => { void claimOfflineCas
 $("rebirthBtn").addEventListener("click", rebirth);
 $("globalBoostBtn").addEventListener("click", contributeToGlobalBoost);
 $("resetUpgradesBtn").addEventListener("click", resetUpgrades);
+// ===== Auto-buy (1.8): a rebirth upgrade that buys your best affordable generator for you =====
+let autoBuyTimer = null;
+const AUTO_BUY_RESERVE = [0, 0.1, 0.25, 0.5];
+function configureAutoBuyTimer() {
+  if (autoBuyTimer !== null) clearInterval(autoBuyTimer);
+  autoBuyTimer = null;
+  if (!state.autoBuyEnabled || state.upgrades.autoBuy < 1) return;
+  autoBuyTimer = setInterval(autoBuyOnce, (4 - state.upgrades.autoBuy) * 1000); // rank 1: 3s, rank 2: 2s, rank 3: 1s
+}
+function autoBuyOnce() {
+  if (!currentUser || document.hidden || !state.autoBuyEnabled || state.upgrades.autoBuy < 1 || isPrivilegedUser()) return;
+  if (state.tutorialStarted && !state.tutorialComplete) return;
+  let keep = state.money * AUTO_BUY_RESERVE[state.autoBuyReserve | 0 || 0];
+  // Hold enough cash for the next rebirth as soon as you are allowed to rebirth.
+  if (state.autoBuySaveRebirth && state.rebirths < MAX_REBIRTHS && state.level >= rebirthLevelRequirement()) keep = Math.max(keep, rebirthCost());
+  const g = [...GENERATORS].reverse().find(item => canBuy(item, 1) && state.money - generatorPrice(item) >= keep);
+  if (g) buy(g.id, 1, true); // the same purchase code as clicking Buy, just without the pop-up and sound
+}
+function refreshAutoBuySettings() {
+  const unlocked = state.upgrades.autoBuy >= 1;
+  $("autoBuyToggle").closest(".setting-row").hidden = !unlocked;
+  $("autoBuyOptionsRow").hidden = !unlocked;
+  $("autoBuyToggle").checked = state.autoBuyEnabled === true;
+  $("autoBuyReserve").value = String(state.autoBuyReserve | 0);
+  $("autoBuySaveRebirth").checked = state.autoBuySaveRebirth !== false;
+}
+$("autoBuyToggle").addEventListener("change", () => {
+  state.autoBuyEnabled = $("autoBuyToggle").checked && state.upgrades.autoBuy > 0;
+  configureAutoBuyTimer(); renderUpgrades(); save();
+});
+$("autoBuyReserve").addEventListener("change", () => { state.autoBuyReserve = Number($("autoBuyReserve").value) | 0; save(); });
+$("autoBuySaveRebirth").addEventListener("change", () => { state.autoBuySaveRebirth = $("autoBuySaveRebirth").checked; save(); });
+
+// ===== Daily and weekly challenges (1.8) =====
+const CHAL_GEMS = { day: 1, week: 5 }, CHAL_BONUS_GEMS = { day: 2, week: 10 }; // diamond rewards (balance knobs)
+const roundSig = n => { if (!(n > 0)) return 0; const e = Math.pow(10, Math.floor(Math.log10(n)) - 1); return Math.max(1, Math.round(n / e) * e); };
+const CHAL_TEMPLATES = [
+  { k: "star", icon: "⭐", text: n => "Collect " + n + " Stars", day: [4, 5, 6, 8], week: [40, 50, 60] },
+  { k: "hyper", icon: "🌟", text: n => "Collect " + n + " Hyper Star" + (n === 1 ? "" : "s"), week: [2, 3] },
+  { k: "fever", icon: "🔥", text: n => "Start " + n + " Fever" + (n === 1 ? "" : "s"), day: [1, 2], week: [6, 8] },
+  { k: "crate", icon: "📦", text: n => "Open " + n + " crate" + (n === 1 ? "" : "s"), day: [1], week: [3], when: (s, scope) => crateTotal(s) >= (scope === "day" ? 1 : 3) },
+  { k: "buy", icon: "🛒", text: n => "Buy " + n + " generators", day: [25, 40, 60], week: [300, 500, 800] },
+  { k: "question", icon: "🧮", text: n => "Answer " + n + " math questions", day: [4, 6, 8], week: [40, 60, 80] },
+  { k: "level", icon: "📈", text: n => "Gain " + n + " level" + (n === 1 ? "" : "s"), day: [2, 3, 5], week: [15, 25, 40] },
+  { k: "cash", icon: "💵", text: n => "Earn " + cash(n) + " from generators" },
+  { k: "play", icon: "⏱️", text: n => "Play for " + n + " minutes", day: [10, 15, 20], week: [90, 120, 180] },
+  { k: "rebirth", icon: "🔁", text: n => "Rebirth " + n + " time" + (n === 1 ? "" : "s"), week: [1, 2], when: s => s.rebirths >= 1 }
+];
+const crateTotal = s => Object.values(s.crateInventory || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+function chalRng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const chalNow = () => Date.now() + (typeof dailyOffset === "number" ? dailyOffset : 0);
+const chalDayId = () => dailyPeriodId(chalNow());
+const chalWeekId = () => Math.floor((chalDayId() + 3) / 7); // weeks start on Monday at 10:00 AM Alberta time
+function chalBuild(scope, periodId) {
+  const rand = chalRng(periodId * 7919 + (scope === "day" ? 104729 : 130363));
+  const eligible = CHAL_TEMPLATES.filter(t => t[scope] !== undefined || t.k === "cash").filter(t => !t.when || t.when(state, scope));
+  const order = eligible.map(t => [rand(), t]).sort((a, b) => a[0] - b[0]).map(x => x[1]).slice(0, 3);
+  return {
+    list: order.map(t => {
+      let target = t.k === "cash" ? roundSig(Math.max(1000, totalIncome() * (scope === "day" ? 1800 : 21600))) : t[scope][Math.floor(rand() * t[scope].length)];
+      return { k: t.k, t: target, p: 0, c: false, base: t.k === "cash" ? Number(state.generatorCashEarned) || 0 : t.k === "play" ? Number(state.playtimeSeconds) || 0 : 0 };
+    }),
+    bonus: false
+  };
+}
+function ensureChallenges() {
+  if (!currentUser || !state.tutorialComplete) return false;
+  const dayId = chalDayId(), weekId = chalWeekId();
+  let c = state.chal;
+  if (!c || typeof c !== "object") c = state.chal = { dayId: -1, weekId: -1, day: null, week: null };
+  let changed = false;
+  if (c.dayId !== dayId || !c.day) { c.dayId = dayId; c.day = chalBuild("day", dayId); changed = true; }
+  if (c.weekId !== weekId || !c.week) { c.weekId = weekId; c.week = chalBuild("week", weekId); changed = true; }
+  return changed;
+}
+function chalAll() { const c = state.chal; return c ? [["day", c.day], ["week", c.week]].filter(x => x[1]) : []; }
+function challengeEvent(kind, amount = 1) {
+  if (!state.chal) return;
+  chalAll().forEach(([, period]) => period.list.forEach(ch => { if (ch.k === kind && !ch.c) ch.p = Math.min(ch.t, ch.p + amount); }));
+}
+function chalPoll() { // challenges measured over time rather than by single events
+  if (!state.chal) return;
+  chalAll().forEach(([, period]) => period.list.forEach(ch => {
+    if (ch.c) return;
+    if (ch.k === "cash") ch.p = Math.min(ch.t, Math.max(0, (Number(state.generatorCashEarned) || 0) - ch.base));
+    else if (ch.k === "play") ch.p = Math.min(ch.t, Math.floor(Math.max(0, (Number(state.playtimeSeconds) || 0) - ch.base) / 60));
+  }));
+}
+function chalClaimable() { return chalAll().some(([, period]) => period.list.some(ch => !ch.c && ch.p >= ch.t) || (!period.bonus && period.list.every(ch => ch.c))); }
+function claimChallenge(scope, index) {
+  const period = state.chal && state.chal[scope]; const ch = period && period.list[index];
+  if (!ch || ch.c || ch.p < ch.t) return;
+  ch.c = true; state.diamonds = (Number(state.diamonds) || 0) + CHAL_GEMS[scope];
+  sfx("claim"); notify("Challenge complete! +" + CHAL_GEMS[scope] + " 💎"); render(); save(); renderChallenges();
+}
+function claimChallengeBonus(scope) {
+  const period = state.chal && state.chal[scope];
+  if (!period || period.bonus || !period.list.every(ch => ch.c)) return;
+  period.bonus = true; state.diamonds = (Number(state.diamonds) || 0) + CHAL_BONUS_GEMS[scope];
+  sfx("level"); notify("All " + (scope === "day" ? "daily" : "weekly") + " challenges done! Bonus +" + CHAL_BONUS_GEMS[scope] + " 💎"); render(); save(); renderChallenges();
+}
+function chalClock(ms) {
+  const sec = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60);
+  return (d ? d + "d " : "") + h + "h " + String(m).padStart(2, "0") + "m";
+}
+function renderChallenges() {
+  if ($("challengesTabPanel").hidden) return;
+  ensureChallenges(); chalPoll();
+  const build = (scope, title, endMs) => {
+    const host = $(scope === "day" ? "chalDayList" : "chalWeekList"); host.replaceChildren();
+    const period = state.chal && state.chal[scope];
+    $(scope === "day" ? "chalDayTimer" : "chalWeekTimer").textContent = "Resets in " + chalClock(endMs - chalNow());
+    if (!period) { const p = document.createElement("p"); p.className = "muted small"; p.textContent = "Finish the tutorial to unlock challenges."; host.append(p); return; }
+    period.list.forEach((ch, i) => {
+      const tpl = CHAL_TEMPLATES.find(t => t.k === ch.k), done = ch.p >= ch.t;
+      const row = document.createElement("div"); row.className = "chal-row" + (ch.c ? " claimed" : done ? " ready" : "");
+      const label = document.createElement("div"); label.className = "chal-label";
+      label.textContent = tpl.icon + " " + tpl.text(ch.t) + (ch.c ? " ✔" : "");
+      const bar = document.createElement("div"); bar.className = "ng-bar"; const fill = document.createElement("i"); fill.style.width = Math.round(Math.min(1, ch.p / ch.t) * 100) + "%"; bar.append(fill);
+      const info = document.createElement("div"); info.className = "muted small";
+      info.textContent = ch.c ? "Claimed" : (ch.k === "cash" ? cash(ch.p) + " / " + cash(ch.t) : Math.floor(ch.p).toLocaleString("en-CA") + " / " + ch.t.toLocaleString("en-CA")) + " · +" + CHAL_GEMS[scope] + " 💎";
+      const btn = makeButton(ch.c ? "Claimed" : "Claim", () => claimChallenge(scope, i), ch.c || !done);
+      row.append(label, bar, info, btn); host.append(row);
+    });
+    const all = period.list.every(ch => ch.c);
+    const bonus = makeButton(period.bonus ? "Bonus claimed ✔" : "Finish all 3 for +" + CHAL_BONUS_GEMS[scope] + " 💎 · Claim bonus", () => claimChallengeBonus(scope), period.bonus || !all);
+    bonus.className = "chal-bonus"; host.append(bonus);
+  };
+  const c = state.chal;
+  build("day", "Daily", dailyPeriodStartMs((c ? c.dayId : chalDayId()) + 1));
+  build("week", "Weekly", dailyPeriodStartMs((((c ? c.weekId : chalWeekId()) + 1) * 7) - 3));
+}
+setInterval(() => {
+  if (!currentUser || document.hidden) return;
+  try {
+    const changed = ensureChallenges(); chalPoll();
+    const badge = $("challengesBadge"); if (badge) badge.hidden = !chalClaimable();
+    if (changed) save();
+    if (!$("challengesTabPanel").hidden) renderChallenges();
+  } catch (e) { /* challenges must never break the game */ }
+}, 2000);
+
 // ===== Sound (1.7): small synthesized sounds, nothing to download =====
 const Sfx = (() => {
   const KEY = "sfSound_v1";
-  let ctx = null, master = null, on = true, vol = 0.4;
+  let ctx = null, master = null, reverbSend = null, noiseBuf = null, on = true, vol = 0.6;
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (saved) { on = saved.on !== false; const v = Number(saved.vol); vol = Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.4; }
+    if (saved) { on = saved.on !== false; const v = Number(saved.vol); vol = Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.6; }
   } catch (e) { /* storage unavailable */ }
   const last = {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on, vol })); } catch (e) { /* ignore */ } };
+  const level = v => v * v * 1.4; // the slider follows how loudness is heard, so every step is noticeable
+  const note = n => 440 * Math.pow(2, (n - 69) / 12);
+
   function ensure() {
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
-      ctx = new AC(); master = ctx.createGain(); master.gain.value = vol; master.connect(ctx.destination);
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = level(vol);
+      const comp = ctx.createDynamicsCompressor(); // keeps big layered sounds from clipping
+      comp.threshold.value = -16; comp.knee.value = 24; comp.ratio.value = 5; comp.attack.value = 0.004; comp.release.value = 0.22;
+      master.connect(comp); comp.connect(ctx.destination);
+      // a small "room": reverb made from decaying noise, which makes every sound feel bigger
+      const len = Math.floor(ctx.sampleRate * 1.9), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.8); }
+      const conv = ctx.createConvolver(); conv.buffer = ir;
+      reverbSend = ctx.createGain(); reverbSend.gain.value = 0.55; reverbSend.connect(conv);
+      const wet = ctx.createGain(); wet.gain.value = 0.75; conv.connect(wet); wet.connect(master);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const nd = noiseBuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
     }
     if (ctx.state === "suspended") ctx.resume();
     return ctx;
   }
-  const note = n => 440 * Math.pow(2, (n - 69) / 12);
-  function tone(freq, start, dur, type, gain, slideTo, dest) {
+  const sendTo = (c, out, amount) => { if (amount && reverbSend) { const s = c.createGain(); s.gain.value = amount; out.connect(s); s.connect(reverbSend); } };
+
+  // One note: oscillator -> optional low-pass filter -> volume envelope -> optional pan -> output (+ optional reverb).
+  function voice(o) {
     const c = ensure(); if (!c) return;
-    const t0 = c.currentTime + start, o = c.createOscillator(), g = c.createGain();
-    o.type = type || "sine"; o.frequency.setValueAtTime(freq, t0);
-    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
-    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(gain || 0.25, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    o.connect(g); g.connect(dest || master); o.start(t0); o.stop(t0 + dur + 0.05);
+    const t0 = c.currentTime + (o.at || 0), dur = o.dur || 0.3, atk = o.atk === undefined ? 0.006 : o.atk;
+    const osc = c.createOscillator(), env = c.createGain();
+    osc.type = o.type || "sine"; osc.frequency.setValueAtTime(o.f, t0);
+    if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t0 + dur);
+    if (o.detune) osc.detune.value = o.detune;
+    let node = osc;
+    if (o.lp) {
+      const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(o.lp, t0);
+      if (o.lpTo) f.frequency.exponentialRampToValueAtTime(o.lpTo, t0 + dur); f.Q.value = o.q || 0.8;
+      node.connect(f); node = f;
+    }
+    env.gain.setValueAtTime(0.0001, t0);
+    env.gain.exponentialRampToValueAtTime(Math.max(0.0002, o.g || 0.2), t0 + atk);
+    env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    node.connect(env);
+    let out = env;
+    if (o.pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = o.pan; env.connect(p); out = p; }
+    out.connect(o.dest || master); sendTo(c, out, o.verb);
+    osc.start(t0); osc.stop(t0 + dur + 0.05);
   }
-  const arp = (notes, step, dur, type, gain) => notes.forEach((n, i) => tone(note(n), i * step, dur, type, gain));
+  // A burst of filtered noise: whooshes, clicks, sparkle and cymbal shimmer.
+  function noise(o) {
+    const c = ensure(); if (!c) return;
+    const t0 = c.currentTime + (o.at || 0), dur = o.dur || 0.3;
+    const src = c.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    const f = c.createBiquadFilter(); f.type = o.type || "bandpass"; f.frequency.setValueAtTime(o.f, t0);
+    if (o.to) f.frequency.exponentialRampToValueAtTime(o.to, t0 + dur); f.Q.value = o.q || 1;
+    const env = c.createGain();
+    env.gain.setValueAtTime(0.0001, t0); env.gain.exponentialRampToValueAtTime(Math.max(0.0002, o.g || 0.08), t0 + (o.atk || 0.01)); env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(env); env.connect(o.dest || master); sendTo(c, env, o.verb);
+    src.start(t0); src.stop(t0 + dur + 0.05);
+  }
+  // Instrument shapes built from voice()
+  const bell = (n, at, g, dur, verb) => { // a glassy bell: the note plus an inharmonic overtone
+    voice({ f: note(n), at, g, dur: dur || 0.7, verb: verb === undefined ? 0.5 : verb, atk: 0.003 });
+    voice({ f: note(n) * 2.76, at, g: g * 0.32, dur: (dur || 0.7) * 0.45, verb: verb === undefined ? 0.5 : verb, atk: 0.002 });
+    voice({ f: note(n) * 0.5, at, g: g * 0.25, dur: (dur || 0.7) * 0.6, type: "triangle", atk: 0.004 });
+  };
+  const pluck = (n, at, g) => { // a short, bright plucked note
+    voice({ f: note(n), at, g, dur: 0.32, type: "triangle", lp: 5200, lpTo: 700, atk: 0.003, verb: 0.25 });
+    voice({ f: note(n) * 2, at, g: g * 0.3, dur: 0.18, type: "sine", atk: 0.002 });
+  };
+  const pad = (n, at, dur, g, lp) => [-9, 0, 9].forEach(d => voice({ f: note(n), at, dur, g: g / 2, type: "sawtooth", detune: d, lp: lp || 900, atk: dur * 0.3, verb: 0.7 }));
+  const sparkle = (at, g, from, to) => noise({ at, dur: 0.5, type: "highpass", f: from || 5000, to: to || 9000, g: g || 0.04, atk: 0.04, verb: 0.6, q: 0.5 });
+
   const sounds = {
-    star() { arp([88, 95], 0.07, 0.18, "sine", 0.22); },
-    hyper() { arp([84, 88, 91, 96, 100], 0.06, 0.22, "triangle", 0.22); },
-    diamond() { arp([96, 100, 103, 108], 0.05, 0.25, "sine", 0.2); tone(note(112), 0.22, 0.4, "sine", 0.12); },
-    fever() { tone(300, 0, 0.5, "sawtooth", 0.1, 900); tone(600, 0.05, 0.45, "square", 0.06, 1500); },
-    level() { arp([72, 76, 79, 84], 0.09, 0.28, "triangle", 0.22); },
-    rebirth() { tone(110, 0, 1.0, "sawtooth", 0.12, 440); arp([60, 67, 72, 76, 79, 84], 0.11, 0.5, "triangle", 0.2); },
-    buy() { tone(700, 0, 0.07, "sine", 0.18, 420); },
-    claim() { arp([91, 96], 0.08, 0.22, "sine", 0.22); },
-    announce() { arp([84, 91], 0.14, 0.45, "sine", 0.18); },
-    pirate() { arp([57, 60, 64, 69], 0.16, 0.5, "sawtooth", 0.12); arp([93, 96, 100, 105], 0.12, 0.35, "sine", 0.14); },
+    star() { bell(81, 0, 0.2, 0.55); bell(88, 0.075, 0.17, 0.6); sparkle(0.02, 0.03); },
+    hyper() { [76, 81, 85, 88, 93, 97].forEach((n, i) => bell(n, i * 0.06, 0.14 + i * 0.012, 0.7)); sparkle(0, 0.05, 4000, 10000); },
+    diamond() { [88, 92, 95, 100, 104].forEach((n, i) => bell(n, i * 0.05, 0.13, 1.0, 0.8)); sparkle(0.05, 0.06, 6000, 12000); },
+    fever() {
+      voice({ f: 120, to: 36, dur: 0.22, g: 0.4, atk: 0.004 });
+      voice({ f: 110, to: 330, dur: 0.7, type: "sawtooth", g: 0.12, lp: 400, lpTo: 3200, q: 3 });
+      noise({ dur: 0.75, f: 300, to: 3500, g: 0.13, q: 2, atk: 0.3 });
+      [64, 68, 71, 76].forEach((n, i) => pluck(n, 0.45 + i * 0.07, 0.12));
+    },
+    level() { [72, 76, 79, 84].forEach((n, i) => pluck(n, i * 0.08, 0.2)); bell(91, 0.34, 0.2, 0.9); sparkle(0.3, 0.04); },
+    rebirth() {
+      voice({ f: 90, to: 28, dur: 1.1, g: 0.42, atk: 0.01 });
+      noise({ dur: 1.2, f: 200, to: 5000, g: 0.16, q: 1.4, atk: 0.7, verb: 0.4 });
+      pad(48, 0.95, 2.4, 0.18); pad(55, 0.95, 2.4, 0.14); pad(60, 0.95, 2.4, 0.12);
+      [72, 79, 84, 88, 91, 96].forEach((n, i) => bell(n, 0.95 + i * 0.09, 0.16, 1.2, 0.8));
+      sparkle(1.0, 0.06, 4500, 11000);
+    },
+    buy() { pluck(76, 0, 0.17); noise({ dur: 0.03, type: "highpass", f: 5500, g: 0.05, atk: 0.002 }); },
+    claim() { bell(88, 0, 0.17, 0.5); bell(95, 0.09, 0.17, 0.65); sparkle(0.05, 0.035); },
+    announce() { bell(79, 0, 0.16, 0.9, 0.7); bell(86, 0.17, 0.16, 1.1, 0.8); },
+    pirate() {
+      pad(45, 0, 2.0, 0.2, 700); pad(52, 0, 2.0, 0.14, 700); pad(57, 0.4, 1.6, 0.12, 700);
+      [93, 96, 100, 105, 108].forEach((n, i) => bell(n, 0.35 + i * 0.1, 0.12, 0.9, 0.7));
+      voice({ f: 70, to: 40, dur: 0.5, g: 0.35 });
+    },
     crateWin(idx) {
-      const tier = Math.min(4, Math.floor((Number(idx) || 0) / 7));
-      const base = 70 + tier;
-      arp([base, base + 4, base + 7], 0.1, 0.4, "triangle", 0.22);
-      if (tier >= 1) tone(note(base + 12), 0.36, 0.5, "sine", 0.2);
-      if (tier >= 2) arp([base + 16, base + 19, base + 24], 0.08, 0.45, "sine", 0.14);
-      if (tier >= 3) { tone(note(base - 12), 0, 1.2, "sawtooth", 0.08); arp([base + 28, base + 31, base + 36], 0.07, 0.5, "sine", 0.12); }
-      if (tier >= 4) arp([base + 12, base + 16, base + 19, base + 24, base + 28, base + 31], 0.06, 0.6, "triangle", 0.12);
+      const tier = Math.min(4, Math.floor((Number(idx) || 0) / 7)), root = 64 + tier;
+      [12, 16, 19].forEach((iv, i) => bell(root + iv, i * 0.09, 0.2, 0.9));
+      if (tier >= 1) { pad(root - 12, 0.1, 1.6, 0.16); pad(root - 5, 0.1, 1.6, 0.12); }
+      if (tier >= 2) { [24, 28, 31].forEach((iv, i) => bell(root + iv, 0.3 + i * 0.07, 0.14, 1.0, 0.8)); sparkle(0.2, 0.06, 4500, 11000); }
+      if (tier >= 3) { voice({ f: 75, to: 32, dur: 0.9, g: 0.45 }); noise({ dur: 1.4, type: "highpass", f: 6500, to: 9000, g: 0.09, atk: 0.03, verb: 0.7 }); pad(root - 24, 0.2, 2.2, 0.16, 500); }
+      if (tier >= 4) { [12, 16, 19, 24, 28, 31, 36].forEach((iv, i) => bell(root + iv, 0.55 + i * 0.07, 0.15, 1.4, 0.9)); pad(root, 0.4, 2.8, 0.18, 1400); sparkle(0.5, 0.08, 3500, 12000); }
     }
   };
-  const GAP = { buy: 60, star: 40, claim: 80, level: 300, crateWin: 400, announce: 800 };
+  const GAP = { star: 60, hyper: 150, diamond: 150, fever: 300, level: 300, buy: 60, claim: 90, crateWin: 500, announce: 900, rebirth: 800, pirate: 1500 };
   return {
     get on() { return on; }, get vol() { return vol; },
     setOn(v) { on = !!v; save(); },
-    setVolume(v) { vol = Math.min(1, Math.max(0, v)); if (master) master.gain.value = vol; save(); },
+    setVolume(v) { vol = Math.min(1, Math.max(0, v)); if (master && ctx) master.gain.setTargetAtTime(level(vol), ctx.currentTime, 0.02); save(); },
     play(name, arg) {
       if (!on || document.hidden || !sounds[name]) return;
       const now = performance.now();
@@ -8367,12 +8654,14 @@ const Sfx = (() => {
       if (!ensure()) return;
       sounds[name](arg);
     },
-    crateReel(totalSec, steps) { // a tick for every item that passes the marker, slowing down with the reel
+    crateReel(totalSec, steps) { // a wooden "tock" for every item that passes the marker, slowing down with the reel, over a rising whoosh
       if (!on || !ensure()) return null;
       const g = ctx.createGain(); g.gain.value = 1; g.connect(master);
+      noise({ dur: totalSec * 0.95, f: 180, to: 1400, g: 0.05, q: 1.2, atk: totalSec * 0.5, dest: g });
       for (let k = 1; k <= steps; k++) {
-        const t = totalSec * (1 - Math.pow(1 - k / steps, 1 / 3.2));
-        tone(900 + 500 * (k / steps), t, 0.03, "square", 0.07, null, g);
+        const t = totalSec * (1 - Math.pow(1 - k / steps, 1 / 3.2)), f = 520 + 520 * (k / steps), pan = (Math.random() - 0.5) * 0.5;
+        voice({ f, to: f * 0.62, at: t, dur: 0.07, g: 0.15, atk: 0.002, pan, dest: g });
+        noise({ at: t, dur: 0.025, f: 2600, g: 0.05, q: 2, atk: 0.002, dest: g });
       }
       return () => { try { g.gain.setValueAtTime(0, ctx.currentTime); } catch (e) { /* ignore */ } };
     }
@@ -8382,10 +8671,11 @@ function sfx(name, arg) { try { Sfx.play(name, arg); } catch (e) { /* sound must
 window.sfSfx = sfx;
 $("soundToggle").checked = Sfx.on;
 $("soundVolume").value = Math.round(Sfx.vol * 100);
+$("soundVolume").addEventListener("pointerdown", () => sfx("claim"));
 $("soundToggle").addEventListener("change", () => { Sfx.setOn($("soundToggle").checked); if (Sfx.on) sfx("claim"); });
 $("soundVolume").addEventListener("input", () => Sfx.setVolume(Number($("soundVolume").value) / 100));
 $("soundVolume").addEventListener("change", () => sfx("star"));
-$("soundTestBtn").addEventListener("click", () => { sfx("star"); setTimeout(() => sfx("level"), 450); });
+$("soundTestBtn").addEventListener("click", () => { sfx("star"); setTimeout(() => sfx("level"), 500); setTimeout(() => sfx("crateWin", 14), 1400); });
 
 // ===== Next goal (1.7): your next crate and how close you are =====
 const NEXT_GOAL_KEY = "sfNextGoalCollapsed_v1";
@@ -8677,7 +8967,7 @@ function gameTick() {
     state.slots.push(null);
     levelsGained++;
   }
-  if (levelsGained > 0) { state.levelReachedAt = Date.now(); sfx("level"); }
+  if (levelsGained > 0) { state.levelReachedAt = Date.now(); sfx("level"); challengeEvent("level", levelsGained); }
   const taskReady = updateTaskObjectives(true);
   if ((taskReady || levelsGained > 0) && !$("tasksTabPanel").hidden) renderTasks();
   if (levelsGained > 0 && state.tutorialStep === 3 && state.level > state.tutorialStartLevel) {
@@ -8816,6 +9106,7 @@ function answerMathQuestion() {
   state.questionSpeedBoostUntil = Math.max(Date.now(), state.questionSpeedBoostUntil)
     + 2 * 60 * 1000;
   state.questionsAnswered++;
+  challengeEvent("question");
   currentMathAnswer = null;
   $("mathQuestionHud").hidden = true;
   renderStats();
